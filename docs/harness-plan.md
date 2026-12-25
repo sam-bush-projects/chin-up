@@ -1,6 +1,6 @@
 # Harness plan
 
-How this template's harness is built: one layer per PR, each with its own spec. The brief is `docs/harness-bootstrap-prompt.md`.
+How the harness copied from `sam-bush-projects/ai-bootstrap` was built: one layer per PR, each with its own spec. The brief is `docs/harness-bootstrap-prompt.md`.
 
 ## Layers
 
@@ -36,6 +36,10 @@ Product-owner decisions that apply across layers. Spec-level decisions live in e
 | 2026-12-09 | Branch ruleset on `main` is set by the maintainer by hand after Layer 9; agents provide exact steps.                                      |
 | 2026-12-13 | The bootstrap prompt is a maintained document: each retro updates it with lessons that apply to any repo. Git history keeps the original. |
 | 2026-12-13 | Human setup lives in one ledger, `docs/setup.md`, with a verify command per step. A `setup-check` script is proposed to verify it.        |
+| 2026-12-25 | Chin Up is copied from the template (bootstrap path A) as `sam-bush-projects/chin-up`, created public.                                    |
+| 2026-12-25 | The harness packages keep the `@ai-bootstrap/` scope, so template changes port with fewer edits.                                          |
+| 2026-12-25 | Sessions run in claude.ai project threads and on the `claude` VM.                                                                         |
+| 2026-12-25 | `bootstrap.md` and its checker are deleted: they serve the template's public URL only.                                                    |
 
 ## Repository facts
 

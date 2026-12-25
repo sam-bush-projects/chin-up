@@ -2,12 +2,12 @@
 
 ## Product
 
-`ai-bootstrap` is a **template repository** for AI-led development. It holds no product. It holds the harness: the files, checks, agents and rules that let a coding agent plan, build, test and verify changes safely while a human keeps control of merging. Projects copy it and then add their own packages.
+**Chin Up** is a free party guessing game that runs in a phone's browser. One player holds the phone to their forehead, friends shout clues, and the player tilts down for correct or up to pass. Players write their own decks and share them by link. It is a static TypeScript web app (Vite), hosted on Cloudflare at `chinup.samuelbush.me`: no server, database or accounts. Target launch: 2027-01-01. The harness around it is copied from the `sam-bush-projects/ai-bootstrap` template.
 
 ## Status
 
-- **Exists:** the spec system, the check command and CI, `packages/harness` and `packages/test-utils`, the test tiers, subagents, skills, hooks, the read-only GitHub MCP server, the PR loop, the guardrails, the learning loop, the setup check, the golden slice and handoffs. The Architecture map says where they live.
-- **Planned:** everything else, one layer per PR, in the order in `docs/harness-plan.md`. Commands below marked _planned_ do not work yet.
+- **Exists:** no product code yet, only the harness: the spec system, the check command and CI, `packages/harness` and `packages/test-utils`, the test tiers, subagents, skills, hooks, the read-only GitHub MCP server, the PR loop, the guardrails, the learning loop, the setup check, the golden slice and handoffs. The Architecture map says where they live.
+- **Planned:** the game, one spec at a time, starting with a tilt test on real phones.
 
 ## Commands
 
@@ -33,11 +33,11 @@ pnpm pr:queue <n>  # queue a ready PR, only when the human asked
 - `docs/specs/` (`README.md`: workflow, index); `docs/handoffs/`, one per spec being built; `docs/briefs/`, from `grill-me`.
 - `docs/setup.md`: human setup ledger, with verify commands and pending live procedures.
 - `docs/harness-plan.md`: layer plan and the owner's harness decisions.
-- `bootstrap.md` (public raw URL, path A or B); `docs/harness-bootstrap-prompt.md` (new repos' harness; retros update it).
+- `docs/harness-bootstrap-prompt.md`: the template's harness brief, kept because harness tests read it.
 - `docs/testing.md`: test tiers. `docs/models.md`: agent models. `.claude/rules/`: detail loaded by each rule's `paths:`.
 - `packages/*` join `pnpm check` with no root config change. `harness` checks the harness config; `test-utils` is shared.
 - PR conflicts: `scripts/pr-conflicts.mjs`, `scripts/conflict-autofix.mjs`, `.github/workflows/conflict-autofix.yml`.
-- Template sync: `scripts/template-sync.mjs`, `.github/workflows/template-sync.yml` (daily), `docs/template-sync.md` (ledger, only in copies).
+- Template sync: `scripts/template-sync.mjs`, `.github/workflows/template-sync.yml` (daily), `docs/template-sync.md` (ledger).
 
 ## Dependency rules
 

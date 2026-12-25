@@ -1,10 +1,12 @@
 ---
-status: implemented # draft | approved | implemented | superseded
+status: superseded # draft | approved | implemented | superseded
 phase: harness # harness | product
 packages: [root, harness]
 ---
 
 # agent-setup: one public URL any coding agent can fetch to bootstrap an AI repo
+
+> Superseded in this repo by [the 2026-12-25 decision in the harness plan](../harness-plan.md#decisions). `bootstrap.md` serves only the template, so its file, checker and tests are deleted here, as path A step 2 of the template's README says. AC-1 to AC-5 apply only in `sam-bush-projects/ai-bootstrap`. Kept as history.
 
 ## Problem
 
