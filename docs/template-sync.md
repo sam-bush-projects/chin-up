@@ -22,3 +22,4 @@ Since: 2026-12-25
 | #101        | adapted | #29  | AC-12 of `pr-loop`, same rules, this project's dates. Bootstrap prompt left out.                                         |
 | #115        | adapted | #26  | Slice 1 of `evidence-based-recommendations`. Own exempt list and handoff; other `AGENTS.md` lines trimmed to fit.        |
 | #116        | adapted | #28  | Slice 2 of `evidence-based-recommendations`. Agents, skills and tests as in the template; own handoff.                   |
+| #117        | adapted | #30  | Slice 3 of `evidence-based-recommendations`. Skill, retro files and tests as in the template; own handoff.               |
