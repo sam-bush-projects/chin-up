@@ -31,7 +31,7 @@ Files, in order:
 
 | #   | State     | Branch                         | PR  |
 | --- | --------- | ------------------------------ | --- |
-| 1   | in review | `claude/project-thread-ov0dy2` |     |
+| 1   | in review | `claude/project-thread-ov0dy2` | #34 |
 
 ## Next session
 
