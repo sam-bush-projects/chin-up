@@ -36,7 +36,7 @@ AC-4 to AC-7. Template #95.
 
 | #   | State       | Branch                       | PR  |
 | --- | ----------- | ---------------------------- | --- |
-| 1   | in review   | claude/project-thread-ix3oqt |     |
+| 1   | in review   | claude/project-thread-ix3oqt | #4  |
 | 2   | not started |                              |     |
 
 ## Next session
