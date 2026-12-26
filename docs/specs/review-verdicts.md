@@ -169,4 +169,6 @@ Product-owner decisions, dated.
 
 ## Live procedure results
 
-Filled in after merge for AC-5, AC-10 and AC-13: date, command, result, link.
+Filled in after merge for AC-5 and AC-13: date, command, result, link.
+
+- AC-10, 2026-12-26: pass, on slice 4's own open PR ([#7](https://github.com/sam-bush-projects/chin-up/pull/7)), commit `4e45407`. With the `Reviewer (in session)` line removed, the check went red ([run](https://github.com/sam-bush-projects/chin-up/actions/runs/51983220819)) and `pnpm pr:queue 7` printed `not queued: check "review-verdicts" finished as failure`. With the line back, a new run on the same commit was green ([run](https://github.com/sam-bush-projects/chin-up/actions/runs/51983270006)), and the command no longer named that check.
