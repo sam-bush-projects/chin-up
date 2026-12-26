@@ -26,7 +26,7 @@ Checker rules where the spec is silent:
 | #   | State       | Branch                         | PR  |
 | --- | ----------- | ------------------------------ | --- |
 | 1   | merged      | `claude/project-thread-42uoiu` | #26 |
-| 2   | in review   | `claude/project-thread-s28h1h` |     |
+| 2   | in review   | `claude/project-thread-s28h1h` | #28 |
 | 3   | not started |                                |     |
 
 States: `not started`, `in progress`, `in review`, `merged`.

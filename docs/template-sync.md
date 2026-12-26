@@ -20,4 +20,4 @@ Since: 2026-12-25
 | #118        | adapted | #25  | Only its three placeholder and strikethrough fixes: the rest of the parser came with #102.                               |
 | #99         | adapted | #27  | From travel-map's port: `open-pr` step 13 also reads PR comments. Bootstrap prompt, README and `pr-loop` AC-8 left out.  |
 | #115        | adapted | #26  | Slice 1 of `evidence-based-recommendations`. Own exempt list and handoff; other `AGENTS.md` lines trimmed to fit.        |
-| #116        | adapted |      | Slice 2 of `evidence-based-recommendations`. Agents, skills and tests as in the template; own handoff.                   |
+| #116        | adapted | #28  | Slice 2 of `evidence-based-recommendations`. Agents, skills and tests as in the template; own handoff.                   |
