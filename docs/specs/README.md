@@ -5,7 +5,7 @@ Every change starts as a spec. Acceptance criteria become tests. Every harness l
 ## Workflow
 
 1. Copy `_template.md` to `<slug>.md`. The slug is kebab-case and matches the test `describe('<slug>')`.
-2. Draft it with `status: draft`. Add a row to the index below, in slug order, on one line with no padding, so that two PRs that each add a spec rarely conflict.
+2. Draft it with `status: draft`. Add a row to the index below, in slug order, on one line with no padding, so that two PRs that each add a spec rarely conflict. Give each open question an options table with a basis and a source ([docs/evidence.md](../evidence.md)). `checkSpecEvidence()` checks it in `pnpm check`, except for the older specs exempt by name (`LEGACY_NO_EVIDENCE`).
 3. A human approves it. Set `status: approved` and record the decision, dated, under **Decisions**.
 4. Write failing `AC-n:` tests. Show that they fail.
 5. Implement until the check command passes.
@@ -65,6 +65,7 @@ Too small:
 | [agent-commits](agent-commits.md) | harness | root, harness | implemented |
 | [agent-queue](agent-queue.md) | harness | root, harness | implemented |
 | [agent-setup](agent-setup.md) | harness | root, harness | superseded |
+| [approval-rules](approval-rules.md) | harness | root, harness | approved (AC-5 pending after merge) |
 | [commit-conventions](commit-conventions.md) | harness | root, harness | approved (AC-7 pending after merge) |
 | [conflict-autofix](conflict-autofix.md) | harness | root, harness | implemented |
 | [context-budget](context-budget.md) | harness | root, harness | implemented |

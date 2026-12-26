@@ -56,17 +56,16 @@ Chin Up is played by tilting a phone held to the forehead. Tilt is the riskiest 
 
 ## Open questions
 
-Each has a default answer that applies if nobody answers.
-
-- How does the test page get online? → default: Claude publishes each test build to `chinup-test.samuelbush.me` through Sam's connected Cloudflare account. It creates one Worker, `chin-up-test`, and one DNS name, and changes nothing else. The other way is for Sam to connect the GitHub repository in the Cloudflare dashboard, which publishes automatically but needs setup first.
-- Are 45 and 25 degrees right? → default: start there, and change them from what the phones show.
+None open.
 
 ## Decisions
 
 Product-owner decisions, dated.
 
 - 2026-12-25: tilt down is correct, tilt up is pass, and on-screen buttons are always available.
-- 2026-12-26: spec approved by Sam, with the defaults for both open questions. Claude publishes test builds to `chinup-test.samuelbush.me` and opens the two slice pull requests; approving the spec also approves the plan.
+- 2026-12-26: spec approved by Sam, with the defaults for both open questions, below. Claude opens the two slice pull requests; approving the spec also approves the plan.
+  - Publishing: Claude publishes each test build to `chinup-test.samuelbush.me` through Sam's connected Cloudflare account. It creates one Worker, `chin-up-test`, and one DNS name, and changes nothing else.
+  - Angles: start at 45 and 25 degrees, and change them from what the phones show.
 
 ## Dependencies
 
@@ -74,4 +73,5 @@ None. Tilt permission needs a tap and a secure page: <https://developer.mozilla.
 
 ## Live procedure results
 
-Not run yet.
+- 2026-12-26, Android phone, Chrome, first try, not a pass for AC-5: tilt fired both ways, but the window stayed upright. Sam: "The ui is vertical instead of horizontal". The counts were not a clean run of five and five.
+- iPhone: not run yet.

@@ -15,7 +15,7 @@ pnpm test:e2e                                  # slow drills, from the repo root
 | ----------------------------- | --------------------------------------------------------------------------------------------- |
 | `src/repo.ts`                 | `repoRoot`: absolute path of the repository root.                                             |
 | `src/markdown.ts`             | Frontmatter, heading and table parsers for the docs tests.                                    |
-| `src/specs.ts`                | `checkSpecIndex()`, `checkSpecSlices()` (Slices tables, budgets), `checkGoldenSlice()`.       |
+| `src/specs.ts`                | `checkSpecIndex()`, `checkSpecSlices()`, `checkSpecEvidence()`, `checkGoldenSlice()`.         |
 | `src/packages.ts`             | Package checks: network guard loaded, one `cleanEnv`, no harness imports.                     |
 | `src/models.ts`               | `checkModels()`: agents and Claude workflows match `docs/models.md`.                          |
 | `src/handoffs.ts`             | `checkHandoffs()`: `docs/handoffs/*.md` spec, sections and slice rows (states, branches).     |
@@ -34,6 +34,7 @@ pnpm test:e2e                                  # slow drills, from the repo root
 | `test/fixtures/pr-loop/`      | PR bodies for `scripts/pr-spec-path.mjs`; `spec-lines.json` lists the cases.                  |
 | `test/fixtures/retro/`        | `--input` JSON for `scripts/retro-collect.mjs`; `README.md` lists the expected counts.        |
 | `test/fixtures/slices/`       | Spec directories for `checkSpecSlices()`; `README.md` lists the cases.                        |
+| `test/fixtures/evidence/`     | A spec that passes `checkSpecEvidence()`; the test edits it per error case.                   |
 | `test/fixtures/golden-slice/` | Project roots for `checkGoldenSlice()`; `README.md` lists the cases.                          |
 | `test/golden-slice.test.ts`   | The golden slice's own test: the example spec's slice 1 (`docs/examples/golden-slice/`).      |
 | `test/fixtures/setup-check/`  | Fake `gh` and recorded `gh api` scenarios for `scripts/setup-check.mjs`; see its `README.md`. |
@@ -67,9 +68,11 @@ pnpm test:e2e                                  # slow drills, from the repo root
 - `docs/specs/slice-sizing.md` → `test/slice-size.test.ts`, `test/slice-sizing.test.ts` (scripts: `scripts/slice-size.mjs`, `scripts/core-lines.mjs`)
 - `docs/specs/template-sync.md` → `test/template-sync.test.ts`, `test/skills.test.ts` (script: `scripts/template-sync.mjs`; skill: `port-template`)
 - `docs/specs/session-per-slice.md` → `test/session-per-slice.test.ts` (checker: `src/handoffs.ts`; skills: `implement-spec`, `open-pr`)
+- `docs/specs/approval-rules.md` → `test/approval-rules.test.ts`, `test/pr-queue-docs.test.ts`, `test/vertical-slices.test.ts` (skills: `implement-spec`, `open-pr`; hook: `merge-guard`)
 - `docs/specs/grill-me.md` → `test/grill-me.test.ts`, `test/skills.test.ts` (skill: `grill-me`; template: `docs/briefs/_template.md`)
 - `docs/specs/context-budget.md` → `test/context-budget.test.ts` (checkers: `src/context-budget.ts`, `src/guardrails.ts`)
 - `docs/specs/test-pyramid.md` → `test/testing-doc.test.ts`, `test/test-config.test.ts`, `test/ci.test.ts`
+- `docs/specs/evidence-based-recommendations.md` → `test/evidence.test.ts` (checker: `src/specs.ts`; file: `docs/evidence.md`)
 
 ## Gotchas
 
