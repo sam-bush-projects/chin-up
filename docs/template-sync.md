@@ -24,4 +24,4 @@ Since: 2026-12-25
 | #116        | adapted | #28  | Slice 2 of `evidence-based-recommendations`. Agents, skills and tests as in the template; own handoff.                   |
 | #117        | adapted | #30  | Slice 3 of `evidence-based-recommendations`. Skill, retro files and tests as in the template; own handoff.               |
 | #104        | adapted | #32  | Three rules; no red-run exception (as job-alerts #187). Prompt, W51 retro left out; `retro-collect-accuracy`: with #106. |
-| #105        | adapted |      | Slice 3 of `setup-check`, which gets a Slices table. Check, tests and row as in the template; own `pr.md` wording.       |
+| #105        | adapted | #33  | Slice 3 of `setup-check`, which gets a Slices table. Check, tests and row as in the template; own `pr.md` wording.       |
