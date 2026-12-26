@@ -34,10 +34,10 @@ AC-4 to AC-7. Template #95.
 
 ## Slices
 
-| #   | State     | Branch                       | PR  |
-| --- | --------- | ---------------------------- | --- |
-| 1   | merged    | claude/project-thread-ix3oqt | #4  |
-| 2   | in review | claude/project-thread-khkb0e | #5  |
+| #   | State  | Branch                       | PR  |
+| --- | ------ | ---------------------------- | --- |
+| 1   | merged | claude/project-thread-ix3oqt | #4  |
+| 2   | merged | claude/project-thread-khkb0e | #5  |
 
 ## Next session
 
