@@ -25,7 +25,7 @@ Checker rules where the spec is silent:
 
 | #   | State       | Branch                         | PR  |
 | --- | ----------- | ------------------------------ | --- |
-| 1   | in review   | `claude/project-thread-42uoiu` |     |
+| 1   | in review   | `claude/project-thread-42uoiu` | #26 |
 | 2   | not started |                                |     |
 | 3   | not started |                                |     |
 
