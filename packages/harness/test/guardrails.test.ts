@@ -115,6 +115,7 @@ const LIMIT_PATTERNS: Record<string, (text: string, n: number) => boolean> = {
   },
   "Conflict autofix PRs per run": (text, n) => new RegExp(`MAX_PRS = ${n}(?![0-9])`).test(text),
   "AGENTS.md size": (text, n) => new RegExp(`AGENTS\\.md size: ${n}(?![0-9])`).test(text),
+  "Trend source max age": (text, n) => new RegExp(`Trend source max age: ${n}(?![0-9])`).test(text),
 };
 
 /** The file a "Set in" cell names: its first backticked path, or AGENTS.md for "this file". */
