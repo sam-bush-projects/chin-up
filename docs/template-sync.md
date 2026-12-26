@@ -23,4 +23,4 @@ Since: 2026-12-25
 | #115        | adapted | #26  | Slice 1 of `evidence-based-recommendations`. Own exempt list and handoff; other `AGENTS.md` lines trimmed to fit.        |
 | #116        | adapted | #28  | Slice 2 of `evidence-based-recommendations`. Agents, skills and tests as in the template; own handoff.                   |
 | #117        | adapted | #30  | Slice 3 of `evidence-based-recommendations`. Skill, retro files and tests as in the template; own handoff.               |
-| #104        | adapted |      | The three rules; no red-run exception, as in job-alerts #187. `retro-collect-accuracy` comes with #106. No W51 retro.    |
+| #104        | adapted | #32  | Three rules; no red-run exception (as job-alerts #187). Prompt, W51 retro left out; `retro-collect-accuracy`: with #106. |
