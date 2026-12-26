@@ -11,3 +11,4 @@ Since: 2026-12-25
 | #91         | ported  |      | In the template when this repo was copied.                                                                               |
 | #93         | adapted | #4   | Shorter `AGENTS.md` Status list; own handoff; the `reviewer` also lists untracked files. Includes the bug fix from #100. |
 | #100        | ported  | #4   | In the same PR as #93, because it fixes files that #93 adds.                                                             |
+| #95         | adapted |      | `AGENTS.md` trimmed to fit its caps. The PR template and `open-pr` gain only the `Refactor:` line.                       |
