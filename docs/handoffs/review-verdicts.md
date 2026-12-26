@@ -48,7 +48,7 @@ That an agent can start /security-review itself, in a local session and in a pro
 
 ## Plan: slices 2 and 4
 
-Reviewed 2026-12-26 by the main session. Each starts from the template's merged diffs. Two PRs, because together they pass the 600-line cap.
+Reviewed 2026-12-26 by the main session. Each starts from the template's merged diffs. Two PRs, because together they exceed the 600-line cap.
 
 - Slice 2: template PRs 94 and 102. Tests, `scripts/pr-verdicts.mjs`, `--check`, the workflow, the "newer success" rule in `scripts/pr-queue.mjs`, `open-pr` and the PR template.
 - Slice 4: template PR 103. AC-14 tests, `checkReasons()` in `scripts/pr-queue.mjs` and the rule in `.claude/rules/pr.md`.
@@ -60,7 +60,7 @@ Reviewed 2026-12-26 by the main session. Each starts from the template's merged 
 | 1   | merged      | in the template copy           |     |
 | 2   | merged      | `claude/project-thread-iv4kam` | #6  |
 | 3   | not started |                                |     |
-| 4   | in review   | `claude/project-thread-iv4kam` |     |
+| 4   | merged      | `claude/project-thread-iv4kam` | #7  |
 
 ## Next session
 
@@ -71,7 +71,7 @@ Read: the spec, `.github/workflows/ai-review.yml`, `.claude/agents/reviewer.md` 
 Lessons:
 
 - `AGENTS.md` has 199 lines and a test allows fewer than 200: the next added line needs one removed.
-- To do: condition 4 of `docs/specs/agent-queue.md` needs a note on the "newer success" rule, in its own PR.
+- AC-10 passed live on PR 7, 2026-12-26, commit `4e45407`. Without the `Reviewer (in session)` line the check went red ([run](https://github.com/sam-bush-projects/chin-up/actions/runs/51983220819)) and `pnpm pr:queue 7` printed `not queued: check "review-verdicts" finished as failure`. With the line back, a new run on the same commit was green ([run](https://github.com/sam-bush-projects/chin-up/actions/runs/51983270006)) and the command no longer named it. Slice 3 copies this into the spec's Live procedure results.
 - After a re-check with `--base` says "not needed", the PR line keeps its earlier verdict. Slice 2's check uses the whole branch, so it accepts that.
 - An agent in a project thread can start /security-review itself (seen while building slice 1, Claude Code 2.1.358).
 - AC-5 of slice 1 runs after merge: `docs/setup.md`, Pending live procedures.
