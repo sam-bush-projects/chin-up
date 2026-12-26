@@ -21,3 +21,4 @@ Since: 2026-12-25
 | #99         | adapted | #27  | From travel-map's port: `open-pr` step 13 also reads PR comments. Bootstrap prompt, README and `pr-loop` AC-8 left out.  |
 | #101        | adapted | #29  | AC-12 of `pr-loop`, same rules, this project's dates. Bootstrap prompt left out.                                         |
 | #115        | adapted | #26  | Slice 1 of `evidence-based-recommendations`. Own exempt list and handoff; other `AGENTS.md` lines trimmed to fit.        |
+| #116        | adapted | #28  | Slice 2 of `evidence-based-recommendations`. Agents, skills and tests as in the template; own handoff.                   |
