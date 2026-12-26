@@ -17,3 +17,4 @@ Since: 2026-12-25
 | #103        | ported  | #7   | Slice 4 of `review-verdicts`, its own PR: with #94 and #102 it exceeds the 600-line cap.                                 |
 | #96         | adapted | #9   | Slice 3 of `review-verdicts`. `pr-verdicts.mjs` unchanged: it already counts every second line.                          |
 | #98         | skipped |      | Records the template's own AC-13 live check. Ours is pending in `docs/setup.md`.                                         |
+| #118        | adapted |      | Only its three placeholder and strikethrough fixes: the rest of the parser came with #102.                               |

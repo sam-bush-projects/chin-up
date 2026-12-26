@@ -64,20 +64,28 @@ Starts from template PR 96, as merged in travel-map (its PR 15). Nothing changes
 
 ## Slices
 
-| #   | State     | Branch                         | PR  |
-| --- | --------- | ------------------------------ | --- |
-| 1   | merged    | in the template copy           |     |
-| 2   | merged    | `claude/project-thread-iv4kam` | #6  |
-| 3   | in review | `claude/project-thread-9ut7wd` | #9  |
-| 4   | merged    | `claude/project-thread-iv4kam` | #7  |
+| #   | State  | Branch                         | PR  |
+| --- | ------ | ------------------------------ | --- |
+| 1   | merged | in the template copy           |     |
+| 2   | merged | `claude/project-thread-iv4kam` | #6  |
+| 3   | merged | `claude/project-thread-9ut7wd` | #9  |
+| 4   | merged | `claude/project-thread-iv4kam` | #7  |
 
 ## Next session
 
-No slice is left to build. After slice 3 has merged, two live checks remain, AC-5 and AC-13 (`docs/setup.md`, Pending live procedures).
+No slice is left to build. All four are merged. Two live checks remain, AC-5 and AC-13 (`docs/setup.md`, Pending live procedures).
 
 Start line: `Run the AC-13 live check of docs/specs/review-verdicts.md`, in a new session from latest main.
 
 Read: AC-13 in the spec, `.github/workflows/ai-review.yml` and the CI AI reviewer row in `docs/setup.md`. A human turns the reviewer on and adds the label. Then record the result in the spec and `docs/setup.md`. The spec becomes `implemented` once AC-5 is recorded too.
+
+Parser fix, 2026-12-26, from template PR 118. `scripts/pr-verdicts.mjs` is now the same as the template's:
+
+- NAME and FINDING are placeholders only where the template puts them, so a verdict may use them as words.
+- A second verdict line whose name is struck through counts.
+- A name, finding or reason that starts with `<` is a placeholder, whatever its word.
+
+Known gap: a comment that opens in a quote inside a list item (`- > <!--`) does not hide the lines after it.
 
 Lessons:
 
