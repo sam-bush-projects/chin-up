@@ -25,3 +25,4 @@ Since: 2026-12-25
 | #117        | adapted | #30  | Slice 3 of `evidence-based-recommendations`. Skill, retro files and tests as in the template; own handoff.               |
 | #104        | adapted | #32  | Three rules; no red-run exception (as job-alerts #187). Prompt, W51 retro left out; `retro-collect-accuracy`: with #106. |
 | #105        | adapted | #33  | Slice 3 of `setup-check`, which gets a Slices table. Check, tests and row as in the template; own `pr.md` wording.       |
+| #106        | adapted | #34  | With the `retro-collect-accuracy` spec from #104. Code and tests as in the template; own AC-5, handoff. Prompt left out. |
