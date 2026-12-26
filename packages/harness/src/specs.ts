@@ -156,6 +156,7 @@ export const LEGACY_NO_EVIDENCE = [
   "agent-commits",
   "agent-queue",
   "agent-setup",
+  "approval-rules",
   "commit-conventions",
   "conflict-autofix",
   "context-budget",
