@@ -1,0 +1,36 @@
+---
+spec: docs/specs/tilt-test.md
+---
+
+# tilt-test: handoff
+
+## Plan
+
+Approved 2026-12-26 by Sam, with the spec.
+
+- `packages/web/src/tilt.ts`: `facingAngle()` and `createDetector()`, no DOM. Tests: AC-1, AC-2 in `tilt.test.ts`.
+- `packages/web/src/permission.ts`: `startTilt()`: permission inside the tap, one listener, 1-second sensor check, status texts. A reading with null angles is not a reading. `Tilt on` shows on permission, changes after 1 second without a reading, and returns if one arrives later. Tests: AC-3 in `permission.test.ts`.
+- `packages/web/src/page.ts`: the page; tilt and buttons share one `record()`. Tests: AC-4 in `page.test.ts` (happy-dom).
+- Slice 2, `packages/web/src/word-direction.ts`: right edge up is `-cos(beta) * sin(gamma) > 0`, not the sign of gamma alone. Keep the last direction past 45 degrees, on a null reading, or when neither long edge is clearly up. Tests: AC-6 in `word-direction.test.ts`.
+- Slice 1 touches more than 4 source files because it sets up the package. It stays one slice: a part of it could not be tried on a phone.
+- Watch in AC-7: Android can lock rotation in landscape, which could show the word upside down. Fixing that needs a spec change.
+
+## Slices
+
+| #   | State       | Branch                         | PR  |
+| --- | ----------- | ------------------------------ | --- |
+| 1   | in review   | `claude/project-thread-6f86x5` |     |
+| 2   | not started |                                |     |
+
+## Next session
+
+Start line: `Build slice 2 of docs/specs/tilt-test.md`, in a new session from latest main.
+
+Read: this file, the spec, `packages/web/AGENTS.md`.
+
+Lessons:
+
+- Cloudflare adds a bot-check script to every HTML page on this domain unless `Cache-Control` has `no-transform`. After publishing, compare the live HTML with `dist/index.html`.
+- First Android try, 2026-12-26: tilt fired both ways, but the window stayed upright and Sam said "The ui is vertical instead of horizontal". So slice 2 turns the whole page (word, buttons, status line), not only the word. Update the spec's Word direction rule with Sam's request in that slice.
+- Looking down at the phone is about +45 degrees, so lowering it to read the counts can add a Pass. In AC-5 and AC-7, read the counts with the phone still upright.
+- Commits must be signed. The sandbox hides the signing key, so Sam runs `git commit` in their own terminal.

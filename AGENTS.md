@@ -6,8 +6,8 @@
 
 ## Status
 
-- **Exists:** no product code yet, only the harness, guardrails included. The sections below and the Architecture map say what it has and where.
-- **Planned:** the game, one spec at a time, starting with a tilt test on real phones.
+- **Exists:** `packages/web` (tilt test page) and the harness, guardrails included. The sections below and the Architecture map say what it has and where.
+- **Planned:** the game, one spec at a time.
 
 ## Commands
 
@@ -35,7 +35,7 @@ pnpm pr:queue <n>  # queue a ready PR, only when the human asked
 - `docs/setup.md`: human setup ledger, with verify commands and pending live procedures.
 - `docs/harness-plan.md`: layer plan and the owner's harness decisions.
 - `docs/harness-bootstrap-prompt.md`: the template's harness brief, kept because harness tests read it. `docs/testing.md`: test tiers. `docs/models.md`: agent models. `.claude/rules/`: detail loaded by each rule's `paths:`.
-- `packages/*` join `pnpm check` with no root config change. `harness` checks the harness config; `test-utils` is shared.
+- `packages/*` join `pnpm check` with no root config change. `web` is the game; `harness` checks the harness config; `test-utils` is shared.
 - PR conflicts: `scripts/pr-conflicts.mjs`, `scripts/conflict-autofix.mjs`, `.github/workflows/conflict-autofix.yml`.
 - Template sync: `scripts/template-sync.mjs`, `.github/workflows/template-sync.yml` (daily), `docs/template-sync.md` (ledger).
 
