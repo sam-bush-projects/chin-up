@@ -68,7 +68,7 @@ Starts from template PR 96, as merged in travel-map (its PR 15). Nothing changes
 | --- | --------- | ------------------------------ | --- |
 | 1   | merged    | in the template copy           |     |
 | 2   | merged    | `claude/project-thread-iv4kam` | #6  |
-| 3   | in review | `claude/project-thread-9ut7wd` |     |
+| 3   | in review | `claude/project-thread-9ut7wd` | #9  |
 | 4   | merged    | `claude/project-thread-iv4kam` | #7  |
 
 ## Next session

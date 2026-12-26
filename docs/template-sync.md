@@ -15,5 +15,5 @@ Since: 2026-12-25
 | #94         | adapted | #6   | Slice 2 of `review-verdicts`. The note in `agent-queue.md` came in its own docs PR.                                      |
 | #102        | adapted | #6   | Ships with #94. The parser is travel-map's stricter one, from its PR 12.                                                 |
 | #103        | ported  | #7   | Slice 4 of `review-verdicts`, its own PR: with #94 and #102 it exceeds the 600-line cap.                                 |
-| #96         | adapted |      | Slice 3 of `review-verdicts`. `pr-verdicts.mjs` unchanged: it already counts every second line.                          |
+| #96         | adapted | #9   | Slice 3 of `review-verdicts`. `pr-verdicts.mjs` unchanged: it already counts every second line.                          |
 | #98         | skipped |      | Records the template's own AC-13 live check. Ours is pending in `docs/setup.md`.                                         |
