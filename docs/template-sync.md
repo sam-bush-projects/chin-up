@@ -5,7 +5,9 @@ Which pull requests merged into the template are in this repo (spec: `docs/specs
 Upstream: sam-bush-projects/ai-bootstrap
 Since: 2026-12-25
 
-| Template PR | Status | Port | Notes                                      |
-| ----------- | ------ | ---- | ------------------------------------------ |
-| #90         | ported |      | In the template when this repo was copied. |
-| #91         | ported |      | In the template when this repo was copied. |
+| Template PR | Status  | Port | Notes                                                                                                    |
+| ----------- | ------- | ---- | -------------------------------------------------------------------------------------------------------- |
+| #90         | ported  |      | In the template when this repo was copied.                                                               |
+| #91         | ported  |      | In the template when this repo was copied.                                                               |
+| #93         | adapted |      | Shorter `AGENTS.md` Status list to stay under the size cap; own handoff. Includes the bug fix from #100. |
+| #100        | ported  |      | In the same PR as #93, because it fixes files that #93 adds.                                             |
