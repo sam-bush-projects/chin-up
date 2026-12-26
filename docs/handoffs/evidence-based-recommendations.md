@@ -30,15 +30,13 @@ Checker rules where the spec is silent:
 | --- | --------- | ------------------------------ | --- |
 | 1   | merged    | `claude/project-thread-42uoiu` | #26 |
 | 2   | merged    | `claude/project-thread-s28h1h` | #28 |
-| 3   | in review | `claude/project-thread-pzq60c` |     |
+| 3   | in review | `claude/project-thread-pzq60c` | #30 |
 
 States: `not started`, `in progress`, `in review`, `merged`.
 
 ## Next session
 
-No slice is left, and no live procedure. Start line: `Port the next open template-sync issue with port-template`, in a new session from latest main.
-
-Read: `docs/template-sync.md` and the issue.
+Start line: none. No slice is left, and no live procedure.
 
 Lessons:
 
