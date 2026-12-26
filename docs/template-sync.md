@@ -12,5 +12,6 @@ Since: 2026-12-25
 | #93         | adapted | #4   | Shorter `AGENTS.md` Status list; own handoff; the `reviewer` also lists untracked files. Includes the bug fix from #100. |
 | #100        | ported  | #4   | In the same PR as #93, because it fixes files that #93 adds.                                                             |
 | #95         | adapted | #5   | `AGENTS.md` trimmed to fit its caps. The PR template and `open-pr` gain only the `Refactor:` line.                       |
-| #94         | adapted |      | Slice 2 of `review-verdicts`. The note in `agent-queue.md` follows in its own docs PR.                                   |
-| #102        | adapted |      | Ships with #94. The parser is travel-map's stricter one, from its PR 12.                                                 |
+| #94         | adapted | #6   | Slice 2 of `review-verdicts`. The note in `agent-queue.md` follows in its own docs PR.                                   |
+| #102        | adapted | #6   | Ships with #94. The parser is travel-map's stricter one, from its PR 12.                                                 |
+| #103        | ported  |      | Slice 4 of `review-verdicts`, its own PR: with #94 and #102 it passes the 600-line cap.                                  |
