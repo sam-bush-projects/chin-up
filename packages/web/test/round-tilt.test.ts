@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { mountRound } from "../src/round-page.js";
 import { fakeWindow } from "./fake-window.js";
 
@@ -215,6 +215,21 @@ describe("play-round", () => {
     expect(ask).toHaveBeenCalledBefore(requestFullscreen);
   });
 
+  it("AC-12: Resume and Play again each ask for full screen once more, in the tap", async () => {
+    const requestFullscreen = vi.fn(() => Promise.resolve());
+    const { el, hide, show } = mountDocument({ requestFullscreen });
+    el("start").click();
+    await wait(3100);
+    hide();
+    show();
+    expect(requestFullscreen).toHaveBeenCalledTimes(1); // coming back is not a tap
+    el("resume").click();
+    expect(requestFullscreen).toHaveBeenCalledTimes(2);
+    await wait(70_000);
+    el("again").click();
+    expect(requestFullscreen).toHaveBeenCalledTimes(3);
+  });
+
   it.each([
     ["rejects", () => Promise.reject(new TypeError("refused"))],
     [
@@ -227,24 +242,24 @@ describe("play-round", () => {
     // A click listener's error does not reach click(): the DOM reports it on the window.
     const errors = vi.fn();
     window.addEventListener("error", errors);
+    onTestFinished(() => window.removeEventListener("error", errors));
     const requestFullscreen = vi.fn(refuse);
     const page = mountDocument({ requestFullscreen });
     page.el("start").click();
     expect(requestFullscreen).toHaveBeenCalledTimes(1);
     await playsNormally(page);
     expect(errors).not.toHaveBeenCalled();
-    window.removeEventListener("error", errors);
   });
 
   it("AC-12: the round plays normally in a browser with no full screen", async () => {
     const errors = vi.fn();
     window.addEventListener("error", errors);
+    onTestFinished(() => window.removeEventListener("error", errors));
     const lookedFor = vi.fn(() => undefined);
     const page = mountDocument(Object.defineProperty({}, "requestFullscreen", { get: lookedFor }));
     page.el("start").click();
     expect(lookedFor).toHaveBeenCalled();
     await playsNormally(page);
     expect(errors).not.toHaveBeenCalled();
-    window.removeEventListener("error", errors);
   });
 });

@@ -51,6 +51,7 @@ export function mountRound(
       const resume = el("button", "resume", "Resume");
       resume.addEventListener("click", () => {
         wakeLock.on();
+        goFullScreen(win);
         round.resume(performance.now());
         show("countdown", ...play);
         tick();
@@ -64,6 +65,7 @@ export function mountRound(
       const again = el("button", "again", "Play again");
       again.addEventListener("click", () => {
         wakeLock.on();
+        goFullScreen(win);
         begin();
       });
       show(

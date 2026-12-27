@@ -28,7 +28,7 @@ Reviewed 2026-12-27 by the main session. Tests are in `packages/web/test/`, all 
   - Merge the two element helpers into `src/el.ts`; the tilt page must not change otherwise. Add the AC-10 row to `docs/setup.md`.
   - Not in this slice: swapping the addresses (round at `/`, tilt at `/?tilt`) and the tab title. They wait until tilt-test AC-5 and AC-7 are recorded.
 - Slice 3 (AC-8 in `round.test.ts`, AC-9 in `settings.test.ts`): `src/settings.ts` with defaults; save unlimited as a word, since JSON turns `Infinity` into `null`. One bad value resets both. A refused pass starts no flash and no lock.
-- Slice 4 (AC-12 in `round-tilt.test.ts`), reviewed 2026-12-27 by the main session. `round-page.ts` calls `goFullScreen(win)` from `src/full-screen.ts` in the Start click, after `startTilt()` and `wakeLock.on()`, with nothing awaited before it. The helper hides a refusal, a throw and a missing API; no change to it. It can be built before slice 3.
+- Slice 4 (AC-12 in `round-tilt.test.ts`), reviewed 2026-12-27 by the main session. `round-page.ts` calls `goFullScreen(win)` from `src/full-screen.ts` in the Start click, after `startTilt()` and `wakeLock.on()`, with nothing awaited before it. The Resume and Play again clicks call it too, after `wakeLock.on()` (Sam, 2026-12-27). The helper hides a refusal, a throw and a missing API; no change to it. It can be built before slice 3.
 - Slice 1 is built before the tilt live results, which the spec lists as a dependency: it uses only the `Result` type from `tilt.ts`, so they can't change it.
 
 ## Slices
