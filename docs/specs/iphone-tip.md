@@ -27,7 +27,7 @@ A round goes full screen on Android, but not on an iPhone: Safari only lets vide
 
 ## Behaviour
 
-- The tip reads: `Hide the address bar: tap Share (it may be under •••), then Add to Home Screen.`
+- The tip reads: `iPhone tip: to hide the address bar, tap Share (it may be under •••), then Add to Home Screen.`
 - It shows on the ready screen, under the buttons, when the phone is an iPhone and the page is not already open from the Home Screen.
 - If the player has saved decks, a second line reads: `Decks you saved here won't move with it.`
 - On a phone held sideways the ready screen has no spare room, so the tip is hidden there.
@@ -56,6 +56,7 @@ Product-owner decisions, dated.
 
 - 2026-12-27: Sam asked for the tip on the start screen: "Yeah add a short tip".
 - 2026-12-27: Claude chose the exact wording and the line about saved decks. Sam saw pictures of the finished tip and approved it (chose "Approve and queue it").
+- 2026-12-27: Sam then asked for the tip to say it is for iPhones, so it does not confuse Android users. It now starts with `iPhone tip:`. Android phones never show it.
 
 ## Dependencies
 

@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 import { mountRound } from "../src/round-page.js";
 import { fakeStorage, fakeWindow } from "./fake-window.js";
 
-const FIRST = "Hide the address bar: tap Share (it may be under •••), then Add to Home Screen.";
+const FIRST =
+  "iPhone tip: to hide the address bar, tap Share (it may be under •••), then Add to Home Screen.";
 const SECOND = "Decks you saved here won't move with it.";
 const IPHONE =
   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1";

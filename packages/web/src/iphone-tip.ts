@@ -11,7 +11,7 @@ export function iphoneTip(win: Window): HTMLElement | null {
   const tip = el(
     "p",
     "tip",
-    "Hide the address bar: tap Share (it may be under •••), then Add to Home Screen.",
+    "iPhone tip: to hide the address bar, tap Share (it may be under •••), then Add to Home Screen.",
   );
   // The Home Screen app has its own storage.
   if (loadDecks(win)?.length) {
