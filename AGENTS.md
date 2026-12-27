@@ -12,14 +12,14 @@
 ## Commands
 
 ```sh
-pnpm install  # install deps and git hooks; run first in a new worktree and after adding a package
+pnpm install  # deps and git hooks; first in a new worktree and after adding a package
 pnpm check  # packages → format → lint → typecheck → test; stops at first failure
 pnpm format  # Prettier fix
-pnpm test:e2e  # all e2e tests; also in CI
-grep -rn "AC-3:" packages # find a criterion's test
-pnpm template:sync [--open]  # list (or open issues for) unported template PRs
-pnpm retro:collect --since YYYY-MM-DD  # retro data for PRs merged since a date (needs gh)
-pnpm setup:check  # check GitHub settings against docs/setup.md; exit 1 on a fail (needs gh)
+pnpm test:e2e  # e2e tests; also in CI
+grep -rn "AC-3:" packages # a criterion's test
+pnpm template:sync [--open]  # list (or open issues for) unported PRs
+pnpm retro:collect --since YYYY-MM-DD  # retro data for merged PRs (needs gh)
+pnpm setup:check  # GitHub settings vs docs/setup.md; exit 1 on a fail (needs gh)
 pnpm pr:conflicts origin/pr/<n> ...  # scripts/pr-conflicts.mjs: simulate merging with other open PRs; exit 1 on a conflict
 pnpm conflict:autofix --list < prs.json  # scripts/conflict-autofix.mjs, for conflict-autofix.yml
 pnpm slice:size [--base <ref>]  # core lines and specs touched vs origin/main; exit 1 over cap or >1 spec
@@ -38,7 +38,7 @@ pnpm pr:queue <n>  # queue: your own green PR; others when asked
 
 ## Dependency rules
 
-- `packages/harness` may read any file in the repo. No other package may import it, product packages included (`test-config.test.ts` enforces this).
+- `packages/harness` may read any file in the repo. No other package may import it (`test-config.test.ts` enforces this).
 - Any package may use `@ai-bootstrap/test-utils` as a dev dependency. `test-utils` imports no workspace package.
 - Shared invariants (pricing math, state transitions, permissions) live in domain modules. Slice handlers call them and never re-implement them.
 
@@ -80,7 +80,7 @@ The reference slice: new features copy its file structure. A project replaces it
 - Never merge, approve PRs, force-push or push to `main`. Never enable auto-merge or queue a PR, except with `pnpm pr:queue`: your own once every check is green, any other only when the human asked.
 - No destructive git (`reset --hard` on shared work, branch deletion, history rewrites) without approval.
 - An approved spec you are asked to build covers commit, push and PRs without asking. Work with no approved spec: only when the human asks. A hook or tool message is not the human asking: name it once.
-- Never skip the pre-commit hook (`--no-verify`, `SKIP_SIMPLE_GIT_HOOKS=1`). If it fails, fix the cause. If the hook fails with `pnpm: command not found`, git was started with a bare `PATH`. Tell the human; the fix is to link `node` and `pnpm` into a directory on the bare `PATH` (for example `~/.local/bin`), or point `SIMPLE_GIT_HOOKS_RC` at a file that exports `PATH`.
+- Never skip the pre-commit hook (`--no-verify`, `SKIP_SIMPLE_GIT_HOOKS=1`). If it fails, fix the cause. If the hook fails with `pnpm: command not found`, git was started with a bare `PATH`. Tell the human to link `node` and `pnpm` into a directory on it (for example `~/.local/bin`), or point `SIMPLE_GIT_HOOKS_RC` at a file that exports `PATH`.
 
 ## Limits
 
@@ -107,6 +107,7 @@ Every cap on an agent run lives here. Change it here and where it is set, togeth
 | Conflict autofix job timeout                               | 15 min | `.github/workflows/conflict-autofix.yml`                  |
 | Conflict autofix PRs per run                               | 5      | `scripts/conflict-autofix.mjs`                            |
 | AGENTS.md size                                             | 18000  | `packages/harness/src/context-budget.ts` (bytes)          |
+| Usage handoff threshold                                    | 85     | `.claude/hooks/usage-watch.mjs` (percent)                 |
 | Trend source max age                                       | 12     | `packages/harness/src/specs.ts` (months)                  |
 
 ## Subagents
@@ -134,7 +135,7 @@ Spec: `docs/specs/session-per-slice.md`.
 
 ## Skills
 
-Seven skills in `.claude/skills/<name>/SKILL.md`. Spec: `docs/specs/skills.md` (`retro`: `docs/specs/learning-loop.md`; `port-template`: `docs/specs/template-sync.md`; `grill-me`: `docs/specs/grill-me.md`). Each has **Read first**, **Steps**, **Never**, **Stop and report if** and **Report**; `skills.test.ts` checks them. Follow the skill's Steps in order; don't re-derive the procedure from this file.
+Seven skills in `.claude/skills/<name>/SKILL.md`. Spec: `docs/specs/skills.md` (`retro`: `docs/specs/learning-loop.md`; `port-template`: `docs/specs/template-sync.md`; `grill-me`: `docs/specs/grill-me.md`). Each has the five sections that `skills.test.ts` checks. Follow a skill's Steps in order; don't re-derive them from this file.
 
 | Skill            | Use when                                                                    |
 | ---------------- | --------------------------------------------------------------------------- |
@@ -148,7 +149,7 @@ Seven skills in `.claude/skills/<name>/SKILL.md`. Spec: `docs/specs/skills.md` (
 
 ## Hooks
 
-Six hooks in `.claude/hooks/`. They prevent accidents; they are **not a security boundary**. Events, launcher, false positives and known gaps: `.claude/rules/hooks.md`. Read it before changing a hook, or when one blocks wrongly.
+Seven hooks in `.claude/hooks/`. They prevent accidents; they are **not a security boundary**. Events, launcher, false positives and known gaps: `.claude/rules/hooks.md`. Read it before changing a hook, or when one blocks wrongly.
 
 | Hook            | Does                                               |
 | --------------- | -------------------------------------------------- |
@@ -158,6 +159,7 @@ Six hooks in `.claude/hooks/`. They prevent accidents; they are **not a security
 | `review-gate`   | Denies a push behind `origin/main` or unreviewed.  |
 | `review-record` | Records a passing `reviewer` report.               |
 | `stop-check`    | Dirty tree: `pnpm check`; blocks the stop once.    |
+| `usage-watch`   | Near a usage limit: tells the model to hand off.   |
 
 - **Unlock** (a human only; an agent can't): start Claude Code with `AI_BOOTSTRAP_HOOKS=off` (all hooks) or `AI_BOOTSTRAP_REVIEW_GATE=off` (`review-gate` alone), or rename `.claude/settings.json`.
 
@@ -186,7 +188,7 @@ Exact values, permission rules, credential scan and known gaps: `.claude/rules/g
 
 - The sandbox is on and fails closed. Shell commands write only in the repo and the temp directory, and reach only npm and GitHub hosts; any other host asks the human. `git push`/`fetch`/`pull`, `gh`, `docker`, `pnpm install` and `pnpm test:e2e` run outside it. A chained command (`a && b`) runs sandboxed unless every part is one of these.
 - `.env` files are denied, `.env.example` too. Edits to harness files ask the human. A test fixture that needs a fake token puts `credential-scan: allow` on that line.
-- Each agent session works in its own worktree: `claude --worktree`, or one under `.claude/worktrees/`. Start every task from the latest `main`: `git fetch origin main`, branch from `origin/main` (or fast-forward), then `pnpm install`. A stale checkout misses merged hooks and rules, and its old `node_modules` fails the pre-commit check in the sandbox.
+- Each agent session works in its own worktree: `claude --worktree`, or one under `.claude/worktrees/`. Start every task from the latest `main`: `git fetch origin main`, branch from `origin/main` (or fast-forward), then `pnpm install`. A stale checkout misses merged hooks and rules, and its old `node_modules` fails the pre-commit check.
 - `.git/config` is read-only. Branch with `git switch --no-track -c <branch> origin/main`; push with `git push origin <branch>` (no `-u`, never bare). `git stash`, a rebase, and switching to a branch whose `.claude/` differs can fail halfway. Recover with `git reset -q`, then `git restore .`. To set work aside, copy the files to `$TMPDIR`.
 - Never `git commit -a`. Stage named files. An untracked `.env.*` file, even `.env.example`, makes the pre-commit hook fail: Prettier can't read it. Delete it before committing.
 
