@@ -1,5 +1,5 @@
 ---
-status: approved # draft | approved | implemented | superseded
+status: implemented # draft | approved | implemented | superseded
 phase: product
 packages: [web]
 evidence-date: 2026-12-26
@@ -106,4 +106,4 @@ Product-owner decisions, dated.
 
 ## Live procedure results
 
-Not run yet.
+- 2026-12-27, AC-10, iPhone and Android phone: pass. Sam said "Works well". Asked about a round by tilt and one with the buttons on each phone, with matching scores, Sam said "Both", then "Both rounds and phones". No scores were given in numbers.
