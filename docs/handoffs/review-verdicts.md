@@ -85,7 +85,13 @@ Parser fix, 2026-12-26, from template PR 118. `scripts/pr-verdicts.mjs` is now t
 - A second verdict line whose name is struck through counts.
 - A name, finding or reason that starts with `<` is a placeholder, whatever its word.
 
-Known gap: a comment that opens in a quote inside a list item (`- > <!--`) does not hide the lines after it.
+Second parser fix, 2026-12-27, from template PR 120. The file is still the same as the template's:
+
+- Quotes, list items and paragraphs are followed as Markdown does, so an unclosed `<!--` hides only what GitHub hides. This closes the gap with a comment in a quote inside a list item.
+- A placeholder in quotes or Markdown (`` `NAME` ``) is refused.
+- A second verdict line with marks inside a word (`Secur**ity** review:`) counts.
+
+Known gaps, each needing unusual input: see Risks in template PR 120.
 
 Lessons:
 
