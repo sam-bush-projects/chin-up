@@ -102,9 +102,16 @@ Fourth parser fix, 2026-12-27, from template PR 133. The file is still the same 
 - Verdict lines after a comment that outlives its HTML block or bullet, or after a tag with an unclosed quote, no longer pass. They can still contradict one.
 - A second verdict line with `<?x?>`, `<!X>` or CDATA in its name counts. A comment mark that is escaped or in a tag's title hides nothing.
 
+Fifth parser fix, 2026-12-27, from template PR 135. The file is still the same as the template's:
+
+- Only a tag that Markdown accepts counts as one, so a stray backtick in text that looks like a tag hides nothing.
+- A backtick inside a comment or a link in angle brackets opens no code. A comment that ends in `--->` counts as text.
+- A comment mark inside inline `<? ?>`, `<!X >` or CDATA hides nothing.
+
 Known gaps, each needing unusual input:
 
-- A comment mark can still hide a second line inside inline code that spans lines, inside inline `<? ?>` or CDATA, or after a stray backtick in a tag.
+- A comment mark can still hide a second line inside inline code or HTML that spans lines.
+- A backtick inside inline `<? ??>` or `<![CDATA[ ]]]>` (an extra `?` or `]` before the end), or after `--->` in a comment that really ends later, can hide a second line.
 - A second line whose name holds a link, an HTML entity, or a tag with a `>` in a quoted value does not count.
 - A tag left open across a blank line, then a fence or heading, can hide a second line.
 - An underlined heading does not end the Commands run section.
