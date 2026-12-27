@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readDeck } from "../src/deck.js";
+import { copyName, readDeck } from "../src/deck.js";
 
 const cards = (count: number) => Array.from({ length: count }, (_, i) => `Card ${i + 1}`);
 const FIVE = cards(5).join("\n");
@@ -46,5 +46,14 @@ describe("my-decks", () => {
     ["a 60-character line", "Pets", [...cards(4), "x".repeat(60)]],
   ])("AC-2: accepts %s", (_, name, list) => {
     expect(readDeck(name, list.join("\n"))).toEqual({ deck: { name, cards: list } });
+  });
+
+  it.each([
+    ["a short name", "Farm", "Farm copy"],
+    ["a 35-character name, which just fits", "n".repeat(35), `${"n".repeat(35)} copy`],
+    ["a 40-character name", "n".repeat(40), `${"n".repeat(35)} copy`],
+    ["a name of 40 emoji", "🎉".repeat(40), `${"🎉".repeat(35)} copy`],
+  ])("AC-6: a copy of %s is named within 40 characters", (_, name, copy) => {
+    expect(copyName(name)).toBe(copy);
   });
 });

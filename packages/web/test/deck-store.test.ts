@@ -5,6 +5,15 @@ import { openApp, play } from "./open-app.js";
 const KEY = "chin-up-decks";
 const TYPED = "Cat\nDog\nHorse\nRabbit\nGoldfish";
 const SAVED = JSON.stringify([{ id: "a", name: "Farm", cards: TYPED.split("\n") }]);
+const WARNING = "This phone may delete decks if you don't open Chin Up for a week.";
+
+/** A `navigator.storage` that answers both questions the same way. */
+function answering(answer: () => Promise<boolean>) {
+  return { persist: vi.fn(answer), persisted: vi.fn(answer) };
+}
+const warningOn = ({ root }: ReturnType<typeof openApp>) =>
+  root.querySelector("#warning")?.textContent;
+const settle = () => vi.advanceTimersByTimeAsync(0);
 
 /** Storage that already holds `stored`, and refuses every write when `full`. */
 function holding(stored: string, full = false) {
@@ -55,4 +64,72 @@ describe("my-decks", () => {
       expect(await play(round, 1)).toHaveLength(1);
     },
   );
+
+  it.each([
+    ["agrees", () => answering(() => Promise.resolve(true)), ""],
+    ["refuses", () => answering(() => Promise.resolve(false)), WARNING],
+    ["rejects", () => answering(() => Promise.reject(new Error("no"))), WARNING],
+    [
+      "throws",
+      () =>
+        answering(() => {
+          throw new Error("no");
+        }),
+      WARNING,
+    ],
+    ["has no persist methods", () => ({}), WARNING],
+    ["has no storage manager", () => undefined, WARNING],
+  ])(
+    "AC-9: when the browser %s, the deck is saved and warned about as needed",
+    async (_, make, warning) => {
+      const storage = fakeStorage();
+      const app = openApp("?decks", storage, make());
+      app.write("Pets", TYPED);
+      await settle();
+      expect(app.root.dataset.screen).toBe("decks");
+      expect(storage.getItem(KEY)).toContain("Pets");
+      expect(warningOn(app)).toBe(warning);
+
+      const reopened = openApp("?decks", storage, make());
+      await settle();
+      expect(warningOn(reopened)).toBe(warning);
+    },
+  );
+
+  it("AC-9: each save and copy asks, after saving and inside the tap; opening only checks", async () => {
+    const storage = fakeStorage();
+    const stored: (string | null)[] = [];
+    const manager = answering(() => Promise.resolve(true));
+    manager.persist.mockImplementation(() => {
+      stored.push(storage.getItem(KEY));
+      return Promise.resolve(true);
+    });
+    const app = openApp("?decks", storage, manager);
+    app.write("Pets", TYPED);
+    // Nothing is awaited between the tap and these.
+    expect(manager.persist).toHaveBeenCalledTimes(1);
+    expect(stored[0]).toContain("Pets");
+    await settle();
+
+    app.press("Pets", "copy");
+    expect(manager.persist).toHaveBeenCalledTimes(2);
+    expect(stored[1]).toContain("Pets copy");
+    await settle();
+
+    manager.persisted.mockClear();
+    openApp("?decks", storage, manager);
+    await settle();
+    expect(manager.persisted).toHaveBeenCalled();
+    expect(manager.persist).toHaveBeenCalledTimes(2);
+  });
+
+  it("AC-9: with no decks of the player's own, there is no warning", async () => {
+    const app = openApp(
+      "?decks",
+      fakeStorage(),
+      answering(() => Promise.resolve(false)),
+    );
+    await settle();
+    expect(warningOn(app)).toBe("");
+  });
 });

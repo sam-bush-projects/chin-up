@@ -9,6 +9,16 @@ const MAX_CARDS = 200;
 // Counted in characters, so an emoji isn't two.
 const length = (text: string) => Array.from(text).length;
 
+/** `<name> copy`, the name cut short if the two don't fit. */
+export function copyName(name: string): string {
+  const suffix = " copy";
+  return (
+    Array.from(name)
+      .slice(0, MAX_NAME - suffix.length)
+      .join("") + suffix
+  );
+}
+
 /** A deck from what was typed, one card to a line, or the rule it breaks. */
 export function readDeck(name: string, text: string): { deck: Deck } | { problem: string } {
   const title = name.trim();

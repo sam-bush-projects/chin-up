@@ -29,17 +29,57 @@ export function loadDecks(win: Window): SavedDeck[] | null {
   return null;
 }
 
-/** False, with nothing written, when the phone won't save. */
-export function saveDeck(win: Window, deck: Deck): boolean {
-  // Read again, so a deck saved in another tab is kept.
-  const decks = loadDecks(win);
-  if (!decks) return false;
-  // Not randomUUID, which is missing on an http address.
-  const id = Date.now().toString(36) + Math.random().toString(36).slice(2);
+function write(win: Window, decks: SavedDeck[]): boolean {
   try {
-    win.localStorage.setItem(KEY, JSON.stringify([...decks, { ...deck, id }]));
+    win.localStorage.setItem(KEY, JSON.stringify(decks));
     return true;
   } catch {
     return false;
   }
 }
+
+/**
+ * Replaces the deck with this `id`, or adds one when there is none.
+ * False, with nothing written, when the phone won't save.
+ */
+export function saveDeck(win: Window, deck: Deck, id?: string): boolean {
+  // Read again, so a deck saved in another tab is kept.
+  const decks = loadDecks(win);
+  if (!decks) return false;
+  const at = decks.findIndex((saved) => saved.id === id);
+  // Not randomUUID, which is missing on an http address.
+  const saved = {
+    ...deck,
+    id: id ?? Date.now().toString(36) + Math.random().toString(36).slice(2),
+  };
+  if (at < 0) decks.push(saved);
+  else decks[at] = saved;
+  return write(win, decks);
+}
+
+/** False, with nothing written, when the phone won't save. */
+export function deleteDeck(win: Window, id: string): boolean {
+  const decks = loadDecks(win);
+  return (
+    !!decks &&
+    write(
+      win,
+      decks.filter((saved) => saved.id !== id),
+    )
+  );
+}
+
+// A browser without the feature, a throw and a rejection are all a no.
+async function ask(win: Window, question: "persist" | "persisted"): Promise<boolean> {
+  try {
+    return await win.navigator.storage[question]();
+  } catch {
+    return false;
+  }
+}
+
+/** Asks the browser to keep the saved data. Call it inside a tap. */
+export const keepDecks = (win: Window) => ask(win, "persist");
+
+/** Whether the browser has agreed to keep it, without asking. */
+export const decksKept = (win: Window) => ask(win, "persisted");

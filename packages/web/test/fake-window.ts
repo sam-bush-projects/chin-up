@@ -14,8 +14,8 @@ export function fakeWindow(
   localStorage = fakeStorage(),
 ) {
   const page = Object.assign(new EventTarget(), { hidden: false });
-  // Empty, like a phone with no wake lock, until a test adds one.
-  const navigator: { wakeLock?: unknown } = {};
+  // Empty, like a phone with no wake lock or storage manager, until a test adds one.
+  const navigator: { wakeLock?: unknown; storage?: unknown } = {};
   const win = Object.assign(new EventTarget(), {
     DeviceOrientationEvent: requestPermission ? { requestPermission } : {},
     setTimeout: (run: () => void, ms?: number) => setTimeout(run, ms),
@@ -26,6 +26,8 @@ export function fakeWindow(
     document: page,
     navigator,
     localStorage,
+    // Says no, so nothing is deleted unless a test agrees.
+    confirm: (): boolean => false,
   });
   const tilt = (beta: number | null, gamma: number | null) =>
     win.dispatchEvent(Object.assign(new Event("deviceorientation"), { beta, gamma }));

@@ -14,26 +14,37 @@
   list-style: none;
 }
 #decks > li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: 12px;
   padding: 8px 0;
   border-bottom: 1px solid #8886;
   overflow-wrap: anywhere;
 }
-#decks a {
-  padding: 12px 24px;
+/* Four to a row, which fits a 320px wide phone. */
+#decks .actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 8px;
+}
+#decks .actions > * {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0;
   border: 1px solid;
   border-radius: 8px;
+  background: none;
   color: inherit;
+  font-size: 1.125rem;
   text-decoration: none;
-}
-#decks details {
-  grid-column: 1 / -1;
 }
 #decks summary {
   padding: 12px 0;
+}
+#warning:not(:empty) {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #ffd60a;
+  color: #000;
 }
 /* round.css makes every label a row. */
 #app[data-screen="editor"] label {
