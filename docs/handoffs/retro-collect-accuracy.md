@@ -29,16 +29,12 @@ Files, in order:
 
 ## Slices
 
-| #   | State     | Branch                         | PR  |
-| --- | --------- | ------------------------------ | --- |
-| 1   | in review | `claude/project-thread-ov0dy2` | #34 |
+| #   | State  | Branch                         | PR  |
+| --- | ------ | ------------------------------ | --- |
+| 1   | merged | `claude/project-thread-ov0dy2` | #34 |
 
 ## Next session
 
-No slice is left to build.
-
-Start line: `Record the AC-5 live check of docs/specs/retro-collect-accuracy.md`, in a new session from latest main, after the PR merges.
-
-Read: AC-5 in the spec and its row in `docs/setup.md`. Then record the result in both, and set the spec and its index row to `implemented`.
+Nothing is left to do here. The slice is merged, and the AC-5 live check is recorded in the spec and in `docs/setup.md`.
 
 Lessons: numbers from past retros can't be compared with the next one.
