@@ -1,5 +1,18 @@
+/** A `localStorage` in memory, to share between two mounts or make throw. */
+export function fakeStorage() {
+  const items = new Map<string, string>();
+  return {
+    getItem: (key: string): string | null => items.get(key) ?? null,
+    setItem: (key: string, value: string) => void items.set(key, String(value)),
+    removeItem: (key: string) => void items.delete(key),
+  };
+}
+
 /** A window of its own for each test, so listeners never leak between tests. */
-export function fakeWindow(requestPermission?: () => Promise<string>) {
+export function fakeWindow(
+  requestPermission?: () => Promise<string>,
+  localStorage = fakeStorage(),
+) {
   const page = Object.assign(new EventTarget(), { hidden: false });
   // Empty, like a phone with no wake lock, until a test adds one.
   const navigator: { wakeLock?: unknown } = {};
@@ -12,6 +25,7 @@ export function fakeWindow(requestPermission?: () => Promise<string>) {
     innerHeight: 844,
     document: page,
     navigator,
+    localStorage,
   });
   const tilt = (beta: number | null, gamma: number | null) =>
     win.dispatchEvent(Object.assign(new Event("deviceorientation"), { beta, gamma }));
