@@ -89,7 +89,7 @@ Too small:
 | [review-verdicts](review-verdicts.md) | harness | root, harness | approved (AC-5 and AC-13 pending after merge) |
 | [session-per-slice](session-per-slice.md) | harness | root, harness | approved (AC-7 pending after merge) |
 | [setup-check](setup-check.md) | harness | root, harness | implemented |
-| [share-deck](share-deck.md) | product | web | approved (AC-5 pending after merge) |
+| [share-deck](share-deck.md) | product | web | implemented |
 | [skills](skills.md) | harness | root, harness | implemented |
 | [slice-sizing](slice-sizing.md) | harness | root, harness | implemented |
 | [subagents](subagents.md) | harness | root, harness | implemented |

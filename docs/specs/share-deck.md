@@ -1,5 +1,5 @@
 ---
-status: approved # draft | approved | implemented | superseded
+status: implemented # draft | approved | implemented | superseded
 phase: product
 packages: [web]
 evidence-date: 2026-12-26
@@ -85,4 +85,4 @@ Product-owner decisions, dated.
 
 ## Live procedure results
 
-Not run yet.
+- AC-5: passed 2026-12-27 at chinup-test.samuelbush.me. Asked to share a 50-card deck from one phone to another by text message and check the preview, Sam reported "Share works". The phone models were not given.

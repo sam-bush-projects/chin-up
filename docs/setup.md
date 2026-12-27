@@ -124,4 +124,4 @@ A spec stays `approved (… pending after merge)` until these are recorded in it
 | commit-conventions     | AC-7        | `pr-title` required (row above); a human opens a draft PR with a bad title   | pending                                             |
 | retro-collect-accuracy | AC-5        | `pnpm retro:collect --since 2026-12-25` after merge, `gh` signed in          | done 2026-12-27                                     |
 | usage-handoff          | AC-6        | Trusted local Pro or Max session, after merge; `check` fails at 1: restore   | pending                                             |
-| share-deck             | AC-5        | Slice 1 published at chinup-test.samuelbush.me/?decks; two phones            | pending                                             |
+| share-deck             | AC-5        | Slice 1 published at chinup-test.samuelbush.me/?decks; two phones            | done 2026-12-27                                     |
