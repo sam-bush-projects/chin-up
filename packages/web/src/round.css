@@ -1,5 +1,6 @@
-/* The ready and score screens. The countdown and word screens use style.css. */
-#app[data-screen="ready"] {
+/* The ready, paused and score screens. The countdown and word screens use style.css. */
+#app[data-screen="ready"],
+#app[data-screen="paused"] {
   align-items: center;
   justify-content: center;
   gap: 24px;

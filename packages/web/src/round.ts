@@ -6,6 +6,7 @@ export type Mark = Result | "time";
 export type View =
   | { phase: "countdown"; count: number }
   | { phase: "word"; word: string; secondsLeft: number; flash: Result | null }
+  | { phase: "paused" }
   | { phase: "score"; correct: number; seen: { word: string; mark: Mark }[] };
 
 const COUNTDOWN_MS = 3000;
@@ -28,16 +29,20 @@ export function createRound(
   random: () => number = Math.random,
 ) {
   const words = shuffle(deck, random);
-  const start = now + COUNTDOWN_MS;
-  const end = start + seconds * 1000;
+  let start = now + COUNTDOWN_MS;
+  let end = start + seconds * 1000;
   const seen: { word: string; mark: Mark }[] = [];
   let index = 0;
   let flash: { result: Result; until: number } | null = null;
   let over = false;
+  // Milliseconds left on the clock while paused.
+  let left: number | null = null;
+  // The last word at() handed out to be answered.
+  let given: number | null = null;
 
   // Catches up to `now`, so a late timer changes nothing.
   const advance = (now: number) => {
-    if (over) return;
+    if (over || left !== null) return;
     // A flash that lasts until the end or later never shows the next word.
     if (flash && now >= flash.until && flash.until < end) {
       flash = null;
@@ -58,8 +63,10 @@ export function createRound(
         const correct = seen.filter(({ mark }) => mark === "correct").length;
         return { phase: "score", correct, seen };
       }
+      if (left !== null) return { phase: "paused" };
       if (now < start) return { phase: "countdown", count: Math.ceil((start - now) / 1000) };
       const secondsLeft = Math.ceil((end - now) / 1000);
+      if (!flash) given = index;
       return { phase: "word", word: words[index]!, secondsLeft, flash: flash?.result ?? null };
     },
 
@@ -67,10 +74,30 @@ export function createRound(
     answer(result: Result, now: number): boolean {
       advance(now);
       // An answer exactly when the countdown ends counts; one exactly at the end does not.
-      if (over || now < start || flash) return false;
+      if (over || left !== null || now < start || flash || given !== index) return false;
       seen.push({ word: words[index]!, mark: result });
       flash = { result, until: now + FLASH_MS };
       return true;
+    },
+
+    /** Stops the clock. An answer still flashing is kept, and its word is done. */
+    pause(now: number): void {
+      advance(now);
+      if (over || left !== null) return;
+      if (flash) {
+        over = ++index === words.length || flash.until >= end;
+        flash = null;
+      }
+      left = end - Math.max(now, start);
+    },
+
+    /** Counts down again, then carries on with the time that was left. */
+    resume(now: number): void {
+      if (over || left === null) return;
+      start = now + COUNTDOWN_MS;
+      end = start + left;
+      left = null;
+      given = null;
     },
   };
 }

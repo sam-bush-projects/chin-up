@@ -16,12 +16,17 @@ Reviewed 2026-12-27 by the main session. Tests are in `packages/web/test/`, all 
   - `src/sample-deck.ts`, `src/round.css`. No `vh`, `vw` or `env()` in the CSS: they mean the wrong edges once the page turns.
   - `/` stays the tilt test, so its live procedures run as written. The round is at `/?round`, picked in `main.ts`.
   - It leaves `page.ts`, `style.css` and `fake-window.ts` alone: tilt-test slice 2 changes them.
-- Slice 2 (AC-5, AC-7 in `round-tilt.test.ts`; AC-6 in `round.test.ts`; AC-11 in `round-page.test.ts`; AC-10 live). Needs tilt-test slice 2 merged:
-  - `round.ts` gains `pause(now)`, `resume(now)` and a `paused` view. A pause in a flash keeps the answer.
-  - `src/wake-lock.ts` hides a missing API, a throw and a rejection. Ask again on Resume: the browser drops the lock when hidden.
-  - Call `startTilt()` first in the Start tap, once per page load; start the countdown when it settles. New `createDetector()` when each countdown ends.
-  - Turning is per screen: `data-turn` from `createDirection()` on every screen but ready. Resume is sideways, like the countdown it leads to.
-  - Swap the addresses (round at `/`, tilt at `/?tilt`) once tilt-test AC-5 and AC-7 are recorded. Merge the two element helpers. Add the AC-10 row to `docs/setup.md`.
+- Slice 2 (AC-5, AC-7 in `round-tilt.test.ts`; AC-6 in `round.test.ts`; AC-11 in `round-page.test.ts`; AC-10 live). Details added 2026-12-27 by the main session:
+  - **The 100 ms gap:** an answer counts only for a word the page has been given. `round.ts` remembers the last word `at()` returned outside a flash; `answer()` returns false when that is not the current word. One rule, for tilt and taps. Test it in `round.test.ts` under AC-3.
+  - `round.ts` gains `pause(now)`, `resume(now)` and the view `{phase:"paused"}`. A pause keeps the time left; Resume runs the 3-second countdown, then the same word shows. A pause in the countdown keeps the full time. A pause in a flash keeps the answer and moves to the next word, or to the score after the last word. Both do nothing once the round is over; a second pause changes nothing; `answer()` returns false while paused.
+  - `round-page.ts` pauses on `win.document`'s `visibilitychange` when `win.document.hidden`, and at the start of a round if the page is already hidden. Coming back never resumes by itself: `data-screen="paused"` shows one button, id `resume`.
+  - `src/wake-lock.ts`: `createWakeLock(win)` returns `{ on(), off() }`, over `win.navigator.wakeLock`. It hides a missing API, a throw and a rejection. `on()` runs in the tap itself (Start, Resume, Play again), because Safari may want one: in Start, straight after the `startTilt()` call, without awaiting it. `off()` runs at the score; a lock that arrives after `off()` is released. The browser drops the lock when hidden, so Resume asks again.
+  - Call `startTilt()` first in the Start tap, once per page load, and disable Start; the countdown starts when it settles. Its status text shows in the bar, id `status`.
+  - Readings reach the detector only while `data-screen` is `word`. New `createDetector()` each time a countdown ends.
+  - Turning is per screen: `data-turn` from one `createDirection()` on every screen but ready, which has no `data-turn`. Every reading and `resize` feeds it, on every screen. Paused is sideways, like the countdown it leads to.
+  - `fake-window.ts` gains `document` (an `EventTarget` with `hidden`), `navigator` and a way to hide and show the page. Elements still come from the global `document`.
+  - Merge the two element helpers into `src/el.ts`; the tilt page must not change otherwise. Add the AC-10 row to `docs/setup.md`.
+  - Not in this slice: swapping the addresses (round at `/`, tilt at `/?tilt`) and the tab title. They wait until tilt-test AC-5 and AC-7 are recorded.
 - Slice 3 (AC-8 in `round.test.ts`, AC-9 in `settings.test.ts`): `src/settings.ts` with defaults; save unlimited as a word, since JSON turns `Infinity` into `null`. One bad value resets both. A refused pass starts no flash and no lock.
 - Slice 1 is built before the tilt live results, which the spec lists as a dependency: it uses only the `Result` type from `tilt.ts`, so they can't change it.
 
@@ -29,15 +34,15 @@ Reviewed 2026-12-27 by the main session. Tests are in `packages/web/test/`, all 
 
 | #   | State       | Branch                         | PR  |
 | --- | ----------- | ------------------------------ | --- |
-| 1   | in review   | `claude/project-thread-8gh2fq` | #47 |
-| 2   | not started |                                |     |
+| 1   | merged      | `claude/project-thread-8gh2fq` | #47 |
+| 2   | in review   | `claude/project-thread-9jx6x5` |     |
 | 3   | not started |                                |     |
 
 ## Next session
 
-Start line: `Build slice 2 of docs/specs/play-round.md`, in a new session from latest main.
+Start line: `Build slice 3 of docs/specs/play-round.md`, in a new session from latest main.
 
-Now: slice 1 on branch claude/project-thread-8gh2fq (#47, base main), nothing uncommitted, last `pnpm check` passed, next action: once #47 has merged, start slice 2. The sideways tilt page (#50) is in main.
+Now: slice 2 on branch `claude/project-thread-9jx6x5` (base main), nothing uncommitted once its PR is open, last `pnpm check` passed, next action: once the PR has merged, start slice 3. AC-10 waits for Sam's phones.
 
 Read: this file, the spec, `packages/web/AGENTS.md`.
 
@@ -46,4 +51,5 @@ Lessons:
 - Cloud sessions start on Node 22. Install Node 26 with `nvm`, then `npm i -g pnpm@10.28.0`, because Node 26 has no corepack. Hooks and the commit need both on the `PATH`.
 - happy-dom does no layout. Check pages with Playwright against `vite preview`; `page.clock` plays a 60-second round in an instant.
 - The browser tab still says "Chin Up tilt test" on `/?round`. Fix it with the address swap.
-- The screen updates every 100 ms but `round.answer()` uses the exact time, so an answer in that gap can count for a word not shown yet. Settle it in slice 2, for tilt and taps together.
+- Slice 2 has no full screen code. The tilt page's thread may add a shared helper for Android, where the address bar takes about a fifth of a turned page.
+- Publishing works from a cloud session: the Cloudflare connector's `execute` tool uploads `dist` to `chin-up-test`.

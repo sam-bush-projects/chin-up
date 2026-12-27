@@ -1,14 +1,8 @@
+import { el } from "./el.js";
 import { goFullScreen } from "./full-screen.js";
 import { startTilt } from "./permission.js";
 import { createDetector, facingAngle, type Result } from "./tilt.js";
 import { createDirection } from "./word-direction.js";
-
-function el(tag: string, id: string, ...children: (Node | string)[]): HTMLElement {
-  const node = document.createElement(tag);
-  node.id = id;
-  node.append(...children);
-  return node;
-}
 
 /** The tilt test page. */
 export function mountPage(root: HTMLElement, win: Window & typeof globalThis): void {
