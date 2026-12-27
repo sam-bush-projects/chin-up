@@ -10,10 +10,10 @@ const DAMAGED = "This link is damaged or incomplete. Ask for a new one.";
 export function mountShared(root: HTMLElement, win: Window): void {
   root.dataset.screen = "shared";
 
-  const leave = (kept?: Promise<boolean>) => {
+  const leave = (justSaved?: Parameters<typeof mountDecks>[2]) => {
     // The deck data leaves the address bar.
     win.history.replaceState(null, "", "?decks");
-    mountDecks(root, win, kept);
+    mountDecks(root, win, justSaved);
   };
 
   const preview = (deck: Deck) => {
@@ -21,7 +21,7 @@ export function mountShared(root: HTMLElement, win: Window): void {
     const save = el("button", "save", "Save");
     const discard = el("button", "discard", "Don't save");
     save.addEventListener("click", () => {
-      if (saveDeck(win, deck)) leave(keepDecks(win));
+      if (saveDeck(win, deck)) leave({ deck, kept: keepDecks(win) });
       else message.textContent = REFUSED;
     });
     discard.addEventListener("click", () => leave());
