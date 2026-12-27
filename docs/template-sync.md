@@ -31,3 +31,4 @@ Since: 2026-12-25
 | #109        | adapted | #37  | Slice 2 of `commit-conventions`. Workflow, ruleset file and tests as in the template; own ruleset id, setup rows, handoff. |
 | #110        | adapted | #38  | Docs only: the text of `pr-loop`, with our own date; handoff slice states.                                                 |
 | #126        | adapted | #39  | Only what was new here: times, reply ids and where a "go on" counts. Step 13 had the rest since #27.                       |
+| #127        | adapted | #40  | Same limits and rule. The `test-pyramid` note has our own date and says the slow run was the template's.                   |
