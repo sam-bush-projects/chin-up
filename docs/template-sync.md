@@ -32,3 +32,4 @@ Since: 2026-12-25
 | #110        | adapted | #38  | Docs only: the text of `pr-loop`, with our own date; handoff slice states.                                                 |
 | #126        | adapted | #39  | Only what was new here: times, reply ids and where a "go on" counts. Step 13 had the rest since #27.                       |
 | #127        | adapted | #40  | Same limits and rule. The `test-pyramid` note has our own date and says the slow run was the template's.                   |
+| #128        | adapted | #41  | Slice 1 fix of `evidence-based-recommendations`. Code, tests and rule as in the template; own handoff state.               |

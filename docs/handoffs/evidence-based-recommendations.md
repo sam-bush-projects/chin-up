@@ -20,17 +20,17 @@ All tests are in `packages/harness/test/evidence.test.ts`, under `describe("evid
 Checker rules where the spec is silent:
 
 - No Limits row: that is the only error.
-- A question is a `- ` bullet at the start of a line under Open questions. No questions (empty, or text starting with `None`) pass, even with no `evidence-date`. Other text with no bullet is one question with no table.
+- A question is a `- ` bullet at the start of a line under Open questions. No questions (empty, or text starting with `None`) pass, even with no `evidence-date`. Plain text with a `None open.` line passes too, such as the template's guide text (template #128). Other text with no bullet is one question with no table.
 - With several dates in a `trend` source, the oldest counts. Dates inside links and code spans don't.
 - Not checked: that the bullet's `default:` matches the recommended row. The reviewer does that.
 
 ## Slices
 
-| #   | State     | Branch                         | PR  |
-| --- | --------- | ------------------------------ | --- |
-| 1   | merged    | `claude/project-thread-42uoiu` | #26 |
-| 2   | merged    | `claude/project-thread-s28h1h` | #28 |
-| 3   | in review | `claude/project-thread-pzq60c` | #30 |
+| #   | State  | Branch                         | PR  |
+| --- | ------ | ------------------------------ | --- |
+| 1   | merged | `claude/project-thread-42uoiu` | #26 |
+| 2   | merged | `claude/project-thread-s28h1h` | #28 |
+| 3   | merged | `claude/project-thread-pzq60c` | #30 |
 
 States: `not started`, `in progress`, `in review`, `merged`.
 
