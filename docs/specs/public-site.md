@@ -102,4 +102,5 @@ Product-owner decisions, dated.
 
 ## Live procedure results
 
-Not run yet.
+- AC-6: passed 2026-12-27, on the merge commit of #76 (`5e2a26f`). `curl -sI https://chinup-test.samuelbush.me` printed `HTTP/2 200` and `x-robots-tag: noindex`. The live page, script (`index-Bo95-Jag.js`) and stylesheet had the same SHA-256 as a build of that commit. The first two runs (#74, #76) failed with `No access to the specified service`: the token's Workers Scripts permission was limited to `samuelbush.me`. The site stayed as it was. Sam widened it to the account, and a re-run of #76's job passed.
+- AC-7: not run yet.

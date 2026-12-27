@@ -51,15 +51,15 @@ Docs only: Sam presses the button; record AC-6 and AC-7, close the spec, delete 
 | #   | State       | Branch                         | PR  |
 | --- | ----------- | ------------------------------ | --- |
 | 1   | merged      | `claude/project-thread-y1aon9` | #72 |
-| 2   | in review   | `claude/project-thread-crlewm` | #74 |
+| 2   | merged      | `claude/project-thread-crlewm` | #74 |
 | 3   | not started |                                |     |
 
 ## Next session
 
 Start line: `Build slice 3 of docs/specs/public-site.md`, in a new session from latest main.
 
-Now: branch `claude/project-thread-crlewm`, nothing uncommitted, last `pnpm check` passed, next action: Sam saves both Cloudflare secrets, then queue slice 2's PR when its checks are green.
+Now: slice 2 is merged and AC-6 passed, nothing uncommitted, last `pnpm check` passed, next action: Sam runs the `publish` workflow by hand on `main`, then slice 3 records AC-7.
 
 Read: this file, the spec, `packages/web/AGENTS.md`, `docs/setup.md`.
 
-Lessons: the first merge after the secrets are set runs AC-6: read the `publish` run, then compare the live script file with that commit's build. `AGENTS.md` is 4 bytes under its cap. `publish.yml` has never run on GitHub before slice 2 merges.
+Lessons: AC-6 is recorded in the spec. The token's Workers Scripts permission must cover the entire account (`docs/setup.md`). A cloud session's network may refuse `chinup.samuelbush.me`: allow the host first. `AGENTS.md` is 4 bytes under its cap.
