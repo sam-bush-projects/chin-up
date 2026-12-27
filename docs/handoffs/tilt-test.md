@@ -17,6 +17,11 @@ Approved 2026-12-26 by Sam, with the spec.
   - `page.ts` sets `root.dataset.turn` on mount, on each reading and on the window's `resize` event. Upright is `win.innerHeight > win.innerWidth`.
   - `style.css` turns `#app` itself, so everything in it turns. Turned, it is `100dvh` wide and `100dvw` high, and the safe-area padding turns with it. The answer buttons are 25% of the page's height, not `25vh`.
   - Tests: AC-6 in `word-direction.test.ts`: the function, and the mounted page through `data-turn`. `fake-window.ts` gains `innerWidth`, `innerHeight` and a way to resize. happy-dom does no layout, so the main session checks the CSS in a real browser.
+- Slice 3, reviewed 2026-12-27 by the main session. Start goes full screen:
+  - `packages/web/src/full-screen.ts`: `goFullScreen(win: Window): void`. It calls `win.document?.documentElement?.requestFullscreen?.({ navigationUI: "hide" })` and swallows both a throw and a rejection. No unprefixed method, no call.
+  - `page.ts` calls it in the Start click handler, right after `startTilt(...)`, with nothing awaited between them. `startTilt` asks for permission before its first `await`, so permission comes first and both are inside the tap.
+  - `round-page.ts` is not touched: `play-round` calls the helper from its own Start.
+  - Tests: AC-8 in `full-screen.test.ts`: the mounted page with a fake `document.documentElement` on the fake window (order, once, options), a rejecting, a throwing and a missing `requestFullscreen`.
 - Slice 1 touches more than 4 source files because it sets up the package. It stays one slice: a part of it could not be tried on a phone.
 - Watch in AC-7: Android can lock rotation in landscape, which could show the word upside down. Fixing that needs a spec change.
 
@@ -25,13 +30,14 @@ Approved 2026-12-26 by Sam, with the spec.
 | #   | State     | Branch                         | PR  |
 | --- | --------- | ------------------------------ | --- |
 | 1   | merged    | `claude/project-thread-6f86x5` | #31 |
-| 2   | in review | `claude/project-thread-jpg4oa` |     |
+| 2   | merged    | `claude/project-thread-jpg4oa` | #50 |
+| 3   | in review | `claude/project-thread-jpg4oa` |     |
 
 ## Next session
 
 Start line: `Record the live results of docs/specs/tilt-test.md`, in a new session from latest main, once Sam has tried AC-5 and AC-7 on both phones. No slice is left to build.
 
-Now: branch `claude/project-thread-jpg4oa` (slice 2), nothing uncommitted, last `pnpm check` passed, next action: merge slice 2's PR, then Sam runs AC-5 and AC-7.
+Now: branch `claude/project-thread-jpg4oa` (slice 3), nothing uncommitted, last `pnpm check` passed, next action: merge slice 3's PR, then Sam runs AC-5 and AC-7.
 
 Read: this file, the spec, `packages/web/AGENTS.md`.
 

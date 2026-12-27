@@ -1,3 +1,4 @@
+import { goFullScreen } from "./full-screen.js";
 import { startTilt } from "./permission.js";
 import { createDetector, facingAngle, type Result } from "./tilt.js";
 import { createDirection } from "./word-direction.js";
@@ -48,6 +49,7 @@ export function mountPage(root: HTMLElement, win: Window & typeof globalThis): v
         if (result) record(result);
       },
     );
+    goFullScreen(win); // after the permission request, which would lose the tap
   });
 
   root.replaceChildren(
