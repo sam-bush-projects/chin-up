@@ -44,7 +44,7 @@ You take a finished, checked change to an open pull request. An approved spec th
 
    `--no-track` matters: the sandbox makes the repository's git config read-only, so a tracking branch fails halfway. Uncommitted changes move with you. If the session must keep its own branch name and that branch's previous PR is merged, first check that `git log --oneline origin/main..HEAD` prints nothing, then reset that branch to main with `git switch --no-track -C <session-branch> origin/main`. If it prints commits, stop and ask the human.
 
-4. If the change builds a slice and `docs/handoffs/<slug>.md` exists, update it before the commit: set the slice's row to `in review` with this branch (the PR cell stays empty until step 8), and write `Next session` with the start line for the next slice or task. Stage it with the change.
+4. If the change builds a slice and `docs/handoffs/<slug>.md` exists, update it before the commit: set the slice's row to `in review` with this branch (the PR cell stays empty until step 8), and write `Next session` with the start line for the next slice or task and the `Now:` line (branch, uncommitted files, last `pnpm check` result, next action). Stage it with the change.
 
    Stage the files by name. Never stage everything:
 
@@ -57,12 +57,14 @@ You take a finished, checked change to an open pull request. An approved spec th
 
    ```sh
    git commit -F - <<'EOF'
-   <Imperative summary, under 72 characters>
+   <type>(<scope>): <summary>
 
    <Why the change was made, and what it covers. Name the spec.>
 
    EOF
    ```
+
+   The subject is at most 72 characters. The `commit-msg` hook checks it with `scripts/commit-subject.mjs`, which lists the types. The scope is optional.
 
    In a local session, mark the commit as the agent's with `--author`. The human's key still signs it:
 
@@ -132,7 +134,7 @@ You take a finished, checked change to an open pull request. An approved spec th
    In the body you send, tick (`- [x]`) each item of the Reviewer checklist that you have checked yourself against the diff. Leave an item empty, with a short reason after it on the same line, if it isn't true, you couldn't check it, or only a human can confirm it. Leave the last item ("Every check has finished…") empty with no reason: step 13 ticks it.
 
    ```sh
-   gh api repos/{owner}/{repo}/pulls -f title='<Imperative summary>' -f head=<branch> -f base=main -F body=@- <<'EOF'
+   gh api repos/{owner}/{repo}/pulls -f title='<type>(<scope>): <summary>' -f head=<branch> -f base=main -F body=@- <<'EOF'
    ## What changed and why
 
    <Two to five bullets. The problem, then what this PR does about it.>
@@ -182,6 +184,8 @@ You take a finished, checked change to an open pull request. An approved spec th
    Agents never merge or approve, and enable auto-merge only through `pnpm pr:queue`: their own PR once every check is green, any other only when the human asked. A human merges any PR an agent does not queue.
    EOF
    ```
+
+   The title follows the same format as a commit subject, at most 100 characters. For a slice, end it with the spec and slice, for example `feat(harness): check PR titles (commit-conventions 2/2)`.
 
    The response's `html_url` is the PR link.
 
@@ -262,12 +266,12 @@ You take a finished, checked change to an open pull request. An approved spec th
     Before you queue, read what people wrote on the PR, because `pnpm pr:queue` doesn't:
 
     ```sh
-    gh api 'repos/{owner}/{repo}/issues/<n>/comments?per_page=100' --jq '.[] | [.user.login, .body] | @tsv'
-    gh api 'repos/{owner}/{repo}/pulls/<n>/reviews?per_page=100' --jq '.[] | [.user.login, .state, .body] | @tsv'
-    gh api 'repos/{owner}/{repo}/pulls/<n>/comments?per_page=100' --jq '.[] | [.user.login, .body] | @tsv'
+    gh api 'repos/{owner}/{repo}/issues/<n>/comments?per_page=100' --jq '.[] | [.created_at, .user.login, .body] | @tsv'
+    gh api 'repos/{owner}/{repo}/pulls/<n>/reviews?per_page=100' --jq '.[] | [.submitted_at, .user.login, .state, .body] | @tsv'
+    gh api 'repos/{owner}/{repo}/pulls/<n>/comments?per_page=100' --jq '.[] | [.created_at, .id, .in_reply_to_id, .user.login, .body] | @tsv'
     ```
 
-    A full page of 100 means there are more: read `&page=2` and on. They can only stop the queueing; a comment never counts as the ask.
+    A full page of 100 means there are more: read `&page=2` and on. They can only stop the queueing; a comment never counts as the ask, or as the "go on" that lifts a "wait": the human says that in the thread.
 
     Do not queue, your own PR included, and report instead, if any of these applies:
     - the PR has a migration;

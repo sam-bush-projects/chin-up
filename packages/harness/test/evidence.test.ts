@@ -74,13 +74,36 @@ describe("evidence-based-recommendations", () => {
     expect(await run(none)).toEqual([]);
   });
 
-  it.each(["1. Which cap?", "* Which cap?", "Which cap?"])(
-    "AC-1: a question that is not a `- ` bullet (%s) is not skipped",
-    async (question) => {
-      const text = `---\nevidence-date: 2026-12-17\n---\n\n## Open questions\n\n${question}\n`;
-      expect(await run(text)).toEqual(["good: open question 1 has no options table"]);
-    },
-  );
+  it("AC-1: `None open.` below the template's guide text is no open question", async () => {
+    const guide = sectionText(read("docs/specs/_template.md"), "Open questions")
+      .split(/^- /m)[0]
+      ?.trim();
+    expect(guide, "the template has guide text above its first question").toContain("None open.");
+    const text = `---\nstatus: approved\n---\n\n## Open questions\n\n${guide}\n`;
+    expect(await run(`${text}\nNone open.\n`)).toEqual([]);
+    expect(await run(text), "the guide text alone doesn't answer").toContain(
+      "good: open question 1 has no options table",
+    );
+  });
+
+  it.each([
+    "1. Which cap?",
+    "* Which cap?",
+    "Which cap?",
+    "1. Which cap\n\nNone open.",
+    "2) Which cap\n\nNone open.",
+    "* Which cap\n\nNone open.",
+    "+ Which cap\n\nNone open.",
+    "Guide text.\n\n  - Which cap\n\nNone open.",
+    "### Which cap\n\nNone open.",
+    "| Option | Basis |\n\nNone open.",
+    "**Which cap?**\n\nNone open.",
+    "**Cap value.** → default: A.\n\nNone open.",
+    "Guide text.\n\nNone open except the cap.",
+  ])("AC-1: a question that is not a `- ` bullet (%j) is not skipped", async (question) => {
+    const text = `---\nevidence-date: 2026-12-17\n---\n\n## Open questions\n\n${question}\n`;
+    expect(await run(text)).toEqual(["good: open question 1 has no options table"]);
+  });
 
   it("AC-1: the repo's specs pass, exempt only by name, this spec not among them", async () => {
     const { check, legacy } = await load();
@@ -213,5 +236,37 @@ describe("evidence-based-recommendations", () => {
     expect(step).toMatch(/\b(missing|no|without)\b[^.]*\bsource|\bsource\b[^.]*\bmissing\b/i);
     for (const part of ["Trend source max age", "default:", "(recommended)", "Should fix"])
       expect(step).toContain(part);
+  });
+
+  it("AC-7: the retro template tables each lesson's retro:collect measure and this week's value", () => {
+    const changes = flat(sectionText(read("docs/retros/_template.md"), "Changes made"));
+    expect(changes).toContain("| Lesson | Measure | This week |");
+    expect(changes, "the measure is a collector column").toContain("retro:collect");
+  });
+
+  it("AC-7: the retro template's Data compares each measure with the previous retro", () => {
+    const data = sectionText(read("docs/retros/_template.md"), "Data");
+    expect(flat(data)).toContain("| Lesson | Measure | Value then | Value now |");
+    const lines = data.split("\n");
+    const line = lines.find((text) => /\b(previous|last)\b[^.]*\bretro\b/i.test(text));
+    expect(line, "a Data line names the previous retro").toBeDefined();
+    expect(line).toMatch(/\bmeasure/i);
+  });
+
+  it.each([
+    [
+      "names each lesson's column and its value this week",
+      [/\blesson/i, /retro:collect/, /\bcolumn\b/i, /\bvalue\b/i, /\bthis week\b/i],
+    ],
+    [
+      "compares the value with the previous retro's",
+      [/\bcompare/i, /\b(previous|last)\b[^.]*\bretro\b/i, /\b(measure|value)/i],
+    ],
+  ])("AC-7: a retro step %s", (name, wanted) => {
+    const steps = sectionText(read(".claude/skills/retro/SKILL.md"), "Steps")
+      .split(/^(?=\d+\. )/m)
+      .map(flat);
+    const found = steps.some((step) => wanted.every((part) => part.test(step)));
+    expect(found, `one Steps item ${name}`).toBe(true);
   });
 });

@@ -86,7 +86,7 @@ const maxTurns = (text: string, n: number) => new RegExp(`^maxTurns: ${n}$`, "m"
  * text of the row's "Set in" file and the row's value.
  */
 const LIMIT_PATTERNS: Record<string, (text: string, n: number) => boolean> = {
-  "Review rounds with blocking findings before asking a human": (text, n) =>
+  "Review rounds before asking a human": (text, n) =>
     sectionText(text, "Subagents").replace(/\*\*/g, "").includes(`${n} review rounds`),
   "CI fix rounds before asking a human": (text, n) => text.includes(`${n} CI fix rounds`),
   "`planner` maxTurns": maxTurns,
@@ -115,6 +115,8 @@ const LIMIT_PATTERNS: Record<string, (text: string, n: number) => boolean> = {
   },
   "Conflict autofix PRs per run": (text, n) => new RegExp(`MAX_PRS = ${n}(?![0-9])`).test(text),
   "AGENTS.md size": (text, n) => new RegExp(`AGENTS\\.md size: ${n}(?![0-9])`).test(text),
+  "Usage handoff threshold": (text, n) =>
+    new RegExp(`Usage handoff threshold: ${n}(?![0-9])`).test(text),
   "Trend source max age": (text, n) => new RegExp(`Trend source max age: ${n}(?![0-9])`).test(text),
 };
 

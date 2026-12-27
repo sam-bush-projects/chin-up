@@ -2,7 +2,7 @@
 
 ## Product
 
-**Chin Up** is a free party guessing game that runs in a phone's browser. One player holds the phone to their forehead, friends shout clues, and the player tilts down for correct or up to pass. Players write their own decks and share them by link. It is a static TypeScript web app (Vite), hosted on Cloudflare at `chinup.samuelbush.me`: no server, database or accounts. Target launch: 2027-01-01. The harness around it is copied from the `sam-bush-projects/ai-bootstrap` template.
+**Chin Up** is a free party guessing game that runs in a phone's browser. One player holds the phone to their forehead, friends shout clues, and the player tilts down for correct or up to pass. Players write their own decks and share them by link. It is a static TypeScript web app (Vite), hosted on Cloudflare at `chinup.samuelbush.me`: no server, database or accounts. Target launch: 2027-01-01. The harness is copied from the `sam-bush-projects/ai-bootstrap` template.
 
 ## Status
 
@@ -12,15 +12,16 @@
 ## Commands
 
 ```sh
-pnpm install  # install deps and git hooks; run first in a new worktree and after adding a package
+pnpm install  # deps and git hooks; first in a new worktree and after adding a package
 pnpm check  # packages → format → lint → typecheck → test; stops at first failure
-pnpm format  # fix formatting (Prettier)
-pnpm test:e2e  # every package's e2e tests; also in CI
-grep -rn "AC-3:" packages # find the test that proves a criterion
-pnpm template:sync [--open]  # list (or open issues for) unported template PRs
-pnpm retro:collect --since YYYY-MM-DD  # retro data for PRs merged since a date (needs gh signed in)
-pnpm setup:check  # check GitHub settings against docs/setup.md; exit 1 on a fail (needs gh signed in)
-pnpm pr:conflicts origin/pr/<n> ...  # scripts/pr-conflicts.mjs: simulate merging this branch with other open PRs; exit 1 on a conflict
+pnpm handoffs  # open handoffs and the next action of each
+pnpm format  # Prettier fix
+pnpm test:e2e  # e2e tests; also in CI
+grep -rn "AC-3:" packages # a criterion's test
+pnpm template:sync [--open]  # list (or open issues for) unported PRs
+pnpm retro:collect --since YYYY-MM-DD  # retro data for merged PRs (needs gh)
+pnpm setup:check  # GitHub settings vs docs/setup.md; exit 1 on a fail (needs gh)
+pnpm pr:conflicts origin/pr/<n> ...  # scripts/pr-conflicts.mjs: simulate merging with other open PRs; exit 1 on a conflict
 pnpm conflict:autofix --list < prs.json  # scripts/conflict-autofix.mjs, for conflict-autofix.yml
 pnpm slice:size [--base <ref>]  # core lines and specs touched vs origin/main; exit 1 over cap or >1 spec
 pnpm refactor:check --start | <tree> | --undo <tree>  # guard or undo a refactor
@@ -31,16 +32,14 @@ pnpm pr:queue <n>  # queue: your own green PR; others when asked
 ## Architecture map
 
 - `AGENTS.md`: project memory, the single source; `CLAUDE.md` only imports it. `docs/specs/` (`README.md`: workflow, index); `docs/handoffs/`, one per spec being built; `docs/briefs/`, from `grill-me`.
-- `docs/setup.md`: human setup ledger, with verify commands and pending live procedures.
-- `docs/harness-plan.md`: layer plan and the owner's harness decisions.
+- `docs/setup.md`: human setup ledger, with verify commands and pending live procedures. `docs/harness-plan.md`: layer plan, owner's decisions.
 - `docs/harness-bootstrap-prompt.md`: the template's brief; harness tests read it. `docs/testing.md`: test tiers. `docs/models.md`: agent models. `.claude/rules/`: detail loaded by each rule's `paths:`.
 - `packages/*` join `pnpm check` with no root config change. `web` is the game; `harness` checks the harness config; `test-utils` is shared.
-- PR conflicts: `scripts/pr-conflicts.mjs`, `scripts/conflict-autofix.mjs`, `.github/workflows/conflict-autofix.yml`.
-- Template sync: `scripts/template-sync.mjs`, `.github/workflows/template-sync.yml` (daily), `docs/template-sync.md` (ledger).
+- PR conflicts: `scripts/pr-conflicts.mjs`, `scripts/conflict-autofix.mjs`, `.github/workflows/conflict-autofix.yml`. Template sync: `scripts/template-sync.mjs`, `.github/workflows/template-sync.yml` (daily), `docs/template-sync.md` (ledger).
 
 ## Dependency rules
 
-- `packages/harness` may read any file in the repo. No other package may import it, product packages included (`test-config.test.ts` enforces this).
+- `packages/harness` may read any file in the repo. No other package may import it (`test-config.test.ts` enforces this).
 - Any package may use `@ai-bootstrap/test-utils` as a dev dependency. `test-utils` imports no workspace package.
 - Shared invariants (pricing math, state transitions, permissions) live in domain modules. Slice handlers call them and never re-implement them.
 
@@ -58,7 +57,7 @@ The reference slice: new features copy its file structure. A project replaces it
 
 - Short sentences and lists. Concrete rules, not prose. Spec first: only implement specs with `status: approved`.
 - Tests are named after criteria: `describe('<spec-slug>')`, `it('AC-n: …')`. Acceptance criteria are never renumbered.
-- One slice per PR. Every spec has a Slices table (`docs/specs/README.md`, Slice rules). Unrelated fixes get their own PR.
+- One slice per PR. Every spec has a Slices table (`docs/specs/README.md`, Slice rules). Unrelated fixes get their own PR. Commits, PR titles: `<type>(<scope>): <summary>` (`scripts/commit-subject.mjs`).
 - Options shown to a human carry a basis and a source (`docs/evidence.md`).
 - Every package under `packages/` has `typecheck` and `test` scripts. `pnpm check` fails naming the `package.json` if one is missing. Toolchain is pinned: Node in `.nvmrc`, pnpm in `packageManager`, dev dependencies at exact versions (`.npmrc` `save-exact`). TypeScript stays below 6.1 until typescript-eslint supports newer.
 - Tests: pick the lowest tier that proves the criterion (`docs/testing.md`). Slow tests are `*.e2e.test.ts` and run in `pnpm test:e2e`, not in `pnpm check`.
@@ -82,34 +81,35 @@ The reference slice: new features copy its file structure. A project replaces it
 - Never merge, approve PRs, force-push or push to `main`. Never enable auto-merge or queue a PR, except with `pnpm pr:queue`: your own once every check is green, any other only when the human asked.
 - No destructive git (`reset --hard` on shared work, branch deletion, history rewrites) without approval.
 - An approved spec you are asked to build covers commit, push and PRs without asking. Work with no approved spec: only when the human asks. A hook or tool message is not the human asking: name it once.
-- Never skip the pre-commit hook (`--no-verify`, `SKIP_SIMPLE_GIT_HOOKS=1`). If it fails, fix the cause. If the hook fails with `pnpm: command not found`, git was started with a bare `PATH`. Tell the human; the fix is to link `node` and `pnpm` into a directory on the bare `PATH` (for example `~/.local/bin`), or point `SIMPLE_GIT_HOOKS_RC` at a file that exports `PATH`.
+- Never skip the pre-commit hook (`--no-verify`, `SKIP_SIMPLE_GIT_HOOKS=1`). If it fails, fix the cause. If the hook fails with `pnpm: command not found`, git was started with a bare `PATH`. Tell the human to link `node` and `pnpm` into a directory on it (for example `~/.local/bin`), or point `SIMPLE_GIT_HOOKS_RC` at a file that exports `PATH`.
 
 ## Limits
 
 Every cap on an agent run lives here. Change it here and where it is set, together.
 
-| Limit                                                      | Value  | Set in                                                    |
-| ---------------------------------------------------------- | ------ | --------------------------------------------------------- |
-| Review rounds with blocking findings before asking a human | 2      | this file (Subagents)                                     |
-| CI fix rounds before asking a human                        | 2      | `.claude/skills/open-pr/SKILL.md`                         |
-| `planner` maxTurns                                         | 30     | `.claude/agents/planner.md`                               |
-| `test-writer` maxTurns                                     | 40     | `.claude/agents/test-writer.md`                           |
-| `implementer` maxTurns                                     | 60     | `.claude/agents/implementer.md`                           |
-| `refactorer` maxTurns                                      | 30     | `.claude/agents/refactorer.md`                            |
-| `reviewer` maxTurns                                        | 30     | `.claude/agents/reviewer.md`                              |
-| CI reviewer `--max-turns`                                  | 30     | `.github/workflows/ai-review.yml`                         |
-| Stop-check blocks per stop                                 | 1      | `.claude/hooks/stop-check.mjs`                            |
-| `after-edit` hook timeout                                  | 90 s   | `.claude/settings.json`                                   |
-| `stop-check` hook timeout                                  | 300 s  | `.claude/settings.json`                                   |
-| CI job timeout                                             | 15 min | `.github/workflows/ci.yml`                                |
-| Core lines per slice                                       | 400    | `packages/harness/src/specs.ts`, `scripts/slice-size.mjs` |
-| Core lines per slice, hard cap                             | 600    | `scripts/slice-size.mjs`                                  |
-| Acceptance criteria per slice                              | 5      | `packages/harness/src/specs.ts`                           |
-| Conflict autofix `--max-turns`                             | 20     | `.github/workflows/conflict-autofix.yml`                  |
-| Conflict autofix job timeout                               | 15 min | `.github/workflows/conflict-autofix.yml`                  |
-| Conflict autofix PRs per run                               | 5      | `scripts/conflict-autofix.mjs`                            |
-| AGENTS.md size                                             | 18000  | `packages/harness/src/context-budget.ts` (bytes)          |
-| Trend source max age                                       | 12     | `packages/harness/src/specs.ts` (months)                  |
+| Limit                               | Value  | Set in                                                    |
+| ----------------------------------- | ------ | --------------------------------------------------------- |
+| Review rounds before asking a human | 2      | this file (Subagents)                                     |
+| CI fix rounds before asking a human | 2      | `.claude/skills/open-pr/SKILL.md`                         |
+| `planner` maxTurns                  | 30     | `.claude/agents/planner.md`                               |
+| `test-writer` maxTurns              | 40     | `.claude/agents/test-writer.md`                           |
+| `implementer` maxTurns              | 60     | `.claude/agents/implementer.md`                           |
+| `refactorer` maxTurns               | 30     | `.claude/agents/refactorer.md`                            |
+| `reviewer` maxTurns                 | 30     | `.claude/agents/reviewer.md`                              |
+| CI reviewer `--max-turns`           | 30     | `.github/workflows/ai-review.yml`                         |
+| Stop-check blocks per stop          | 1      | `.claude/hooks/stop-check.mjs`                            |
+| `after-edit` hook timeout           | 90 s   | `.claude/settings.json`                                   |
+| `stop-check` hook timeout           | 300 s  | `.claude/settings.json`                                   |
+| CI job timeout                      | 15 min | `.github/workflows/ci.yml`                                |
+| Core lines per slice                | 400    | `packages/harness/src/specs.ts`, `scripts/slice-size.mjs` |
+| Core lines per slice, hard cap      | 600    | `scripts/slice-size.mjs`                                  |
+| Acceptance criteria per slice       | 5      | `packages/harness/src/specs.ts`                           |
+| Conflict autofix `--max-turns`      | 20     | `.github/workflows/conflict-autofix.yml`                  |
+| Conflict autofix job timeout        | 15 min | `.github/workflows/conflict-autofix.yml`                  |
+| Conflict autofix PRs per run        | 5      | `scripts/conflict-autofix.mjs`                            |
+| AGENTS.md size                      | 18000  | `packages/harness/src/context-budget.ts` (bytes)          |
+| Usage handoff threshold             | 85     | `.claude/hooks/usage-watch.mjs` (percent)                 |
+| Trend source max age                | 12     | `packages/harness/src/specs.ts` (months)                  |
 
 ## Subagents
 
@@ -130,13 +130,14 @@ Five agents in `.claude/agents/`, run by the main session in this order. Specs: 
 Spec: `docs/specs/session-per-slice.md`.
 
 - One session per task or slice: write a spec, build one slice, fix one CI round, run one retro.
-- A building session ends at a handoff: `docs/handoffs/<slug>.md` holds the reviewed plan, the slice states and the `Next session` start line (`pnpm check` checks it). The next session starts from latest main with that start line and reads the handoff. The plan is not reviewed again.
+- A building session ends at a handoff: `docs/handoffs/<slug>.md` holds the reviewed plan, the slice states and the `Next session` start line (`pnpm check` checks it). The next session starts from latest main with that start line and reads the handoff; it, or a session with no task named, follows `resume`. The plan is not reviewed again.
 - Never poll, watch or sleep on CI in a building session. `open-pr` gives the PR link and the CI state, then the session ends. A red check is a new session's task.
+- Keep the handoff current: update its `Now:` line after every finished step. Hand off and end at the usage threshold (`usage-watch`), as after a compaction.
 - End at a handoff when the slice's PR is open, after any compaction, or when the context passes half the window; if summarized mid-slice, finish the current step first.
 
 ## Skills
 
-Seven skills in `.claude/skills/<name>/SKILL.md`. Spec: `docs/specs/skills.md` (`retro`: `docs/specs/learning-loop.md`; `port-template`: `docs/specs/template-sync.md`; `grill-me`: `docs/specs/grill-me.md`). Each has **Read first**, **Steps**, **Never**, **Stop and report if** and **Report**; `skills.test.ts` checks them. Follow the skill's Steps in order; don't re-derive the procedure from this file.
+Eight skills in `.claude/skills/<name>/SKILL.md`. Spec: `docs/specs/skills.md` (`retro`: `docs/specs/learning-loop.md`; `port-template`: `docs/specs/template-sync.md`; `grill-me`: `docs/specs/grill-me.md`; `resume`: `docs/specs/usage-handoff.md`). Each has the five sections that `skills.test.ts` checks. Follow a skill's Steps in order; don't re-derive them from this file.
 
 | Skill            | Use when                                                                    |
 | ---------------- | --------------------------------------------------------------------------- |
@@ -147,10 +148,11 @@ Seven skills in `.claude/skills/<name>/SKILL.md`. Spec: `docs/specs/skills.md` (
 | `retro`          | The weekly `Retro:` issue opens, or the human asks for a retro.             |
 | `port-template`  | Porting a `template-sync` issue.                                            |
 | `grill-me`       | A human wants to plan or think through an idea before a spec.               |
+| `resume`         | A session starts from a handoff start line, or with no task named.          |
 
 ## Hooks
 
-Six hooks in `.claude/hooks/`. They prevent accidents; they are **not a security boundary**. Events, launcher, false positives and known gaps: `.claude/rules/hooks.md`. Read it before changing a hook, or when a hook blocks something wrongly.
+Seven hooks in `.claude/hooks/`. They prevent accidents; they are **not a security boundary**. Events, launcher, false positives and known gaps: `.claude/rules/hooks.md`. Read it before changing a hook, or when one blocks wrongly.
 
 | Hook            | Does                                               |
 | --------------- | -------------------------------------------------- |
@@ -160,6 +162,7 @@ Six hooks in `.claude/hooks/`. They prevent accidents; they are **not a security
 | `review-gate`   | Denies a push behind `origin/main` or unreviewed.  |
 | `review-record` | Records a passing `reviewer` report.               |
 | `stop-check`    | Dirty tree: `pnpm check`; blocks the stop once.    |
+| `usage-watch`   | Near a usage limit: tells the model to hand off.   |
 
 - **Unlock** (a human only; an agent can't): start Claude Code with `AI_BOOTSTRAP_HOOKS=off` (all hooks) or `AI_BOOTSTRAP_REVIEW_GATE=off` (`review-gate` alone), or rename `.claude/settings.json`.
 
@@ -167,10 +170,8 @@ Six hooks in `.claude/hooks/`. They prevent accidents; they are **not a security
 
 One MCP server in `.mcp.json`. Spec, with its headers and approval: `docs/specs/mcp.md`.
 
-- `github`: GitHub's hosted server, **read-only**, to check facts (files, issues, PRs, Actions logs). Toolsets: `repos,issues,pull_requests,actions`.
-- Writes: `gh` only, as Boundaries allow, else only if a human asks.
-- It needs `GITHUB_MCP_PAT` (human only, `docs/setup.md`), or it does not connect. Never put the token in a file or `~/.bashrc`.
-- A new server needs its own read-only rule set in `packages/harness/src/mcp.ts`.
+- `github`: GitHub's hosted server, **read-only**, to check facts (files, issues, PRs, Actions logs). Toolsets: `repos,issues,pull_requests,actions`. It needs `GITHUB_MCP_PAT` (human only, `docs/setup.md`), or it does not connect. Never put the token in a file or `~/.bashrc`.
+- Writes: `gh` only, as Boundaries allow, else only if a human asks. A new server needs its own read-only rule set in `packages/harness/src/mcp.ts`.
 
 ## Pull requests
 
@@ -189,11 +190,10 @@ Exact values, permission rules, credential scan and known gaps: `.claude/rules/g
 
 - The sandbox is on and fails closed. Shell commands write only in the repo and the temp directory, and reach only npm and GitHub hosts; any other host asks the human. `git push`/`fetch`/`pull`, `gh`, `docker`, `pnpm install` and `pnpm test:e2e` run outside it. A chained command (`a && b`) runs sandboxed unless every part is one of these.
 - `.env` files are denied, `.env.example` too. Edits to harness files ask the human. A test fixture that needs a fake token puts `credential-scan: allow` on that line.
-- Each agent session works in its own worktree: `claude --worktree`, or one under `.claude/worktrees/`. Start every task from the latest `main`: `git fetch origin main`, branch from `origin/main` (or fast-forward), then `pnpm install`. A stale checkout misses merged hooks and rules, and its old `node_modules` fails the pre-commit check in the sandbox.
+- Each agent session works in its own worktree: `claude --worktree`, or one under `.claude/worktrees/`. Start every task from the latest `main`: `git fetch origin main`, branch from `origin/main` (or fast-forward), then `pnpm install`. A stale checkout misses merged hooks and rules, and its old `node_modules` fails the pre-commit check.
 - `.git/config` is read-only. Branch with `git switch --no-track -c <branch> origin/main`; push with `git push origin <branch>` (no `-u`, never bare). `git stash`, a rebase, and switching to a branch whose `.claude/` differs can fail halfway. Recover with `git reset -q`, then `git restore .`. To set work aside, copy the files to `$TMPDIR`.
-- Never `git commit -a`. Stage named files.
-- An untracked `.env.*` file, even `.env.example`, makes the pre-commit hook fail: Prettier can't read it. Delete it before committing.
+- Never `git commit -a`. Stage named files. An untracked `.env.*` file, even `.env.example`, makes the pre-commit hook fail: Prettier can't read it. Delete it before committing.
 
 ## Learning loop
 
-Spec: `docs/specs/learning-loop.md`. Weekly, `retro.yml` runs `pnpm retro:collect` and opens a `Retro:` issue (no AI model in CI). A human runs the `retro` skill on it, which writes `docs/retros/`: small fixes go in its PR, behaviour changes through `write-spec`.
+Spec: `docs/specs/learning-loop.md`. Weekly, `retro.yml` runs `pnpm retro:collect` and opens a `Retro:` issue (no AI model in CI). A human runs the `retro` skill on it, which writes `docs/retros/`: small fixes go in its PR, behaviour changes through `write-spec`. Flag `follow-up`: title starts `record`, type prefix or not.

@@ -26,6 +26,8 @@ Approved 2026-12-26 by Sam, with the spec.
 
 Start line: `Build slice 2 of docs/specs/tilt-test.md`, in a new session from latest main.
 
+Now: branch `claude/project-thread-6f86x5` (PR 31, slice 1), nothing uncommitted, last `pnpm check` passed, next action: merge PR 31 once its checks are green, then open slice 2's PR.
+
 Read: this file, the spec, `packages/web/AGENTS.md`.
 
 Lessons:
@@ -33,5 +35,5 @@ Lessons:
 - Cloudflare adds a bot-check script to every HTML page on this domain unless `Cache-Control` has `no-transform`. After publishing, compare the live HTML with `dist/index.html`.
 - First Android try, 2026-12-26: tilt fired both ways, but the window stayed upright and Sam said "The ui is vertical instead of horizontal". So slice 2 turns the whole page (word, buttons, status line), not only the word. Update the spec's Word direction rule with Sam's request in that slice.
 - Looking down at the phone is about +45 degrees, so lowering it to read the counts can add a Pass. In AC-5 and AC-7, read the counts with the phone still upright.
-- Commits must be signed. The sandbox hides the signing key, so Sam runs `git commit` in their own terminal.
+- Commits must be signed. In a cloud session they are signed automatically as Claude. On Sam's VM the sandbox hides the signing key, so Sam runs `git commit` there.
 - CI fix round 1 of 2 on PR 31: the harness e2e tests run `pnpm check` in a repo copy with linked `node_modules`, and there Vite would not load the network guard for the happy-dom tests. `server.fs.strict: false` in `packages/web/vitest.config.ts` fixes it. Run `pnpm test:e2e` before the push when a package's test setup changes.
