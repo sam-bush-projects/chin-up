@@ -5,6 +5,7 @@ The Chin Up web app: static TypeScript built with Vite. Today: a round played by
 ## Commands
 
 - `pnpm --filter @ai-bootstrap/web dev` (or `build`, `test`, `typecheck`).
+- `build` makes the test site's files: `noindex`. `build --mode public` makes the public site's: no `noindex`.
 
 ## Map
 
@@ -18,7 +19,9 @@ The Chin Up web app: static TypeScript built with Vite. Today: a round played by
 - `src/deck-link.ts`: a deck packed into a link (`?decks#deck=…`), when it counts as long, and the share sheet or clipboard, no DOM. `src/share-page.ts`: the preview of a shared deck. Any non-empty `#…` opens it.
 - `src/round.ts`: round rules, no DOM. `src/round-page.ts`: its screens, with `src/round.css`. `src/settings.ts`: timer and pass settings, saved on the phone. `src/starter-decks.ts`: the five starter decks. Keep their ids: Play links use them.
 - `src/wake-lock.ts`: keeps the screen on in a round. `src/el.ts`: element helper for every page.
-- `public/_headers`: `noindex`, and `no-transform`, which stops Cloudflare adding its bot-check script to the page. `wrangler.jsonc`: the test Worker.
+- `vite.config.ts`: writes `_headers`, always with `no-transform`, which stops Cloudflare adding its bot-check script to the page. Unless the mode is `public`, it adds `noindex` as a header and a meta tag.
+- `wrangler.jsonc`: the top level is the test Worker `chin-up-test`; `env.public` is the public Worker `chin-up`.
+- `.github/workflows/publish.yml`: publishes both.
 
 ## Specs and tests
 
@@ -27,12 +30,12 @@ The Chin Up web app: static TypeScript built with Vite. Today: a round played by
 - `docs/specs/my-decks.md`: `test/deck.test.ts`, `test/deck-store.test.ts`, `test/decks-page.test.ts`, `test/starter-decks.test.ts`, with the helper `test/open-app.ts`.
 - `docs/specs/iphone-tip.md`: `test/iphone-tip.test.ts`. AC-4 and AC-6 are live (`docs/setup.md`).
 - `docs/specs/share-deck.md`: `test/deck-link.test.ts`, `test/share-page.test.ts`. AC-5 is live (`docs/setup.md`).
-- `docs/specs/public-site.md`: `test/public-site.test.ts`.
+- `docs/specs/public-site.md`: `test/public-site.test.ts`, `test/publish-config.test.ts`. AC-6 and AC-7 are live (`docs/setup.md`).
 
 ## Gotchas
 
 - The first `deviceorientation` event can have null angles. That is not a reading.
 - With rotation lock on the window stays upright, so `style.css` turns `#app` (`data-turn`). Inside it, `vh`, `vw` and `env(safe-area-inset-*)` still mean the phone's edges: use `--page-height` and the edge variables. happy-dom does no layout, so check CSS with Playwright against `vite preview`; `page.clock` plays a 60-second round in an instant.
 - Real tilt needs HTTPS and a tap, so check it on phones at the test address.
-- Publishing: Claude uploads `dist` to the Worker `chin-up-test` (`chinup-test.samuelbush.me`) through the human's Cloudflare connection. The old page can be served for about 30 seconds after, so compare the live files with `dist`. Ask first if someone is testing there.
+- Publishing: a merge to `main` publishes the test site (`chinup-test.samuelbush.me`). Only a human running `publish` on `main` publishes `chinup.samuelbush.me`. Claude no longer uploads by hand. The old page can be served for about 30 seconds after, so compare the live files with that commit's build. A merge changes the test site at once: ask first if someone is testing there.
 - The round's ready screen only just fits a 568 x 320 px phone on its side. Check it there before adding a row.

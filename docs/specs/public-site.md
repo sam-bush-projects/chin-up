@@ -45,14 +45,15 @@ The main address still opens the tilt test, the browser tab says "Chin Up tilt t
 - **AC-5:** Given the workflow files and the Cloudflare settings file, when they are read, then a push to `main` publishes only the Worker for `chinup-test.samuelbush.me`, and the Worker for `chinup.samuelbush.me` is published only by a run started by hand on `main`. — `packages/web/test/publish-config.test.ts`
 - **AC-6 (live procedure):** Given the Cloudflare token is set, when a pull request merges to `main`, then `curl -sI https://chinup-test.samuelbush.me` prints `HTTP/2 200` and `x-robots-tag: noindex`, and the page's script file is the one that commit builds. — results recorded below.
 - **AC-7 (live procedure):** Given Sam opens Actions, `publish`, Run workflow on `main`, when the run is green, then `curl -sI https://chinup.samuelbush.me` prints `HTTP/2 200` and no `x-robots-tag`, and a round plays by tilt there on an iPhone and an Android phone. — results recorded below.
+- **AC-8:** Given a build that fails, or a missing Cloudflare token or account id, when the `publish` workflow's steps run for either site, then the run fails and nothing is published, so the site stays as it was. — `packages/web/test/publish-config.test.ts`
 
 ## Slices
 
-| #   | ACs              | What ships                                                                                 | Est. core lines |
-| --- | ---------------- | ------------------------------------------------------------------------------------------ | --------------- |
-| 1   | AC-1, AC-2, AC-3 | Walking skeleton: the main address opens the game, under its own name.                     | 60              |
-| 2   | AC-4, AC-5, AC-6 | Each merge publishes the test site.                                                        | 160             |
-| 3   | AC-7             | Sam publishes the public site with the button. Mostly a live step on what slice 2 defines. | 40              |
+| #   | ACs                    | What ships                                                                                 | Est. core lines |
+| --- | ---------------------- | ------------------------------------------------------------------------------------------ | --------------- |
+| 1   | AC-1, AC-2, AC-3       | Walking skeleton: the main address opens the game, under its own name.                     | 60              |
+| 2   | AC-4, AC-5, AC-6, AC-8 | Each merge publishes the test site.                                                        | 160             |
+| 3   | AC-7                   | Sam publishes the public site with the button. Mostly a live step on what slice 2 defines. | 40              |
 
 ## Open questions
 
@@ -91,6 +92,7 @@ Each has a default answer that applies if nobody answers.
 Product-owner decisions, dated.
 
 - 2026-12-27: spec approved by Sam (chose "Approve it"), with the default for each open question above. The card named the deck list as the first page, merges updating the test site, and the public site changing only by the button.
+- 2026-12-27: AC-8 added, approved by Sam (answered "yes" to adding a test that a failed build or missing token leaves the site unchanged). It tests the Behaviour line that was already there.
 
 ## Dependencies
 
