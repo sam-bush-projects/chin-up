@@ -1,5 +1,5 @@
 ---
-status: approved # draft | approved | implemented | superseded
+status: implemented # draft | approved | implemented | superseded
 phase: product
 packages: [web]
 evidence-date: 2026-12-27
@@ -82,3 +82,6 @@ Product-owner decisions, dated.
 
 - 2026-12-27, iPhone, slice 1, AC-4 not passed: Sam opened the page in Messenger and in Chrome, and could not find Add to Home Screen from the tip in either.
 - 2026-12-27, iPhone, Chrome, with the steps for Chrome given in chat (the ones slice 2 shows): Sam added the page to the Home Screen ("Yeah works"). Asked whether the address bar was gone and tilting worked in a round from the icon, Sam said "Yes". Sam was not asked whether the tip was gone there, so AC-4 stays pending on that and on following the tip itself.
+- 2026-12-27, iPhone, slice 2: asked to open the link from the Messenger chat, follow the tips, and say whether they ended up with the icon and whether the tip was gone when the game opened from it, Sam said "Works well".
+- **AC-4: passed**, on Sam's word: no address bar and tilt works (the "Yes" above), and no tip.
+- **AC-6: passed**, on Sam's word. Sam did not name the browser that opened or the iOS version.
