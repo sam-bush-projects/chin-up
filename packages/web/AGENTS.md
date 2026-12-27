@@ -11,6 +11,7 @@ The Chin Up web app: static TypeScript built with Vite. Today: a tilt test page 
 - `src/tilt.ts`: facing angle and correct/pass detector, no DOM.
 - `src/permission.ts`: tilt permission, listener and status text.
 - `src/word-direction.ts`: which way the page turns in an upright window, no DOM.
+- `src/full-screen.ts`: hides the browser's address bar, where allowed. Call it inside a tap, after the tilt permission.
 - `src/page.ts`: the tilt test page. `src/main.ts` picks the page by address.
 - `src/round.ts`: round rules, no DOM. `src/round-page.ts`: its screens, with `src/round.css`. `src/sample-deck.ts`: built-in words.
 - `src/wake-lock.ts`: keeps the screen on in a round. `src/el.ts`: element helper for both pages.
@@ -18,7 +19,7 @@ The Chin Up web app: static TypeScript built with Vite. Today: a tilt test page 
 
 ## Specs and tests
 
-- `docs/specs/tilt-test.md`: `test/tilt.test.ts`, `test/permission.test.ts`, `test/page.test.ts`, `test/word-direction.test.ts`.
+- `docs/specs/tilt-test.md`: `test/tilt.test.ts`, `test/permission.test.ts`, `test/page.test.ts`, `test/word-direction.test.ts`, `test/full-screen.test.ts`.
 - `docs/specs/play-round.md`: `test/round.test.ts`, `test/round-page.test.ts`, `test/round-tilt.test.ts`. AC-10 is live (`docs/setup.md`).
 
 ## Gotchas
