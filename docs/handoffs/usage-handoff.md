@@ -30,7 +30,7 @@ Reviewed 2026-12-27 by the main session. The spec came with the template copy, a
 | #   | State       | Branch                         | PR  |
 | --- | ----------- | ------------------------------ | --- |
 | 1   | merged      | `claude/project-thread-fx6g0b` | #42 |
-| 2   | in review   | `claude/project-thread-jkdyb4` |     |
+| 2   | in review   | `claude/project-thread-jkdyb4` | #43 |
 | 3   | not started |                                |     |
 | 4   | not started |                                |     |
 
