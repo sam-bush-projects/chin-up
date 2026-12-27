@@ -23,10 +23,9 @@ export function mountApp(root: HTMLElement, win: Window & typeof globalThis): vo
       loadDecks(win)?.find((saved) => saved.id === id);
     if (deck) mountRound(root, win, { deck: deck.cards });
     else mountDecks(root, win);
-  } else if (query.has("decks")) {
-    mountDecks(root, win);
-  } else {
-    // The tilt test keeps the main address until its live checks are recorded.
+  } else if (query.has("tilt")) {
     mountPage(root, win);
+  } else {
+    mountDecks(root, win);
   }
 }
