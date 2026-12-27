@@ -28,10 +28,10 @@ AC → test map. All in `packages/harness/test/`, `describe("commit-conventions"
 
 ## Slices
 
-| #   | State     | Branch                         | PR  |
-| --- | --------- | ------------------------------ | --- |
-| 1   | merged    | `claude/project-thread-xor2uy` | #36 |
-| 2   | in review | `claude/project-thread-9t48g1` | #37 |
+| #   | State  | Branch                         | PR  |
+| --- | ------ | ------------------------------ | --- |
+| 1   | merged | `claude/project-thread-xor2uy` | #36 |
+| 2   | merged | `claude/project-thread-9t48g1` | #37 |
 
 States: `not started`, `in progress`, `in review`, `merged`.
 
@@ -48,4 +48,3 @@ Lessons:
 - Worktrees share one hooks directory. After `pnpm install` here, a commit in an older worktree fails until it merges main.
 - `guardrails.test.ts` pins the names of the `AGENTS.md` Limits rows, so they can't be shortened to save bytes.
 - `pnpm setup:check` fails on `ruleset` between the merge and the human's step: the file then asks for more than the live rules have.
-- `docs/specs/pr-loop.md` still says the ruleset requires only `check`. That text changes in its own PR (template #110; one spec per PR).
