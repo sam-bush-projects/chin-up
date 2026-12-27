@@ -12,6 +12,7 @@ Reviewed 2026-12-27 by the main session.
 
 - AC-1, AC-2, AC-3: unit, `packages/web/test/public-site.test.ts`.
 - AC-4 (Vite build in memory), AC-5 (config shape): unit, `packages/web/test/publish-config.test.ts`.
+- AC-8 (approved 2026-12-27): same file. Runs each job's own `run:` steps in order with stub `corepack` and `pnpm` commands, stopping at the first failure as GitHub does, and checks that a failed build or a missing secret never reaches the deploy.
 - AC-6, AC-7: live procedures.
 
 ### Slice 1
@@ -50,7 +51,7 @@ Docs only: Sam presses the button; record AC-6 and AC-7, close the spec, delete 
 | #   | State       | Branch                         | PR  |
 | --- | ----------- | ------------------------------ | --- |
 | 1   | merged      | `claude/project-thread-y1aon9` | #72 |
-| 2   | in review   | `claude/project-thread-crlewm` |     |
+| 2   | in review   | `claude/project-thread-crlewm` | #74 |
 | 3   | not started |                                |     |
 
 ## Next session

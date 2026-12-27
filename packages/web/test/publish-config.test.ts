@@ -1,6 +1,9 @@
 // @vitest-environment node
+import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { cleanEnv } from "@ai-bootstrap/test-utils";
 import { build } from "vite";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { unstable_readConfig } from "wrangler";
@@ -54,7 +57,10 @@ function worker(env: string) {
 
 interface Workflow {
   on: unknown;
-  jobs: Record<string, { steps: { run?: string }[]; [key: string]: unknown }>;
+  jobs: Record<
+    string,
+    { steps: { run?: string; env?: Record<string, string> }[]; [key: string]: unknown }
+  >;
 }
 
 const readWorkflow = (file: string) => readFileSync(join(workflowsDir, file), "utf8");
@@ -79,6 +85,42 @@ const JOBS = [
     deployCommand: "pnpm exec wrangler deploy --env=public",
   },
 ];
+
+// Stand-ins that print their arguments, and fail when the first one is $FAILING.
+const STUBS = ["corepack", "pnpm"]
+  .map((name) => `${name}() { echo "call: ${name} $*"; [ "$1" != "$FAILING" ]; }\n`)
+  .join("");
+
+/**
+ * Runs a job's `run:` steps as GitHub does: `bash -e`, in order, up to the first failure, each with
+ * only its own `env`. PATH leads nowhere and the tools are stubs, so nothing real can run.
+ */
+function runJob(id: string, secrets: Record<string, string>, failing = "") {
+  const unset = { CLOUDFLARE_API_TOKEN: "", CLOUDFLARE_ACCOUNT_ID: "", BASH_ENV: "" };
+  const base = { ...cleanEnv(), ...unset, PATH: "/nonexistent", FAILING: failing };
+  let status: number | null = 0;
+  let output = "";
+  for (const step of publish().jobs[id]?.steps ?? []) {
+    if (status !== 0 || !step.run) continue;
+    const env: Record<string, string | undefined> = { ...base };
+    for (const [key, value] of Object.entries(step.env ?? {})) {
+      env[key] = value.replace(
+        /\$\{\{ secrets\.(\w+) \}\}/g,
+        (_, name: string) => secrets[name] ?? "",
+      );
+    }
+    const script = STUBS + step.run;
+    const done = spawnSync("/bin/bash", ["-e", "-c", script], {
+      cwd: tmpdir(),
+      env,
+      encoding: "utf8",
+    });
+    status = done.status;
+    output += done.stdout + done.stderr;
+  }
+  const calls = [...output.matchAll(/^call: (.*)$/gm)].map((match) => match[1]);
+  return { status, output, calls };
+}
 
 describe("public-site", () => {
   afterEach(() => {
@@ -148,22 +190,48 @@ describe("public-site", () => {
       const name: unknown = expect.any(String);
       const checkout: unknown = expect.stringMatching(/^actions\/checkout@/);
       const setupNode: unknown = expect.stringMatching(/^actions\/setup-node@/);
-      const secretCheck: unknown = expect.stringMatching(/\nexit "\$missing"\n$/);
       expect(steps).toEqual([
         { uses: checkout },
         { uses: setupNode, with: { "node-version-file": ".nvmrc" } },
         { name, run: "corepack enable" },
         { name, run: "pnpm install --frozen-lockfile" },
         { name, "working-directory": "packages/web", run: buildCommand },
-        { name, env: SECRETS, run: secretCheck },
+        { name, env: SECRETS, run: name },
         { name, "working-directory": "packages/web", env: SECRETS, run: deployCommand },
       ]);
 
-      // The check looks at both secrets, and does no build or deploy of its own.
+      // The check does no build or deploy of its own.
       const check = steps.at(-2)?.run ?? "";
-      for (const secret of Object.keys(SECRETS)) expect(check).toContain(`[ -z "$${secret}" ]`);
       expect(check).not.toMatch(/wrangler|pnpm|GITHUB_ENV/);
     },
+  );
+
+  it.each(JOBS)(
+    "AC-8: the $id job publishes nothing after a failed build or without either secret",
+    ({ id, buildCommand, deployCommand }) => {
+      const set = { CLOUDFLARE_API_TOKEN: "fake-token", CLOUDFLARE_ACCOUNT_ID: "fake-account" }; // credential-scan: allow
+      const built = ["corepack enable", "pnpm install --frozen-lockfile", buildCommand];
+
+      // With nothing wrong the deploy runs, so the cases below can tell.
+      const good = runJob(id, set);
+      expect(good.status, good.output).toBe(0);
+      expect(good.calls).toEqual([...built, deployCommand.replace('""', "")]);
+
+      const bad = {
+        "failed build": runJob(id, set, "build"),
+        "no token": runJob(id, { ...set, CLOUDFLARE_API_TOKEN: "" }),
+        "no account id": runJob(id, { ...set, CLOUDFLARE_ACCOUNT_ID: "" }),
+      };
+      for (const [why, run] of Object.entries(bad)) {
+        expect(run.status, why).not.toBe(0);
+        expect(run.calls, why).toEqual(built);
+      }
+
+      for (const run of [good, ...Object.values(bad)]) {
+        for (const value of Object.values(set)) expect(run.output).not.toContain(value);
+      }
+    },
+    30_000,
   );
 
   it("AC-5: `pnpm build` is a plain vite build, so --mode reaches Vite", () => {
