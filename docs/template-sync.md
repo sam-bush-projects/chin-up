@@ -38,3 +38,4 @@ Since: 2026-12-25
 | #114        | ported  | #42  | In the same PR as #111, because it corrects the reminder that #111 adds.                                                    |
 | #112        | adapted | #43  | Slice 2 of `usage-handoff`. Code and tests as in the template; own handoff; the spec adds that subagents get no reminder.   |
 | #113        | adapted | #44  | Slice 3 of `usage-handoff`. Script, skill and tests as in the template; own handoff; two Connected tools bullets joined.    |
+| #119        | adapted |      | Cleanup rules of `usage-handoff`, chosen by Sam. Own list of six finished handoffs; only the notes still open here moved.   |
