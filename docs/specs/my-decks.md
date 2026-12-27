@@ -1,5 +1,5 @@
 ---
-status: approved # draft | approved | implemented | superseded
+status: implemented # draft | approved | implemented | superseded
 phase: product
 packages: [web]
 evidence-date: 2026-12-26
@@ -98,4 +98,4 @@ Product-owner decisions, dated.
 
 ## Live procedure results
 
-None needed.
+None needed. As an extra check, Sam was asked on 2026-12-27 to write and play a deck on a phone at chinup-test.samuelbush.me/?decks, and reported that it works well. The phone was not named, and whether each Play asks for motion access again was not answered.
