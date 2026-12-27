@@ -18,7 +18,7 @@ Since: 2026-12-25
 | #96         | adapted | #9   | Slice 3 of `review-verdicts`. `pr-verdicts.mjs` unchanged: it already counts every second line.                             |
 | #98         | skipped |      | Records the template's own AC-13 live check. Ours is pending in `docs/setup.md`.                                            |
 | #118        | adapted | #25  | Only its three placeholder and strikethrough fixes: the rest of the parser came with #102.                                  |
-| #120        | adapted |      | Follow-up to #118. Script and test cases as in the template; own handoff note.                                              |
+| #120        | adapted | #45  | Follow-up to #118. Script and test cases as in the template; own handoff note.                                              |
 | #99         | adapted | #27  | From travel-map's port: `open-pr` step 13 also reads PR comments. Bootstrap prompt, README and `pr-loop` AC-8 left out.     |
 | #101        | adapted | #29  | AC-12 of `pr-loop`, same rules, this project's dates. Bootstrap prompt left out.                                            |
 | #115        | adapted | #26  | Slice 1 of `evidence-based-recommendations`. Own exempt list and handoff; other `AGENTS.md` lines trimmed to fit.           |
