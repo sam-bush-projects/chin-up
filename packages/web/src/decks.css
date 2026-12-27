@@ -17,7 +17,7 @@
 }
 #decks > li {
   padding: 8px 0;
-  border-bottom: 1px solid #8886;
+  border-bottom: 1px solid var(--panel);
 }
 /* A phone on its side has no room for a list under the buttons: scroll the page, and keep the message in view. */
 @media (max-height: 480px) {
@@ -31,7 +31,7 @@
   #app[data-screen="decks"] #message {
     position: sticky;
     top: 0;
-    background: Canvas;
+    background: var(--page);
   }
 }
 /* Three to a row, which fits a 320px wide phone. */
@@ -49,7 +49,7 @@
   border: 1px solid;
   border-radius: 8px;
   background: none;
-  color: inherit;
+  color: var(--gold);
   font-size: 1.125rem;
   text-decoration: none;
 }
@@ -62,8 +62,8 @@
 #warning:not(:empty) {
   padding: 8px 12px;
   border-radius: 8px;
-  background: #ffd60a;
-  color: #000;
+  background: var(--gold);
+  color: var(--on-gold);
 }
 /* round.css makes every label a row. */
 #app[data-screen="editor"] label {

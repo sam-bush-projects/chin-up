@@ -7,6 +7,7 @@ import { loadSettings, PASSES, saveSettings, TIMERS } from "./settings.js";
 import { createDetector, facingAngle, type Result } from "./tilt.js";
 import { createWakeLock } from "./wake-lock.js";
 import { createDirection } from "./word-direction.js";
+import { createWordFit } from "./word-fit.js";
 
 const TICK_MS = 100;
 const MARKS: Record<Mark, string> = { correct: "Correct", pass: "Passed", time: "Time ran out" };
@@ -45,11 +46,16 @@ export function mountRound(
   const word = el("main", "word");
   const correct = el("button", "correct", "Correct");
   const pass = el("button", "pass", "Pass");
+  const probe = el("span", "probe");
+  probe.setAttribute("aria-hidden", "true");
   const play = [
     el("header", "bar", status, notice, info),
     word,
     el("footer", "answers", correct, pass),
+    probe,
   ];
+  const fitter = createWordFit(word, probe);
+  win.document.fonts?.addEventListener("loadingdone", () => fitter.refit());
 
   const tick = () => {
     win.clearTimeout(timer);
@@ -89,9 +95,9 @@ export function mountRound(
     if (view.phase === "word" && root.dataset.screen !== "word") detect = createDetector();
     root.dataset.screen = view.phase;
     info.textContent = view.phase === "word" ? `${view.secondsLeft} s` : "Get ready";
-    word.textContent = view.phase === "word" ? view.word : String(view.count);
     word.toggleAttribute("data-long", view.phase === "word" && Array.from(view.word).length > 20);
     notice.textContent = view.phase === "word" && view.refused ? "No passes left" : "";
+    fitter.show(view.phase === "word" ? view.word : String(view.count));
     timer = win.setTimeout(tick, TICK_MS);
   };
 

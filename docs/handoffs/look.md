@@ -49,15 +49,15 @@ Reviewed 2026-12-27 by the main session.
 
 | #   | State       | Branch                         | PR  |
 | --- | ----------- | ------------------------------ | --- |
-| 1   | in progress | `claude/project-thread-f4liqb` |     |
+| 1   | in review   | `claude/project-thread-f4liqb` |     |
 | 2   | not started |                                |     |
 | 3   | not started |                                |     |
 
 ## Next session
 
-Start line: `Build slice 1 of docs/specs/look.md`, in a new session from latest main.
+Start line: `Build slice 2 of docs/specs/look.md`, in a new session from latest main.
 
-Now: branch `claude/project-thread-f4liqb`, slice 1 built and not yet pushed, last `pnpm check` passed, next action: open slice 1's PR once this file is on main.
+Now: branch `claude/project-thread-f4liqb`, nothing uncommitted, last `pnpm check` passed, next action: queue slice 1's PR when its checks are green, then build slice 2.
 
 Read: this file, the spec, `packages/web/AGENTS.md`.
 
