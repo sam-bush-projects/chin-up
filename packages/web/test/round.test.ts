@@ -9,6 +9,7 @@ const END = FIRST + 60_000;
 type Round = ReturnType<typeof createRound>;
 
 const newRound = (random = () => 0) => createRound(DECK, 60, MADE, random);
+const limited = (passes: number) => createRound(DECK, 60, MADE, () => 0, passes);
 
 function wordAt(round: Round, now: number): string {
   const view = round.at(now);
@@ -124,7 +125,13 @@ describe("play-round", () => {
     round.resume(back);
     expect(round.at(back)).toEqual({ phase: "countdown", count: 3 });
     expect(round.answer("correct", back + 2999)).toBe(false);
-    expect(round.at(back + 3000)).toEqual({ phase: "word", word, secondsLeft: 40, flash: null });
+    expect(round.at(back + 3000)).toEqual({
+      phase: "word",
+      word,
+      secondsLeft: 40,
+      flash: null,
+      refused: false,
+    });
     expect(wordAt(round, back + 3000 + 39_999)).toBe(word);
     expect(scoreAt(round, back + 3000 + 40_000)).toEqual({
       correct: 0,
@@ -199,5 +206,88 @@ describe("play-round", () => {
     expect(scoreAt(round, END + 100)).toEqual(score);
     round.resume(END + 200);
     expect(scoreAt(round, END + 200)).toEqual(score);
+  });
+
+  it("AC-8: with 3 passes, a fourth is refused and the word stays", () => {
+    const round = limited(3);
+    const passed = [0, 1, 2].map((i) => {
+      const now = FIRST + i * 600;
+      const word = wordAt(round, now);
+      expect(round.answer("pass", now)).toBe(true);
+      // Using the last pass is not yet a refused one.
+      expect(round.at(now)).toMatchObject({ flash: "pass", refused: false });
+      return word;
+    });
+    const now = FIRST + 1800;
+    const word = wordAt(round, now);
+    expect(round.at(now)).toMatchObject({ refused: false });
+    expect(round.answer("pass", now)).toBe(false);
+    expect(round.at(now)).toMatchObject({ phase: "word", word, flash: null, refused: true });
+    expect(round.at(now + 5000)).toMatchObject({ word, flash: null, refused: true });
+
+    // No flash and no lock, so Correct counts straight away.
+    expect(round.answer("correct", now + 5000)).toBe(true);
+    const next = wordAt(round, now + 5600);
+    expect(next).not.toBe(word);
+    expect(round.at(now + 5600)).toMatchObject({ refused: false });
+    expect(round.answer("pass", now + 5600)).toBe(false);
+    expect(scoreAt(round, END)).toEqual({
+      correct: 1,
+      seen: [
+        ...passed.map((shown) => ({ word: shown, mark: "pass" })),
+        { word, mark: "correct" },
+        { word: next, mark: "time" },
+      ],
+    });
+  });
+
+  it("AC-8: with passes set to none, the first pass is refused", () => {
+    const round = limited(0);
+    const word = wordAt(round, FIRST);
+    expect(round.at(FIRST)).toMatchObject({ refused: false });
+    expect(round.answer("pass", FIRST)).toBe(false);
+    expect(round.at(FIRST)).toMatchObject({ phase: "word", word, flash: null, refused: true });
+    expect(scoreAt(round, END)).toEqual({ correct: 0, seen: [{ word, mark: "time" }] });
+  });
+
+  it("AC-8: correct answers use no passes", () => {
+    const round = limited(3);
+    (["correct", "pass", "pass", "pass"] as const).forEach((result, i) => {
+      const now = FIRST + i * 600;
+      wordAt(round, now);
+      expect(round.answer(result, now)).toBe(true);
+    });
+    wordAt(round, FIRST + 2400);
+    expect(round.answer("pass", FIRST + 2400)).toBe(false);
+  });
+
+  it("AC-8: a pass ignored for another reason uses no pass and is not refused", () => {
+    const round = limited(1);
+    expect(round.answer("pass", FIRST - 100)).toBe(false); // countdown
+    expect(round.answer("pass", FIRST + 50)).toBe(false); // word not given yet
+    expect(round.at(FIRST + 100)).toMatchObject({ refused: false });
+    round.pause(FIRST + 100);
+    expect(round.answer("pass", FIRST + 200)).toBe(false); // paused
+    round.resume(FIRST + 1000);
+    const go = FIRST + 4000;
+    wordAt(round, go);
+    expect(round.at(go)).toMatchObject({ refused: false });
+    expect(round.answer("correct", go)).toBe(true);
+    expect(round.answer("pass", go + 100)).toBe(false); // flash
+    expect(round.at(go + 100)).toMatchObject({ flash: "correct", refused: false });
+    wordAt(round, go + 600);
+    expect(round.at(go + 600)).toMatchObject({ refused: false });
+    // The one pass is still there.
+    expect(round.answer("pass", go + 600)).toBe(true);
+  });
+
+  it("AC-8: a pause clears the refusal", () => {
+    const round = limited(0);
+    const word = wordAt(round, FIRST);
+    round.answer("pass", FIRST);
+    expect(round.at(FIRST)).toMatchObject({ refused: true });
+    round.pause(FIRST + 100);
+    round.resume(FIRST + 200);
+    expect(round.at(FIRST + 3200)).toMatchObject({ phase: "word", word, refused: false });
   });
 });

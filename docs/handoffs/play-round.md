@@ -27,30 +27,36 @@ Reviewed 2026-12-27 by the main session. Tests are in `packages/web/test/`, all 
   - `fake-window.ts` gains `document` (an `EventTarget` with `hidden`), `navigator` and a way to hide and show the page. Elements still come from the global `document`.
   - Merge the two element helpers into `src/el.ts`; the tilt page must not change otherwise. Add the AC-10 row to `docs/setup.md`.
   - Not in this slice: swapping the addresses (round at `/`, tilt at `/?tilt`) and the tab title. They wait until tilt-test AC-5 and AC-7 are recorded.
-- Slice 3 (AC-8 in `round.test.ts`, AC-9 in `settings.test.ts`): `src/settings.ts` with defaults; save unlimited as a word, since JSON turns `Infinity` into `null`. One bad value resets both. A refused pass starts no flash and no lock.
-- Slice 4 (AC-12 in `round-tilt.test.ts`), reviewed 2026-12-27 by the main session. `round-page.ts` calls `goFullScreen(win)` from `src/full-screen.ts` in the Start click, after `startTilt()` and `wakeLock.on()`, with nothing awaited before it. The Resume and Play again clicks call it too, after `wakeLock.on()` (Sam, 2026-12-27). The helper hides a refusal, a throw and a missing API; no change to it. It can be built before slice 3.
+- Slice 3 (AC-8 in `round.test.ts`, AC-9 in `settings.test.ts`). Details added 2026-12-27 by the main session:
+  - `round.ts`: `createRound(deck, seconds, now, random?, passes = Infinity)`. The word view gains `refused: boolean`: true once a pass was refused on the word showing. It is false again on the next word and after a pause.
+  - A refused pass makes `answer()` return false, starts no flash and no lock, and adds nothing to `seen`, so Correct counts straight after it. A pass ignored for another reason (flash, countdown, pause, over, word not given yet) uses no pass and sets no `refused`.
+  - `src/settings.ts`: `Settings` is `{ seconds, passes }`, with `Infinity` for unlimited. `TIMERS` (30, 60, 90, 120), `PASSES` (`Infinity`, 3, 0) and `DEFAULTS` (60, unlimited). `loadSettings(win)` and `saveSettings(win, settings)` use `win.localStorage`, key `chin-up-settings`. Save unlimited as a word, since JSON turns `Infinity` into `null`. One bad value resets both. Reading `win.localStorage` can itself throw when storage is blocked: load gives the defaults and save does nothing, with no error.
+  - `round-page.ts`: the ready screen has two labelled native `<select>`s, ids `timer` and `passes`, set from the saved settings. A change saves at once and still applies when it can't be saved. `begin()` reads the current settings, so Play again keeps them.
+  - `No passes left` shows in the bar, in its own element, id `notice`, empty unless `refused`. It shows after a refused pass, not as soon as the last pass is used: AC-8 names the refused pass.
+  - The page tests for the selects and the notice go in `settings.test.ts`. `fake-window.ts` gains a `localStorage` that a test can share between two mounts, or make throw.
+- Slice 4 (AC-12 in `round-tilt.test.ts`), reviewed 2026-12-27 by the main session. `round-page.ts` calls `goFullScreen(win)` from `src/full-screen.ts` in the Start click, after `startTilt()` and `wakeLock.on()`, with nothing awaited before it. The Resume and Play again clicks call it too, after `wakeLock.on()` (Sam, 2026-12-27). The helper hides a refusal, a throw and a missing API; no change to it.
 - Slice 1 is built before the tilt live results, which the spec lists as a dependency: it uses only the `Result` type from `tilt.ts`, so they can't change it.
 
 ## Slices
 
-| #   | State       | Branch                         | PR  |
-| --- | ----------- | ------------------------------ | --- |
-| 1   | merged      | `claude/project-thread-8gh2fq` | #47 |
-| 2   | merged      | `claude/project-thread-9jx6x5` | #52 |
-| 3   | not started |                                |     |
-| 4   | in review   | `claude/project-thread-9jx6x5` |     |
+| #   | State     | Branch                         | PR  |
+| --- | --------- | ------------------------------ | --- |
+| 1   | merged    | `claude/project-thread-8gh2fq` | #47 |
+| 2   | merged    | `claude/project-thread-9jx6x5` | #52 |
+| 3   | merged    | `claude/project-thread-e9gsgo` | #54 |
+| 4   | in review | `claude/project-thread-9jx6x5` |     |
 
 ## Next session
 
-Start line: `Build slice 3 of docs/specs/play-round.md`, in a new session from latest main.
+Start line: `Record AC-10 of docs/specs/play-round.md`, in a new session from latest main, once Sam has played the rounds on both phones.
 
-Now: slice 4 on branch `claude/project-thread-9jx6x5` (base main), nothing uncommitted once its PR is open, last `pnpm check` passed, next action: build slice 3, which doesn't wait for slice 4. AC-10 waits for Sam's phones.
+Now: slice 4 on branch `claude/project-thread-9jx6x5` (base main), nothing uncommitted once its PR is open, last `pnpm check` passed, next action: queue the PR when its checks are green. All four slices are built. When AC-10 is recorded, set the spec to `implemented` and delete this file.
 
 Read: this file, the spec, `packages/web/AGENTS.md`.
 
 Lessons:
 
-- Cloud sessions start on Node 22. Install Node 26 with `nvm`, then `npm i -g pnpm@10.28.0`, because Node 26 has no corepack. Hooks and the commit need both on the `PATH`.
+- Cloud sessions start on Node 22. Install Node 26 with `nvm`, then `npm i -g pnpm@10.28.0`, because Node 26 has no corepack. Hooks and the commit need both on the `PATH`: link them into `~/.local/bin`, which comes before Node 22.
 - happy-dom does no layout. Check pages with Playwright against `vite preview`; `page.clock` plays a 60-second round in an instant.
 - The browser tab still says "Chin Up tilt test" on `/?round`. Fix it with the address swap.
 - Publishing works from a cloud session: the Cloudflare connector's `execute` tool uploads `dist` to `chin-up-test`.

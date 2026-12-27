@@ -2,11 +2,11 @@ import { el } from "./el.js";
 import { goFullScreen } from "./full-screen.js";
 import { startTilt } from "./permission.js";
 import { createRound, type Mark } from "./round.js";
+import { loadSettings, PASSES, saveSettings, TIMERS } from "./settings.js";
 import { createDetector, facingAngle, type Result } from "./tilt.js";
 import { createWakeLock } from "./wake-lock.js";
 import { createDirection } from "./word-direction.js";
 
-const SECONDS = 60;
 const TICK_MS = 100;
 const MARKS: Record<Mark, string> = { correct: "Correct", pass: "Passed", time: "Time ran out" };
 
@@ -21,6 +21,8 @@ export function mountRound(
   let detect = createDetector();
   const wakeLock = createWakeLock(win);
   const direction = createDirection();
+  // Kept here too, so a change applies even when it can't be saved.
+  let settings = loadSettings(win);
 
   // Every screen but ready is held sideways.
   const turn = (beta?: number, gamma?: number) => {
@@ -38,10 +40,15 @@ export function mountRound(
   // Built once, so a tick never replaces a button while it is being tapped.
   const status = el("p", "status");
   const info = el("p", "");
+  const notice = el("p", "notice");
   const word = el("main", "word");
   const correct = el("button", "correct", "Correct");
   const pass = el("button", "pass", "Pass");
-  const play = [el("header", "bar", status, info), word, el("footer", "answers", correct, pass)];
+  const play = [
+    el("header", "bar", status, notice, info),
+    word,
+    el("footer", "answers", correct, pass),
+  ];
 
   const tick = () => {
     win.clearTimeout(timer);
@@ -81,11 +88,13 @@ export function mountRound(
     root.dataset.screen = view.phase;
     info.textContent = view.phase === "word" ? `${view.secondsLeft} s` : "Get ready";
     word.textContent = view.phase === "word" ? view.word : String(view.count);
+    notice.textContent = view.phase === "word" && view.refused ? "No passes left" : "";
     timer = win.setTimeout(tick, TICK_MS);
   };
 
   const begin = () => {
-    round = createRound(deck, SECONDS, performance.now(), random);
+    const { seconds, passes } = settings;
+    round = createRound(deck, seconds, performance.now(), random, passes);
     if (win.document.hidden) round.pause(performance.now());
     show("countdown", ...play);
     tick();
@@ -125,5 +134,29 @@ export function mountRound(
     goFullScreen(win);
     void tilting.then(begin);
   });
-  show("ready", el("h1", "", "Chin Up"), start);
+
+  const select = (id: string, choices: readonly number[], name: (choice: number) => string) => {
+    const node = el("select", id, ...choices.map((choice) => el("option", "", name(choice))));
+    return node as HTMLSelectElement;
+  };
+  const timers = select("timer", TIMERS, (seconds) => `${seconds} seconds`);
+  const passes = select("passes", PASSES, (count) =>
+    count === Infinity ? "Unlimited" : count === 0 ? "None" : String(count),
+  );
+  timers.selectedIndex = TIMERS.indexOf(settings.seconds);
+  passes.selectedIndex = PASSES.indexOf(settings.passes);
+  const change = () => {
+    settings = { seconds: TIMERS[timers.selectedIndex]!, passes: PASSES[passes.selectedIndex]! };
+    saveSettings(win, settings);
+  };
+  timers.addEventListener("change", change);
+  passes.addEventListener("change", change);
+
+  show(
+    "ready",
+    el("h1", "", "Chin Up"),
+    el("label", "", "Timer", timers),
+    el("label", "", "Passes", passes),
+    start,
+  );
 }
