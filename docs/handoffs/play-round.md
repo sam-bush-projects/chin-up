@@ -34,6 +34,7 @@ Reviewed 2026-12-27 by the main session. Tests are in `packages/web/test/`, all 
   - `round-page.ts`: the ready screen has two labelled native `<select>`s, ids `timer` and `passes`, set from the saved settings. A change saves at once and still applies when it can't be saved. `begin()` reads the current settings, so Play again keeps them.
   - `No passes left` shows in the bar, in its own element, id `notice`, empty unless `refused`. It shows after a refused pass, not as soon as the last pass is used: AC-8 names the refused pass.
   - The page tests for the selects and the notice go in `settings.test.ts`. `fake-window.ts` gains a `localStorage` that a test can share between two mounts, or make throw.
+- Slice 4 (AC-12 in `round-tilt.test.ts`), reviewed 2026-12-27 by the main session. `round-page.ts` calls `goFullScreen(win)` from `src/full-screen.ts` in the Start click, after `startTilt()` and `wakeLock.on()`, with nothing awaited before it. The Resume and Play again clicks call it too, after `wakeLock.on()` (Sam, 2026-12-27). The helper hides a refusal, a throw and a missing API; no change to it.
 - Slice 1 is built before the tilt live results, which the spec lists as a dependency: it uses only the `Result` type from `tilt.ts`, so they can't change it.
 
 ## Slices
@@ -42,13 +43,14 @@ Reviewed 2026-12-27 by the main session. Tests are in `packages/web/test/`, all 
 | --- | --------- | ------------------------------ | --- |
 | 1   | merged    | `claude/project-thread-8gh2fq` | #47 |
 | 2   | merged    | `claude/project-thread-9jx6x5` | #52 |
-| 3   | in review | `claude/project-thread-e9gsgo` |     |
+| 3   | merged    | `claude/project-thread-e9gsgo` | #54 |
+| 4   | in review | `claude/project-thread-9jx6x5` |     |
 
 ## Next session
 
 Start line: `Record AC-10 of docs/specs/play-round.md`, in a new session from latest main, once Sam has played the rounds on both phones.
 
-Now: slice 3 on branch `claude/project-thread-e9gsgo` (base main), nothing uncommitted once its PR is open, last `pnpm check` passed, next action: queue the PR when its checks are green. All three slices are built. When AC-10 is recorded, set the spec to `implemented` and delete this file.
+Now: slice 4 on branch `claude/project-thread-9jx6x5` (base main), nothing uncommitted once its PR is open, last `pnpm check` passed, next action: queue the PR when its checks are green. All four slices are built. When AC-10 is recorded, set the spec to `implemented` and delete this file.
 
 Read: this file, the spec, `packages/web/AGENTS.md`.
 
@@ -57,5 +59,4 @@ Lessons:
 - Cloud sessions start on Node 22. Install Node 26 with `nvm`, then `npm i -g pnpm@10.28.0`, because Node 26 has no corepack. Hooks and the commit need both on the `PATH`: link them into `~/.local/bin`, which comes before Node 22.
 - happy-dom does no layout. Check pages with Playwright against `vite preview`; `page.clock` plays a 60-second round in an instant.
 - The browser tab still says "Chin Up tilt test" on `/?round`. Fix it with the address swap.
-- Slice 2 has no full screen code. The tilt page's thread may add a shared helper for Android, where the address bar takes about a fifth of a turned page.
 - Publishing works from a cloud session: the Cloudflare connector's `execute` tool uploads `dist` to `chin-up-test`.
