@@ -93,4 +93,111 @@ describe("play-round", () => {
       ],
     });
   });
+
+  it("AC-3: an answer does not count for a word the page has not been given", () => {
+    const round = newRound();
+    expect(round.at(FIRST - 50).phase).toBe("countdown");
+    expect(round.answer("correct", FIRST + 50)).toBe(false);
+    const first = wordAt(round, FIRST + 100);
+    expect(round.answer("correct", FIRST + 100)).toBe(true);
+    // The flash is over, but at() has not handed out the next word yet.
+    expect(round.answer("pass", FIRST + 750)).toBe(false);
+    const second = wordAt(round, FIRST + 800);
+    expect(second).not.toBe(first);
+    expect(round.answer("pass", FIRST + 800)).toBe(true);
+    expect(scoreAt(round, END).seen.slice(0, 2)).toEqual([
+      { word: first, mark: "correct" },
+      { word: second, mark: "pass" },
+    ]);
+  });
+
+  it("AC-6: after 30 seconds hidden, the same word returns with 40 seconds left", () => {
+    const round = newRound();
+    const word = wordAt(round, FIRST + 20_000);
+    round.pause(FIRST + 20_000);
+    expect(round.at(FIRST + 20_000)).toEqual({ phase: "paused" });
+    expect(round.answer("correct", FIRST + 25_000)).toBe(false);
+    // Longer than the time that was left.
+    expect(round.at(END + 5000)).toEqual({ phase: "paused" });
+
+    const back = END + 10_000;
+    round.resume(back);
+    expect(round.at(back)).toEqual({ phase: "countdown", count: 3 });
+    expect(round.answer("correct", back + 2999)).toBe(false);
+    expect(round.at(back + 3000)).toEqual({ phase: "word", word, secondsLeft: 40, flash: null });
+    expect(wordAt(round, back + 3000 + 39_999)).toBe(word);
+    expect(scoreAt(round, back + 3000 + 40_000)).toEqual({
+      correct: 0,
+      seen: [{ word, mark: "time" }],
+    });
+  });
+
+  it("AC-6: a second pause does not change the time left", () => {
+    const round = newRound();
+    wordAt(round, FIRST + 20_000);
+    round.pause(FIRST + 20_000);
+    round.pause(FIRST + 45_000);
+    round.resume(END);
+    expect(round.at(END + 3000)).toMatchObject({ phase: "word", secondsLeft: 40 });
+  });
+
+  it("AC-6: a pause in the countdown keeps the full time", () => {
+    const round = newRound();
+    round.pause(MADE + 1000);
+    round.resume(END);
+    expect(round.at(END)).toEqual({ phase: "countdown", count: 3 });
+    expect(round.at(END + 3000)).toMatchObject({ phase: "word", secondsLeft: 60 });
+  });
+
+  it("AC-6: a pause during a flash keeps the answer and moves to the next word", () => {
+    const round = newRound();
+    const first = wordAt(round, FIRST + 1000);
+    expect(round.answer("correct", FIRST + 1000)).toBe(true);
+    round.pause(FIRST + 1200);
+    round.resume(END);
+    const view = round.at(END + 3000);
+    expect(view).toMatchObject({ phase: "word", secondsLeft: 59, flash: null });
+    const second = wordAt(round, END + 3000);
+    expect(second).not.toBe(first);
+    expect(scoreAt(round, END + 100_000)).toEqual({
+      correct: 1,
+      seen: [
+        { word: first, mark: "correct" },
+        { word: second, mark: "time" },
+      ],
+    });
+  });
+
+  it("AC-6: a pause during the last word's flash goes to the score", () => {
+    const round = newRound();
+    const shown = DECK.map((_, i) => {
+      const word = wordAt(round, FIRST + i * 600);
+      round.answer("correct", FIRST + i * 600);
+      return word;
+    });
+    const now = FIRST + (DECK.length - 1) * 600 + 200;
+    round.pause(now);
+    expect(scoreAt(round, now)).toEqual({
+      correct: 5,
+      seen: shown.map((word) => ({ word, mark: "correct" })),
+    });
+  });
+
+  it("AC-6: a pause during a flash that outlasts the clock goes to the score", () => {
+    const round = newRound();
+    const word = wordAt(round, END - 200);
+    round.answer("correct", END - 200);
+    round.pause(END - 50);
+    expect(scoreAt(round, END - 50)).toEqual({ correct: 1, seen: [{ word, mark: "correct" }] });
+  });
+
+  it("AC-6: pause and resume do nothing once the round is over", () => {
+    const round = newRound();
+    wordAt(round, FIRST);
+    const score = scoreAt(round, END);
+    round.pause(END + 100);
+    expect(scoreAt(round, END + 100)).toEqual(score);
+    round.resume(END + 200);
+    expect(scoreAt(round, END + 200)).toEqual(score);
+  });
 });
