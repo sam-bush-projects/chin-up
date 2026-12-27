@@ -106,4 +106,4 @@ Product-owner decisions, dated.
 
 ## Live procedure results
 
-- 2026-12-27, AC-10, iPhone and Android phone: pass. Sam said "Works well". Asked which phone it was, and whether there was a round with the buttons as well as by tilt, Sam said "Both". No scores were given.
+- 2026-12-27, AC-10, iPhone and Android phone: pass. Sam said "Works well". Asked about a round by tilt and one with the buttons on each phone, with matching scores, Sam said "Both", then "Both rounds and phones". No scores were given in numbers.
