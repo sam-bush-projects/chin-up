@@ -27,17 +27,17 @@ Approved 2026-12-26 by Sam, with the spec.
 
 ## Slices
 
-| #   | State     | Branch                         | PR  |
-| --- | --------- | ------------------------------ | --- |
-| 1   | merged    | `claude/project-thread-6f86x5` | #31 |
-| 2   | merged    | `claude/project-thread-jpg4oa` | #50 |
-| 3   | in review | `claude/project-thread-jpg4oa` |     |
+| #   | State  | Branch                         | PR  |
+| --- | ------ | ------------------------------ | --- |
+| 1   | merged | `claude/project-thread-6f86x5` | #31 |
+| 2   | merged | `claude/project-thread-jpg4oa` | #50 |
+| 3   | merged | `claude/project-thread-jpg4oa` | #53 |
 
 ## Next session
 
-Start line: `Record the live results of docs/specs/tilt-test.md`, in a new session from latest main, once Sam has tried AC-5 and AC-7 on both phones. No slice is left to build.
+Start line: `Record the live results of docs/specs/tilt-test.md`, in a new session from latest main, once Sam has tried AC-7 on an iPhone with rotation lock on. AC-5 has passed. No slice is left to build.
 
-Now: branch `claude/project-thread-jpg4oa` (slice 3), nothing uncommitted, last `pnpm check` passed, next action: merge slice 3's PR, then Sam runs AC-5 and AC-7.
+Now: branch: a new one from origin/main; nothing uncommitted; last `pnpm check` passed; next action: record AC-7 on iPhone, set the spec to `implemented`, delete this file.
 
 Read: this file, the spec, `packages/web/AGENTS.md`.
 

@@ -84,4 +84,7 @@ Full screen also needs a tap: <https://developer.mozilla.org/en-US/docs/Web/API/
 - 2026-12-26, Android phone, Chrome, first try, not a pass for AC-5: tilt fired both ways, but the window stayed upright. Sam: "The ui is vertical instead of horizontal". The counts were not a clean run of five and five.
 - 2026-12-27, sideways page, phone not named: Sam: "sideways version looks good". No counts given, so AC-5 and AC-7 stay pending.
 - 2026-12-27, Android phone, sideways page: Sam: "Works with and without rotation lock." No counts given, so AC-5 and AC-7 stay pending. With rotation lock off, the address bar took about a fifth of the height (slice 3).
-- iPhone: not run yet.
+- 2026-12-27, Android phone, after slice 3: Sam: "Works well android". The address bar goes away.
+- 2026-12-27, iPhone: asked whether five tilts down and five up showed Correct 5 and Pass 5, Sam said "Tilting worked great". The page does not go full screen there, as expected.
+- **AC-5: passed** on both phones, on Sam's word. Sam gave no counts in numbers.
+- **AC-7: passed on Android** ("Works with and without rotation lock."). Pending on iPhone: Sam has not said whether rotation lock was on there.
