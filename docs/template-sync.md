@@ -41,3 +41,4 @@ Since: 2026-12-25
 | #119        | adapted | #46  | Cleanup rules of `usage-handoff`, chosen by Sam. Own list of six finished handoffs; only the notes still open here moved.   |
 | #121        | adapted | #48  | Docs only: `session-per-slice` and step 6 of the specs workflow, with our own Decisions entry.                              |
 | #124        | adapted | #49  | Slice 4 of `usage-handoff`. Code, skill and tests as in the template, plus a merge-commit test; own handoff.                |
+| #130        | adapted | #51  | Follow-up to #120. Script and test cases as in the template; own handoff note.                                              |
