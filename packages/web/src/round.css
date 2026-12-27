@@ -1,4 +1,35 @@
-/* The ready, paused and score screens, and the round's bar. The rest of a word screen is in style.css. */
+/* The round's screens. The bar, word and buttons that the tilt test shares are in style.css. */
+/* The word, as large as its box: word-fit.ts sets the size, the stretch and one span a line. */
+#app[data-screen] #word {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 8px 0;
+  overflow-wrap: normal;
+}
+#word span {
+  white-space: nowrap;
+}
+/* The word and the hidden copy it is measured in must look the same. */
+#app[data-screen] :is(#word, #probe) {
+  font-weight: 900;
+  text-transform: uppercase;
+}
+#probe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  white-space: nowrap;
+}
+#app[data-screen] #bar {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+#app[data-screen] #status {
+  font-size: 1.1rem;
+}
 #app[data-screen="ready"],
 #app[data-screen="paused"] {
   align-items: center;
@@ -20,6 +51,7 @@
 #tip {
   max-width: 20em;
   padding: 0 16px;
+  color: var(--muted);
   font-size: 0.875rem;
   text-align: center;
   text-wrap: balance;
@@ -60,6 +92,7 @@
   overflow-y: auto;
   padding: 8px 0;
   list-style: none;
+  color: var(--muted);
   font-size: 1.25rem;
   line-height: 2;
   text-align: center;
@@ -93,8 +126,8 @@ select {
 #notice:not(:empty) {
   padding: 2px 12px;
   border-radius: 8px;
-  background: #ffd60a;
-  color: #000;
+  background: var(--gold);
+  color: var(--on-gold);
   font-size: 1.25rem;
   font-weight: bold;
   line-height: 1.4;

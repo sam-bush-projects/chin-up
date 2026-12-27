@@ -17,6 +17,9 @@ The Chin Up web app: static TypeScript built with Vite. Today: a round played by
 - `src/page.ts`: the tilt test page. `src/app.ts` picks the page by address (no `?round`, `?tilt` or `#…` opens the deck list); `src/main.ts` only calls it. `/?round` plays the Animals deck. `/?round&deck=<id>` plays a starter deck or a saved one; an unknown id shows the list.
 - `src/deck.ts`: deck rules, no DOM. `src/deck-store.ts`: decks saved on the phone, and asking the browser to keep them. `src/decks-page.ts`: the list and editor, with `src/decks.css`. It is never turned, so Play is a link to a new page load: `mountRound` never removes its listeners.
 - `src/deck-link.ts`: a deck packed into a link (`?decks#deck=…`), when it counts as long, and the share sheet or clipboard, no DOM. `src/share-page.ts`: the preview of a shared deck. Any non-empty `#…` opens it.
+- `src/word-size.ts`: how big the word can be, and its lines, no DOM. `src/word-fit.ts`: draws it so, measuring in a hidden `#probe`.
+- `src/style.css`: the font and the colours (custom properties; no other stylesheet repeats a hex value). The tilt test takes the colours only: font rules need `#app[data-screen]`.
+- `public/fonts/`: Archivo from `@fontsource-variable/archivo` 6.0.1, unchanged, with its licence.
 - `src/round.ts`: round rules, no DOM. `src/round-page.ts`: its screens, with `src/round.css`. `src/settings.ts`: timer and pass settings, saved on the phone. `src/starter-decks.ts`: the five starter decks. Keep their ids: Play links use them.
 - `src/wake-lock.ts`: keeps the screen on in a round. `src/el.ts`: element helper for every page.
 - `vite.config.ts`: writes `_headers`, always with `no-transform`, which stops Cloudflare adding its bot-check script to the page. Unless the mode is `public`, it adds `noindex` as a header and a meta tag.
@@ -31,6 +34,7 @@ The Chin Up web app: static TypeScript built with Vite. Today: a round played by
 - `docs/specs/iphone-tip.md`: `test/iphone-tip.test.ts`. AC-4 and AC-6 are live (`docs/setup.md`).
 - `docs/specs/share-deck.md`: `test/deck-link.test.ts`, `test/share-page.test.ts`. AC-5 is live (`docs/setup.md`).
 - `docs/specs/public-site.md`: `test/public-site.test.ts`, `test/publish-config.test.ts`. AC-6 and AC-7 are live (`docs/setup.md`).
+- `docs/specs/look.md`: `test/word-size.test.ts`, `test/look.test.ts`. AC-4 is live (`docs/setup.md`).
 
 ## Gotchas
 
