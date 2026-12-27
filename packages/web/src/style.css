@@ -9,12 +9,41 @@ body {
   font-family: system-ui, sans-serif;
 }
 #app {
+  --page-height: 100dvh;
+  /* The phone's safe-area insets, named for the page's edges. */
+  --top: env(safe-area-inset-top);
+  --right: env(safe-area-inset-right);
+  --bottom: env(safe-area-inset-bottom);
+  --left: env(safe-area-inset-left);
   display: flex;
   flex-direction: column;
-  height: 100dvh;
+  height: var(--page-height);
   overflow: hidden;
-  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
-    max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  padding: max(8px, var(--top)) max(8px, var(--right)) max(8px, var(--bottom)) max(8px, var(--left));
+}
+/* An upright window: turn the whole page so it still fills the window. */
+#app[data-turn="cw"],
+#app[data-turn="ccw"] {
+  --page-height: 100dvw;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100dvh;
+  transform-origin: top left;
+}
+#app[data-turn="cw"] {
+  --top: env(safe-area-inset-right);
+  --right: env(safe-area-inset-bottom);
+  --bottom: env(safe-area-inset-left);
+  --left: env(safe-area-inset-top);
+  transform: translateX(100dvw) rotate(90deg);
+}
+#app[data-turn="ccw"] {
+  --top: env(safe-area-inset-left);
+  --right: env(safe-area-inset-top);
+  --bottom: env(safe-area-inset-right);
+  --left: env(safe-area-inset-bottom);
+  transform: translateY(100dvh) rotate(-90deg);
 }
 #bar,
 #answers {
@@ -39,7 +68,7 @@ button {
 }
 #answers button {
   flex: 1;
-  height: 25vh;
+  height: calc(var(--page-height) / 4);
   font-size: 2rem;
 }
 #app[data-flash="green"] {
