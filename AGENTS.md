@@ -6,7 +6,7 @@
 
 ## Status
 
-- **Exists:** `packages/web` (tilt test page; a round played by tilt or buttons) and the harness, guardrails included. The Architecture map says what is where.
+- **Exists:** `packages/web` (tilt test page; a round played by tilt or buttons; own decks) and the harness, guardrails included. The Architecture map says what is where.
 - **Planned:** the game, one spec at a time.
 
 ## Commands
