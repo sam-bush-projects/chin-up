@@ -2,12 +2,20 @@ import { loadDecks } from "./deck-store.js";
 import { mountDecks } from "./decks-page.js";
 import { mountPage } from "./page.js";
 import { mountRound } from "./round-page.js";
+import { mountShared } from "./share-page.js";
 import { STARTER_DECKS } from "./starter-decks.js";
 
 /** Picks the page by address. */
 export function mountApp(root: HTMLElement, win: Window & typeof globalThis): void {
   const query = new URLSearchParams(win.location.search);
-  if (query.has("round")) {
+  // A link opened in a tab already showing the app doesn't load the page again.
+  win.addEventListener("hashchange", () => {
+    if (win.location.hash) win.location.reload();
+  });
+  // Any `#` is a shared deck, so one cut inside `#deck=` still says it is damaged.
+  if (win.location.hash) {
+    mountShared(root, win);
+  } else if (query.has("round")) {
     const id = query.get("deck") ?? "animals";
     // Starter decks first: they play even when the saved decks can't be read.
     const deck =

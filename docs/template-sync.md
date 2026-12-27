@@ -42,3 +42,6 @@ Since: 2026-12-25
 | #121        | adapted | #48  | Docs only: `session-per-slice` and step 6 of the specs workflow, with our own Decisions entry.                              |
 | #124        | adapted | #49  | Slice 4 of `usage-handoff`. Code, skill and tests as in the template, plus a merge-commit test; own handoff.                |
 | #130        | adapted | #51  | Follow-up to #120. Script and test cases as in the template; own handoff note.                                              |
+| #133        | adapted | #58  | Follow-up to #130. Script and test cases as in the template; own handoff note.                                              |
+| #131        | skipped |      | The template's own `harness-eval` pilot. Its spec says it is not ported.                                                    |
+| #132        | skipped |      | Slice of the `harness-eval` pilot (#131), which is not ported.                                                              |

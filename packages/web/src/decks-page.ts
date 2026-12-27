@@ -1,15 +1,17 @@
+import { deckLink, shareLink } from "./deck-link.js";
 import { copyName, readDeck } from "./deck.js";
+import type { Deck } from "./deck.js";
 import { decksKept, deleteDeck, keepDecks, loadDecks, saveDeck } from "./deck-store.js";
 import type { SavedDeck } from "./deck-store.js";
 import { el } from "./el.js";
 import { STARTER_DECKS } from "./starter-decks.js";
 
-const REFUSED = "Couldn't save on this phone";
+export const REFUSED = "Couldn't save on this phone";
 const UNREADABLE = "Couldn't read the decks saved on this phone";
 const WARNING = "This phone may delete decks if you don't open Chin Up for a week.";
 
 /** The deck list and the editor. Neither is ever turned. */
-export function mountDecks(root: HTMLElement, win: Window): void {
+export function mountDecks(root: HTMLElement, win: Window, kept?: Promise<boolean>): void {
   const show = (screen: string, ...children: Node[]) => {
     root.dataset.screen = screen;
     root.replaceChildren(...children);
@@ -39,6 +41,27 @@ export function mountDecks(root: HTMLElement, win: Window): void {
       else list(REFUSED);
     });
 
+  // Packed as the list is drawn: the share sheet only opens inside the tap itself.
+  const share = (deck: Deck) => {
+    let link = "";
+    const button = action("share", "Share", () => {
+      const message = root.querySelector("#message")!;
+      message.replaceChildren();
+      void shareLink(win, deck.name, link).then((result) => {
+        if (result === "copied") message.replaceChildren("Link copied");
+        if (result !== "failed") return;
+        const field = Object.assign(el("input", "link"), { readOnly: true, value: link });
+        message.replaceChildren("Copy this link to send it", field);
+      });
+    }) as HTMLButtonElement;
+    button.disabled = true;
+    void deckLink(win, deck).then((ready) => {
+      link = ready;
+      button.disabled = false;
+    });
+    return button;
+  };
+
   const saved = (deck: SavedDeck) =>
     entry(
       deck,
@@ -47,6 +70,7 @@ export function mountDecks(root: HTMLElement, win: Window): void {
       action("delete", "Delete", () => {
         if (win.confirm(`Delete ${deck.name}?`)) list(deleteDeck(win, deck.id) ? "" : REFUSED);
       }),
+      share(deck),
     );
 
   const starter = (deck: SavedDeck) => entry(deck, copy(deck));
@@ -94,5 +118,5 @@ export function mountDecks(root: HTMLElement, win: Window): void {
     );
   };
 
-  list();
+  list("", kept);
 }

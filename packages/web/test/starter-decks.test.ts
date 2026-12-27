@@ -59,7 +59,7 @@ describe("my-decks", () => {
       ]);
       // The player's decks come first.
       expect(listed(app)).toEqual([`${name} copy`, ...NAMES]);
-      expect(buttons(app.named(`${name} copy`))).toEqual(["Edit", "Copy", "Delete"]);
+      expect(buttons(app.named(`${name} copy`))).toEqual(["Edit", "Copy", "Delete", "Share"]);
       expect(buttons(app.named(name))).toEqual(["Copy"]);
     },
   );

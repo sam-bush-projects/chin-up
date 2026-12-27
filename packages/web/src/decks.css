@@ -1,12 +1,14 @@
 /* The deck list and the editor. Both stay upright and scroll inside #app. */
 #app[data-screen="decks"],
-#app[data-screen="editor"] {
+#app[data-screen="editor"],
+#app[data-screen="shared"] {
   gap: 12px;
+  overflow-wrap: anywhere;
 }
-:is(#new, #cancel, #save) {
+:is(#new, #cancel, #save, #discard) {
   min-height: 48px;
 }
-#decks {
+:is(#decks, #cards) {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
@@ -16,12 +18,11 @@
 #decks > li {
   padding: 8px 0;
   border-bottom: 1px solid #8886;
-  overflow-wrap: anywhere;
 }
-/* Four to a row, which fits a 320px wide phone. */
+/* Three to a row, which fits a 320px wide phone. */
 #decks .actions {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   padding-top: 8px;
 }
@@ -36,6 +37,9 @@
   color: inherit;
   font-size: 1.125rem;
   text-decoration: none;
+}
+#decks .actions > :disabled {
+  opacity: 0.5;
 }
 #decks summary {
   padding: 12px 0;
@@ -58,7 +62,8 @@
 }
 /* style.css stops selection everywhere, and iOS zooms under 16px. */
 #name,
-#words {
+#words,
+#link {
   font: inherit;
   padding: 8px;
   -webkit-user-select: text;
@@ -68,4 +73,13 @@
   flex: 1;
   min-height: 0;
   resize: none;
+}
+#link {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+}
+#app[data-screen="shared"] a {
+  line-height: 44px;
+  text-align: center;
 }
