@@ -1,0 +1,60 @@
+/* The deck list and the editor. Both stay upright and scroll inside #app. */
+#app[data-screen="decks"],
+#app[data-screen="editor"] {
+  gap: 12px;
+}
+:is(#new, #cancel, #save) {
+  min-height: 48px;
+}
+#decks {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0;
+  list-style: none;
+}
+#decks > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #8886;
+  overflow-wrap: anywhere;
+}
+#decks a {
+  padding: 12px 24px;
+  border: 1px solid;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+#decks details {
+  grid-column: 1 / -1;
+}
+#decks summary {
+  padding: 12px 0;
+}
+/* round.css makes every label a row. */
+#app[data-screen="editor"] label {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+#app[data-screen="editor"] label:has(textarea) {
+  flex: 1;
+  min-height: 0;
+}
+/* style.css stops selection everywhere, and iOS zooms under 16px. */
+#name,
+#words {
+  font: inherit;
+  padding: 8px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+#words {
+  flex: 1;
+  min-height: 0;
+  resize: none;
+}
