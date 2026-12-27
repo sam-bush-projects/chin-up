@@ -29,4 +29,4 @@ Since: 2026-12-25
 | #107        | adapted | #35  | Docs only: records our own AC-5 of `retro-collect-accuracy` (PR 34), not the template's result.                            |
 | #108        | adapted | #36  | Slice 1 of `commit-conventions`. Code and tests as in the template; own handoff, other `AGENTS.md` lines trimmed.          |
 | #109        | adapted | #37  | Slice 2 of `commit-conventions`. Workflow, ruleset file and tests as in the template; own ruleset id, setup rows, handoff. |
-| #110        | pending |      | Its own docs PR, right after #109: the text of `pr-loop`.                                                                  |
+| #110        | adapted | #38  | Docs only: the text of `pr-loop`, with our own date; handoff slice states.                                                 |
