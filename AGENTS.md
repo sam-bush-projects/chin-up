@@ -2,11 +2,11 @@
 
 ## Product
 
-**Chin Up** is a free party guessing game that runs in a phone's browser. One player holds the phone to their forehead, friends shout clues, and the player tilts down for correct or up to pass. Players write their own decks and share them by link. It is a static TypeScript web app (Vite), hosted on Cloudflare at `chinup.samuelbush.me`: no server, database or accounts. Target launch: 2027-01-01. The harness around it is copied from the `sam-bush-projects/ai-bootstrap` template.
+**Chin Up** is a free party guessing game that runs in a phone's browser. One player holds the phone to their forehead, friends shout clues, and the player tilts down for correct or up to pass. Players write their own decks and share them by link. It is a static TypeScript web app (Vite), hosted on Cloudflare at `chinup.samuelbush.me`: no server, database or accounts. Target launch: 2027-01-01. The harness is copied from the `sam-bush-projects/ai-bootstrap` template.
 
 ## Status
 
-- **Exists:** no product code yet, only the harness, guardrails included. The Architecture map says what is where.
+- **Exists:** no product code yet, only the harness, guardrails included.
 - **Planned:** the game, one spec at a time, starting with a tilt test on real phones.
 
 ## Commands
@@ -14,13 +14,13 @@
 ```sh
 pnpm install  # install deps and git hooks; run first in a new worktree and after adding a package
 pnpm check  # packages → format → lint → typecheck → test; stops at first failure
-pnpm format  # fix formatting (Prettier)
-pnpm test:e2e  # every package's e2e tests; also in CI
-grep -rn "AC-3:" packages # find the test that proves a criterion
+pnpm format  # Prettier fix
+pnpm test:e2e  # all e2e tests; also in CI
+grep -rn "AC-3:" packages # find a criterion's test
 pnpm template:sync [--open]  # list (or open issues for) unported template PRs
-pnpm retro:collect --since YYYY-MM-DD  # retro data for PRs merged since a date (needs gh signed in)
-pnpm setup:check  # check GitHub settings against docs/setup.md; exit 1 on a fail (needs gh signed in)
-pnpm pr:conflicts origin/pr/<n> ...  # scripts/pr-conflicts.mjs: simulate merging this branch with other open PRs; exit 1 on a conflict
+pnpm retro:collect --since YYYY-MM-DD  # retro data for PRs merged since a date (needs gh)
+pnpm setup:check  # check GitHub settings against docs/setup.md; exit 1 on a fail (needs gh)
+pnpm pr:conflicts origin/pr/<n> ...  # scripts/pr-conflicts.mjs: simulate merging with other open PRs; exit 1 on a conflict
 pnpm conflict:autofix --list < prs.json  # scripts/conflict-autofix.mjs, for conflict-autofix.yml
 pnpm slice:size [--base <ref>]  # core lines and specs touched vs origin/main; exit 1 over cap or >1 spec
 pnpm refactor:check --start | <tree> | --undo <tree>  # guard or undo a refactor
@@ -31,12 +31,10 @@ pnpm pr:queue <n>  # queue: your own green PR; others when asked
 ## Architecture map
 
 - `AGENTS.md`: project memory, the single source; `CLAUDE.md` only imports it. `docs/specs/` (`README.md`: workflow, index); `docs/handoffs/`, one per spec being built; `docs/briefs/`, from `grill-me`.
-- `docs/setup.md`: human setup ledger, with verify commands and pending live procedures.
-- `docs/harness-plan.md`: layer plan and the owner's harness decisions.
+- `docs/setup.md`: human setup ledger, with verify commands and pending live procedures. `docs/harness-plan.md`: layer plan, owner's decisions.
 - `docs/harness-bootstrap-prompt.md`: the template's brief; harness tests read it. `docs/testing.md`: test tiers. `docs/models.md`: agent models. `.claude/rules/`: detail loaded by each rule's `paths:`.
 - `packages/*` join `pnpm check` with no root config change. `harness` checks the harness config; `test-utils` is shared.
-- PR conflicts: `scripts/pr-conflicts.mjs`, `scripts/conflict-autofix.mjs`, `.github/workflows/conflict-autofix.yml`.
-- Template sync: `scripts/template-sync.mjs`, `.github/workflows/template-sync.yml` (daily), `docs/template-sync.md` (ledger).
+- PR conflicts: `scripts/pr-conflicts.mjs`, `scripts/conflict-autofix.mjs`, `.github/workflows/conflict-autofix.yml`. Template sync: `scripts/template-sync.mjs`, `.github/workflows/template-sync.yml` (daily), `docs/template-sync.md` (ledger).
 
 ## Dependency rules
 
@@ -58,7 +56,7 @@ The reference slice: new features copy its file structure. A project replaces it
 
 - Short sentences and lists. Concrete rules, not prose. Spec first: only implement specs with `status: approved`.
 - Tests are named after criteria: `describe('<spec-slug>')`, `it('AC-n: …')`. Acceptance criteria are never renumbered.
-- One slice per PR. Every spec has a Slices table (`docs/specs/README.md`, Slice rules). Unrelated fixes get their own PR.
+- One slice per PR. Every spec has a Slices table (`docs/specs/README.md`, Slice rules). Unrelated fixes get their own PR. Commits, PR titles: `<type>(<scope>): <summary>` (`scripts/commit-subject.mjs`).
 - Options shown to a human carry a basis and a source (`docs/evidence.md`).
 - Every package under `packages/` has `typecheck` and `test` scripts. `pnpm check` fails naming the `package.json` if one is missing. Toolchain is pinned: Node in `.nvmrc`, pnpm in `packageManager`, dev dependencies at exact versions (`.npmrc` `save-exact`). TypeScript stays below 6.1 until typescript-eslint supports newer.
 - Tests: pick the lowest tier that proves the criterion (`docs/testing.md`). Slow tests are `*.e2e.test.ts` and run in `pnpm test:e2e`, not in `pnpm check`.
@@ -150,7 +148,7 @@ Seven skills in `.claude/skills/<name>/SKILL.md`. Spec: `docs/specs/skills.md` (
 
 ## Hooks
 
-Six hooks in `.claude/hooks/`. They prevent accidents; they are **not a security boundary**. Events, launcher, false positives and known gaps: `.claude/rules/hooks.md`. Read it before changing a hook, or when a hook blocks something wrongly.
+Six hooks in `.claude/hooks/`. They prevent accidents; they are **not a security boundary**. Events, launcher, false positives and known gaps: `.claude/rules/hooks.md`. Read it before changing a hook, or when one blocks wrongly.
 
 | Hook            | Does                                               |
 | --------------- | -------------------------------------------------- |
@@ -168,9 +166,8 @@ Six hooks in `.claude/hooks/`. They prevent accidents; they are **not a security
 One MCP server in `.mcp.json`. Spec, with its headers and approval: `docs/specs/mcp.md`.
 
 - `github`: GitHub's hosted server, **read-only**, to check facts (files, issues, PRs, Actions logs). Toolsets: `repos,issues,pull_requests,actions`.
-- Writes: `gh` only, as Boundaries allow, else only if a human asks.
+- Writes: `gh` only, as Boundaries allow, else only if a human asks. A new server needs its own read-only rule set in `packages/harness/src/mcp.ts`.
 - It needs `GITHUB_MCP_PAT` (human only, `docs/setup.md`), or it does not connect. Never put the token in a file or `~/.bashrc`.
-- A new server needs its own read-only rule set in `packages/harness/src/mcp.ts`.
 
 ## Pull requests
 
@@ -191,9 +188,8 @@ Exact values, permission rules, credential scan and known gaps: `.claude/rules/g
 - `.env` files are denied, `.env.example` too. Edits to harness files ask the human. A test fixture that needs a fake token puts `credential-scan: allow` on that line.
 - Each agent session works in its own worktree: `claude --worktree`, or one under `.claude/worktrees/`. Start every task from the latest `main`: `git fetch origin main`, branch from `origin/main` (or fast-forward), then `pnpm install`. A stale checkout misses merged hooks and rules, and its old `node_modules` fails the pre-commit check in the sandbox.
 - `.git/config` is read-only. Branch with `git switch --no-track -c <branch> origin/main`; push with `git push origin <branch>` (no `-u`, never bare). `git stash`, a rebase, and switching to a branch whose `.claude/` differs can fail halfway. Recover with `git reset -q`, then `git restore .`. To set work aside, copy the files to `$TMPDIR`.
-- Never `git commit -a`. Stage named files.
-- An untracked `.env.*` file, even `.env.example`, makes the pre-commit hook fail: Prettier can't read it. Delete it before committing.
+- Never `git commit -a`. Stage named files. An untracked `.env.*` file, even `.env.example`, makes the pre-commit hook fail: Prettier can't read it. Delete it before committing.
 
 ## Learning loop
 
-Spec: `docs/specs/learning-loop.md`. Weekly, `retro.yml` runs `pnpm retro:collect` and opens a `Retro:` issue (no AI model in CI). A human runs the `retro` skill on it, which writes `docs/retros/`: small fixes go in its PR, behaviour changes through `write-spec`.
+Spec: `docs/specs/learning-loop.md`. Weekly, `retro.yml` runs `pnpm retro:collect` and opens a `Retro:` issue (no AI model in CI). A human runs the `retro` skill on it, which writes `docs/retros/`: small fixes go in its PR, behaviour changes through `write-spec`. Flag `follow-up`: title starts `record`, type prefix or not.
