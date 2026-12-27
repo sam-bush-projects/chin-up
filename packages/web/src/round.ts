@@ -5,7 +5,7 @@ export type Mark = Result | "time";
 
 export type View =
   | { phase: "countdown"; count: number }
-  | { phase: "word"; word: string; secondsLeft: number; flash: Result | null }
+  | { phase: "word"; word: string; secondsLeft: number; flash: Result | null; refused: boolean }
   | { phase: "paused" }
   | { phase: "score"; correct: number; seen: { word: string; mark: Mark }[] };
 
@@ -27,6 +27,7 @@ export function createRound(
   seconds: number,
   now: number,
   random: () => number = Math.random,
+  passes = Infinity,
 ) {
   const words = shuffle(deck, random);
   let start = now + COUNTDOWN_MS;
@@ -39,6 +40,8 @@ export function createRound(
   let left: number | null = null;
   // The last word at() handed out to be answered.
   let given: number | null = null;
+  // The word a pass was last refused on.
+  let refusedOn: number | null = null;
 
   // Catches up to `now`, so a late timer changes nothing.
   const advance = (now: number) => {
@@ -67,7 +70,13 @@ export function createRound(
       if (now < start) return { phase: "countdown", count: Math.ceil((start - now) / 1000) };
       const secondsLeft = Math.ceil((end - now) / 1000);
       if (!flash) given = index;
-      return { phase: "word", word: words[index]!, secondsLeft, flash: flash?.result ?? null };
+      return {
+        phase: "word",
+        word: words[index]!,
+        secondsLeft,
+        flash: flash?.result ?? null,
+        refused: refusedOn === index,
+      };
     },
 
     /** False when the answer is ignored. */
@@ -75,6 +84,10 @@ export function createRound(
       advance(now);
       // An answer exactly when the countdown ends counts; one exactly at the end does not.
       if (over || left !== null || now < start || flash || given !== index) return false;
+      if (result === "pass" && seen.filter(({ mark }) => mark === "pass").length >= passes) {
+        refusedOn = index;
+        return false;
+      }
       seen.push({ word: words[index]!, mark: result });
       flash = { result, until: now + FLASH_MS };
       return true;
@@ -89,6 +102,7 @@ export function createRound(
         flash = null;
       }
       left = end - Math.max(now, start);
+      refusedOn = null;
     },
 
     /** Counts down again, then carries on with the time that was left. */
