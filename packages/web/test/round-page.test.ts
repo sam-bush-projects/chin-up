@@ -12,7 +12,7 @@ function mount() {
   mountRound(root, fake.win, { deck: DECK, random: () => 0 });
   const el = (id: string) => root.querySelector<HTMLElement>(`#${id}`)!;
   const listed = () => Array.from(el("seen").children, (item) => item.textContent ?? "");
-  return { root, el, listed };
+  return { ...fake, root, el, listed };
 }
 
 describe("play-round", () => {
@@ -71,5 +71,80 @@ describe("play-round", () => {
     expect(el("score").textContent).toContain("0 correct");
     expect(listed()).toHaveLength(1);
     expect(listed()[0]).toContain("Time ran out");
+  });
+
+  it("AC-6: hiding the page stops the clock until Resume is tapped", async () => {
+    const { root, el, hide, show } = mount();
+    el("start").click();
+    await wait(23_000);
+    const word = el("word").textContent;
+    expect(root.textContent).toContain("40 s");
+
+    hide();
+    expect(root.dataset.screen).toBe("paused");
+    expect(root.dataset.turn).toBe("cw");
+    expect(Array.from(root.querySelectorAll("button"), (button) => button.id)).toEqual(["resume"]);
+    await wait(30_000);
+    show();
+    await wait(5000);
+    // Coming back never resumes by itself.
+    expect(root.dataset.screen).toBe("paused");
+
+    el("resume").click();
+    await wait(100);
+    expect(root.dataset.screen).toBe("countdown");
+    await wait(3000);
+    expect(root.dataset.screen).toBe("word");
+    expect(el("word").textContent).toBe(word);
+    expect(root.textContent).toContain("40 s");
+  });
+
+  it("AC-6: a round started on a hidden page waits for Resume", async () => {
+    const { root, el, hide } = mount();
+    hide();
+    el("start").click();
+    await wait(10_000);
+    expect(root.dataset.screen).toBe("paused");
+    expect(el("resume")).not.toBeNull();
+  });
+
+  it("AC-11: in an upright window every screen but ready is turned sideways", async () => {
+    const { root, el, resize } = mount();
+    resize(390, 844);
+    expect(root.dataset.screen).toBe("ready");
+    expect(root.dataset.turn).toBeUndefined();
+
+    el("start").click();
+    await wait(100);
+    expect(root.dataset.screen).toBe("countdown");
+    expect(root.dataset.turn).toBe("cw");
+    await wait(3000);
+    expect(root.dataset.screen).toBe("word");
+    expect(root.dataset.turn).toBe("cw");
+    await wait(61_000);
+    expect(root.dataset.screen).toBe("score");
+    expect(root.dataset.turn).toBe("cw");
+
+    // A window that is already wide is left alone.
+    resize(844, 390);
+    expect(root.dataset.turn).toBe("none");
+    resize(390, 844);
+    expect(root.dataset.turn).toBe("cw");
+  });
+
+  it("AC-11: the page turns the way the phone is held, on every sideways screen", async () => {
+    const { root, el, tilt } = mount();
+    el("start").click();
+    await wait(100);
+    tilt(0, 60); // held with the right edge down
+    expect(root.dataset.screen).toBe("countdown");
+    expect(root.dataset.turn).toBe("ccw");
+    await wait(3000);
+    tilt(0, -60);
+    expect(root.dataset.turn).toBe("cw");
+    await wait(61_000);
+    expect(root.dataset.screen).toBe("score");
+    tilt(0, 60);
+    expect(root.dataset.turn).toBe("ccw");
   });
 });
