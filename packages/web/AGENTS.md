@@ -10,17 +10,19 @@ The Chin Up web app: static TypeScript built with Vite. Today: a tilt test page 
 
 - `src/tilt.ts`: facing angle and correct/pass detector, no DOM.
 - `src/permission.ts`: tilt permission, listener and status text.
+- `src/word-direction.ts`: which way the page turns in an upright window, no DOM.
 - `src/page.ts`: the tilt test page. `src/main.ts` picks the page by address.
 - `src/round.ts`: round rules, no DOM. `src/round-page.ts`: its screens, with `src/round.css`. `src/sample-deck.ts`: built-in words.
 - `public/_headers`: `noindex`, and `no-transform`, which stops Cloudflare adding its bot-check script to the page. `wrangler.jsonc`: the test Worker.
 
 ## Specs and tests
 
-- `docs/specs/tilt-test.md`: `test/tilt.test.ts`, `test/permission.test.ts`, `test/page.test.ts`.
+- `docs/specs/tilt-test.md`: `test/tilt.test.ts`, `test/permission.test.ts`, `test/page.test.ts`, `test/word-direction.test.ts`.
 - `docs/specs/play-round.md`: `test/round.test.ts`, `test/round-page.test.ts`.
 
 ## Gotchas
 
 - The first `deviceorientation` event can have null angles. That is not a reading.
+- With rotation lock on the window stays upright, so `style.css` turns `#app` (`data-turn`). Inside it, `vh`, `vw` and `env(safe-area-inset-*)` still mean the phone's edges: use `--page-height` and the edge variables. happy-dom does no layout, so check CSS in a real browser.
 - Real tilt needs HTTPS and a tap, so check it on phones at the test address.
 - Publishing: Claude uploads `dist` to the Worker `chin-up-test` (`chinup-test.samuelbush.me`) through the human's Cloudflare connection.

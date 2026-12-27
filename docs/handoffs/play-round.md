@@ -37,7 +37,7 @@ Reviewed 2026-12-27 by the main session. Tests are in `packages/web/test/`, all 
 
 Start line: `Build slice 2 of docs/specs/play-round.md`, in a new session from latest main.
 
-Now: slice 1 on branch claude/project-thread-8gh2fq (#47, base main), nothing uncommitted, last `pnpm check` passed, next action: once #47 and the sideways tilt page have merged, start slice 2.
+Now: slice 1 on branch claude/project-thread-8gh2fq (#47, base main), nothing uncommitted, last `pnpm check` passed, next action: once #47 has merged, start slice 2. The sideways tilt page (#50) is in main.
 
 Read: this file, the spec, `packages/web/AGENTS.md`.
 
