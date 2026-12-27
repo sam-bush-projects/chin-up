@@ -39,3 +39,4 @@ Since: 2026-12-25
 | #112        | adapted | #43  | Slice 2 of `usage-handoff`. Code and tests as in the template; own handoff; the spec adds that subagents get no reminder.   |
 | #113        | adapted | #44  | Slice 3 of `usage-handoff`. Script, skill and tests as in the template; own handoff; two Connected tools bullets joined.    |
 | #119        | adapted | #46  | Cleanup rules of `usage-handoff`, chosen by Sam. Own list of six finished handoffs; only the notes still open here moved.   |
+| #121        | adapted | #48  | Docs only: `session-per-slice` and step 6 of the specs workflow, with our own Decisions entry.                              |
