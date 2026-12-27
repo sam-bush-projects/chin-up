@@ -20,6 +20,7 @@ The tilt test proves the controls, but there is no game yet. A group needs to pl
 - Tilt and buttons as the controls, reusing `tilt-test`'s module.
 - `tilt-test`'s sideways page, for the screens used while the phone is held sideways.
 - Timer and pass settings.
+- `tilt-test`'s full screen helper, so the address bar is hidden during a round where the browser allows it.
 - One built-in sample deck, so the round can be played before decks exist.
 
 **Out:** (each item says where it goes instead)
@@ -38,6 +39,7 @@ The tilt test proves the controls, but there is no game yet. A group needs to pl
 - **Settings:** timer 30, 60, 90 or 120 seconds (default 60); passes unlimited, 3 or none (default unlimited). They are remembered on the phone. With no passes left, a pass does nothing and the screen says `No passes left`.
 - If the page is hidden (a call, a locked screen), the clock stops. Coming back shows Resume, which runs the countdown again on the same word.
 - The phone is asked to keep its screen on during a round. If it can't, the round still works.
+- **Full screen:** the tap on Start also asks for full screen, after the tilt permission, as in `tilt-test`. If the browser has no full screen for pages (iPhone) or refuses it, the round plays as before and shows no error. The taps on Resume and Play again ask again, because a call or a swipe can take the phone out of full screen. The page never goes back by itself.
 - The score screen shows the number correct and every word seen, marked correct or passed. A word still showing when time ran out is listed as `Time ran out`. Play again starts a new round with the same settings.
 
 ## Acceptance criteria
@@ -53,6 +55,7 @@ The tilt test proves the controls, but there is no game yet. A group needs to pl
 - **AC-9:** Given the timer is set to 90 and passes to 3, when the page is reopened, then both are still set; given the saved settings are missing, unreadable or out of range, then 60 and unlimited are used. — `packages/web/test/settings.test.ts`
 - **AC-10 (live procedure):** Given the test address, when Sam plays one full round by tilt and one by buttons on an iPhone and an Android phone, then each score matches what was played. — results recorded below.
 - **AC-11:** Given an upright window, when the countdown, word and score screens show, then the page is turned sideways; when the ready screen shows, then it is not turned. — `packages/web/test/round-page.test.ts`
+- **AC-12:** Given a browser with full screen, when Start is tapped, then full screen is asked for once, during the tap and after the tilt permission; when Resume or Play again is tapped, then it is asked for once more during that tap; given a browser that refuses it or has none, then the round plays normally and shows no error. — `packages/web/test/round-tilt.test.ts`
 
 ## Slices
 
@@ -61,6 +64,7 @@ The tilt test proves the controls, but there is no game yet. A group needs to pl
 | 1   | AC-1, AC-2, AC-3, AC-4         | Walking skeleton: a full round played with the buttons, from countdown to score.         | 380             |
 | 2   | AC-5, AC-6, AC-7, AC-10, AC-11 | The round played by tilt on a real phone, surviving interruptions and a sleeping screen. | 240             |
 | 3   | AC-8, AC-9                     | Timer and pass settings.                                                                 | 180             |
+| 4   | AC-12                          | The browser's address bar is hidden during a round, where the browser allows it.         | 80              |
 
 ## Open questions
 
@@ -93,10 +97,12 @@ Product-owner decisions, dated.
 
 - 2026-12-25: timer choices 30, 60, 90 and 120 seconds, default 60. Passes unlimited, 3 or none, default unlimited.
 - 2026-12-27: spec approved by Sam, with the default for each open question above. Claude opens the slice pull requests without asking each time; Sam decides every merge.
+- 2026-12-27: Sam said "queue all when ready", so Claude now queues the game's pull requests once their checks pass. This replaces deciding each merge.
+- 2026-12-27: after trying the tilt page on Android, Sam approved going full screen on Start, on the test page and in rounds (slice 4, AC-12). Sam then chose to ask again on Resume and Play again.
 
 ## Dependencies
 
-- `tilt-test`, slices 1 and 2, with its live results.
+- `tilt-test`, slices 1 and 2, with its live results, and slice 3 for full screen.
 
 ## Live procedure results
 

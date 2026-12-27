@@ -1,4 +1,5 @@
 import { el } from "./el.js";
+import { goFullScreen } from "./full-screen.js";
 import { startTilt } from "./permission.js";
 import { createRound, type Mark } from "./round.js";
 import { loadSettings, PASSES, saveSettings, TIMERS } from "./settings.js";
@@ -57,6 +58,7 @@ export function mountRound(
       const resume = el("button", "resume", "Resume");
       resume.addEventListener("click", () => {
         wakeLock.on();
+        goFullScreen(win);
         round.resume(performance.now());
         show("countdown", ...play);
         tick();
@@ -70,6 +72,7 @@ export function mountRound(
       const again = el("button", "again", "Play again");
       again.addEventListener("click", () => {
         wakeLock.on();
+        goFullScreen(win);
         begin();
       });
       show(
@@ -125,9 +128,10 @@ export function mountRound(
   };
   start.addEventListener("click", () => {
     (start as HTMLButtonElement).disabled = true; // one listener, however often it is tapped
-    // Both ask inside the tap: nothing may be awaited before them.
+    // All ask inside the tap, so await nothing before them. Tilt first: full screen would lose its tap.
     const tilting = startTilt(win, (text) => (status.textContent = text), reading);
     wakeLock.on();
+    goFullScreen(win);
     void tilting.then(begin);
   });
 
