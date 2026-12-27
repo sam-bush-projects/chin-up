@@ -1,0 +1,31 @@
+<!-- The picture in a texted link. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <style>
+    @font-face {
+      font-family: D;
+      src: url("../public/fonts/archivo.woff2");
+      font-weight: 100 900;
+      font-stretch: 62% 125%;
+    }
+    text {
+      font-family: D, system-ui, sans-serif;
+    }
+  </style>
+  <rect width="1200" height="630" fill="#18181c" />
+  <g font-size="235" font-weight="800" letter-spacing="-4.7" fill="#fff">
+    <text x="70" y="274">Chin</text>
+    <text x="70" y="490" fill="#eece1a">Up</text>
+  </g>
+  <svg x="660" y="130" width="500" height="500" viewBox="0 0 512 500">
+    <circle cx="256" cy="330" r="212" fill="#eece1a" />
+    <g fill="#222">
+      <circle cx="184" cy="330" r="24" />
+      <circle cx="328" cy="330" r="24" />
+    </g>
+    <path d="M176 402Q256 478 336 402" fill="none" stroke="#222" stroke-width="24" stroke-linecap="round" />
+    <g transform="rotate(-6 256 170)">
+      <rect x="66" y="72" width="380" height="190" rx="22" fill="#fff" />
+      <text x="256" y="226" text-anchor="middle" font-size="180" font-weight="900" fill="#18181c">?</text>
+    </g>
+  </svg>
+</svg>

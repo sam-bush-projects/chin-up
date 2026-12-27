@@ -36,8 +36,11 @@ Reviewed 2026-12-27 by the main session.
 ### Slice 3
 
 - After #74 merges: both change `index.html`. Tests: AC-7 (PNG header sizes), AC-8 (one real `vite build` to a temp directory).
-- `packages/web/art/icon.svg` and `link.svg`, rendered once to `public/apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png`, a `maskable` one with more margin, and `link.png` (1200 x 630). `public/manifest.webmanifest`. One tag block in `index.html`, keeping both `apple-mobile-web-app-*` tags.
-- Docs: `docs/setup.md` (AC-9), `packages/web/AGENTS.md`.
+- `packages/web/art/icon.svg` and `link.svg`: the face from the prototype's `brand.mjs` (style `d`). The background fills the square, with no rounded corners: phones cut their own. The font comes from `../public/fonts/archivo.woff2`. `icon.svg` also has `<view id="maskable" viewBox="-111 -82 733 733">`, which keeps the drawing inside the circle Android may cut (radius 40%), so its background reaches past that view.
+- Rendered once with Chromium to `public/`: `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (`icon.svg#maskable`) and `link.png` (1200 x 630), all opaque.
+- `public/manifest.webmanifest`: `name` and `short_name` `Chin Up`, `start_url` `/`, `display` `standalone`, both colours `#18181c`, the three Android icons, the maskable one with `purpose` `maskable`.
+- One tag block in `index.html`, keeping both `apple-mobile-web-app-*` tags: `icon` (the 192 px one), `apple-touch-icon`, `manifest`, `description`, `og:title`, `og:description`, `og:image` with its width and height. No `og:url`: a test-site link would then count as the public site's. The line: `A free party guessing game. Hold the phone to your forehead while friends shout clues.`
+- Docs: `docs/setup.md` (AC-9), `packages/web/AGENTS.md` (the new files, how the pictures are made, and that slice 2's AC-6 was a live check).
 
 ### Answers to the plan's questions
 
@@ -47,18 +50,18 @@ Reviewed 2026-12-27 by the main session.
 
 ## Slices
 
-| #   | State       | Branch                         | PR  |
-| --- | ----------- | ------------------------------ | --- |
-| 1   | merged      | `claude/project-thread-f4liqb` | 76  |
-| 2   | in review   | `claude/project-thread-f96aup` |     |
-| 3   | not started |                                |     |
+| #   | State     | Branch                         | PR  |
+| --- | --------- | ------------------------------ | --- |
+| 1   | merged    | `claude/project-thread-f4liqb` | 76  |
+| 2   | merged    | `claude/project-thread-f96aup` | 78  |
+| 3   | in review | `claude/project-thread-hklrvt` |     |
 
 ## Next session
 
-Start line: `Build slice 3 of docs/specs/look.md`, in a new session from latest main.
+Start line: `Record AC-4 and AC-9 of docs/specs/look.md`, in a new session from latest main, once Sam has run them.
 
-Now: branch `claude/project-thread-f96aup`, nothing uncommitted, last `pnpm check` passed, next action: queue slice 2's PR when its checks are green, then build slice 3.
+Now: branch `claude/project-thread-hklrvt`, nothing uncommitted, last `pnpm check` passed, next action: queue slice 3's PR when its checks are green. No slice is left to build.
 
-Read: this file, the spec, `packages/web/AGENTS.md`, and the project's `look/portfolio-colors.png` and `look/prototype/brand.mjs` for the drawing.
+Read: this file, the spec, and the `look` rows in `docs/setup.md`. AC-9 waits for slice 3 of `public-site`, which publishes the site that the link picture's address is on. When both pass, set the spec to `implemented` and delete this file.
 
 Lessons: `data-long` has no effect on the page now, but two `my-decks` tests read it. In Playwright, `page.clock` and a wait for `#word` before `runFor` keep a round's screenshots steady; replace `navigator.clipboard` with a stub to see both share messages.
