@@ -22,7 +22,7 @@ The Chin Up web app: static TypeScript built with Vite. Today: a tilt test page 
 ## Specs and tests
 
 - `docs/specs/tilt-test.md`: `test/tilt.test.ts`, `test/permission.test.ts`, `test/page.test.ts`, `test/word-direction.test.ts`, `test/full-screen.test.ts`.
-- `docs/specs/play-round.md`: `test/round.test.ts`, `test/round-page.test.ts`, `test/round-tilt.test.ts`, `test/settings.test.ts`. AC-10 is live (`docs/setup.md`).
+- `docs/specs/play-round.md`: `test/round.test.ts`, `test/round-page.test.ts`, `test/round-tilt.test.ts`, `test/settings.test.ts`. AC-10 was live, results in the spec.
 - `docs/specs/my-decks.md`: `test/deck.test.ts`, `test/deck-store.test.ts`, `test/decks-page.test.ts`, `test/starter-decks.test.ts`, with the helper `test/open-app.ts`.
 - `docs/specs/share-deck.md`: `test/deck-link.test.ts`, `test/share-page.test.ts`. AC-5 is live (`docs/setup.md`).
 

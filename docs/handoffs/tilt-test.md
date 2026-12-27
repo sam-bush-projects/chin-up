@@ -43,6 +43,8 @@ Read: this file, the spec, `packages/web/AGENTS.md`.
 
 Lessons:
 
+- Left from `play-round`: once AC-5 and AC-7 are recorded, move the tilt test off `/` (for example to `/?tilt`) and fix the browser tab, which still says "Chin Up tilt test" on the game's pages.
+- happy-dom does no layout. Check pages with Playwright against `vite preview`; `page.clock` plays a 60-second round in an instant.
 - Cloudflare adds a bot-check script to every HTML page on this domain unless `Cache-Control` has `no-transform`. After publishing, compare the live HTML with `dist/index.html`.
 - First Android try, 2026-12-26: the window stayed upright, so slice 2 turns the whole page, not only the word.
 - Newer Chromium has `DeviceOrientationEvent.requestPermission` too, and headless Chromium refuses it. To test tilt in a headless browser, replace it with one that answers `granted`.

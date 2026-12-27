@@ -106,7 +106,7 @@ A spec stays `approved (… pending after merge)` until these are recorded in it
 | merge-main-before-push | AC-5        | A local session on the `claude` VM with the hooks loaded, after merge        | pending                                             |
 | tilt-test              | AC-5        | The test address published; an iPhone and an Android phone                   | pending                                             |
 | tilt-test              | AC-7        | Slice 2 published; the same two phones                                       | pending                                             |
-| play-round             | AC-10       | Slices 2-4 published at chinup-test.samuelbush.me/?round; iPhone and Android | pending                                             |
+| play-round             | AC-10       | Slices 2-4 published at chinup-test.samuelbush.me/?round; iPhone and Android | done 2026-12-27                                     |
 | session-per-slice      | AC-7        | Next spec's 2+ slices, each in a new session, after merge                    | pending                                             |
 | cross-pr-conflicts     | AC-6        | Two open PRs that conflict, `pr-conflicts` workflow run, after merge         | pending                                             |
 | cross-pr-conflicts     | AC-8        | The queue on (row above) and two scratch PRs, after merge                    | pending                                             |
