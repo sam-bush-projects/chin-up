@@ -18,9 +18,9 @@ Written and reviewed by the main session, 2026-12-26, from travel-map's merged p
 
 ## Slices
 
-| #   | State     | Branch                         | PR  |
-| --- | --------- | ------------------------------ | --- |
-| 1   | in review | `claude/project-thread-7v4erb` | #27 |
+| #   | State  | Branch                         | PR  |
+| --- | ------ | ------------------------------ | --- |
+| 1   | merged | `claude/project-thread-7v4erb` | #27 |
 
 ## Next session
 
