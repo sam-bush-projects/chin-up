@@ -1,6 +1,6 @@
 # packages/web
 
-The Chin Up web app: static TypeScript built with Vite. Today: a tilt test page at `/`, and a round played by tilt or buttons at `/?round`.
+The Chin Up web app: static TypeScript built with Vite. Today: a tilt test page at `/`, a round played by tilt or buttons at `/?round`, and the player's decks (write, save, pick) at `/?decks`.
 
 ## Commands
 
@@ -12,15 +12,17 @@ The Chin Up web app: static TypeScript built with Vite. Today: a tilt test page 
 - `src/permission.ts`: tilt permission, listener and status text.
 - `src/word-direction.ts`: which way the page turns in an upright window, no DOM.
 - `src/full-screen.ts`: hides the browser's address bar, where allowed. Call it inside a tap, after the tilt permission.
-- `src/page.ts`: the tilt test page. `src/main.ts` picks the page by address.
+- `src/page.ts`: the tilt test page. `src/app.ts` picks the page by address; `src/main.ts` only calls it. `/?round&deck=<id>` plays a saved deck.
+- `src/deck.ts`: deck rules, no DOM. `src/deck-store.ts`: decks saved on the phone. `src/decks-page.ts`: the list and editor, with `src/decks.css`. It is never turned, so Play is a link to a new page load: `mountRound` never removes its listeners.
 - `src/round.ts`: round rules, no DOM. `src/round-page.ts`: its screens, with `src/round.css`. `src/settings.ts`: timer and pass settings, saved on the phone. `src/sample-deck.ts`: built-in words.
-- `src/wake-lock.ts`: keeps the screen on in a round. `src/el.ts`: element helper for both pages.
+- `src/wake-lock.ts`: keeps the screen on in a round. `src/el.ts`: element helper for every page.
 - `public/_headers`: `noindex`, and `no-transform`, which stops Cloudflare adding its bot-check script to the page. `wrangler.jsonc`: the test Worker.
 
 ## Specs and tests
 
 - `docs/specs/tilt-test.md`: `test/tilt.test.ts`, `test/permission.test.ts`, `test/page.test.ts`, `test/word-direction.test.ts`, `test/full-screen.test.ts`.
 - `docs/specs/play-round.md`: `test/round.test.ts`, `test/round-page.test.ts`, `test/round-tilt.test.ts`, `test/settings.test.ts`. AC-10 is live (`docs/setup.md`).
+- `docs/specs/my-decks.md`: `test/deck.test.ts`, `test/deck-store.test.ts`, `test/decks-page.test.ts`, with the helper `test/open-app.ts`.
 
 ## Gotchas
 
