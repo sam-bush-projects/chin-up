@@ -57,6 +57,8 @@ Merge queue notes:
 | Remote Control on the `claude` VM                  | Run `claude remote-control` in `~/repositories/chin-up`, not only in its parent folder: Claude Code loads `.claude/settings.json` (sandbox, hooks) from the folder it starts in | A thread's session on the VM starts in `chin-up`, `touch "$HOME/probe"` fails as read-only, and `/hooks` lists the repo's hooks | done 2026-12-26: a write to `$HOME` was refused, and `secrets-guard` denied a command. Run it again if it stops |
 | Node 26                                            | None on the `claude` VM. Cloud threads start on Node 22: put a Node 26 from https://nodejs.org/dist/latest-v26.x/ first on `PATH`                                               | `node -v` prints `v26.`                                                                                                         | done on the `claude` VM (2026-12-26, v26.15.0); needed in each cloud thread                                     |
 
+Status line: the project `statusLine` replaces your own. To keep yours, set `statusLine` in `.claude/settings.local.json`; you lose the usage warning unless your script pipes its stdin to `.claude/hooks/run.sh statusline`.
+
 ## GitHub MCP token
 
 - A fine-grained personal access token, for this repository only, with read-only permissions: Metadata, Contents, Issues, Pull requests, Actions.
@@ -117,3 +119,4 @@ A spec stays `approved (… pending after merge)` until these are recorded in it
 | approval-rules         | AC-5        | The next approved spec built in a cloud thread, after merge                  | pending                                             |
 | commit-conventions     | AC-7        | `pr-title` required (row above); a human opens a draft PR with a bad title   | pending                                             |
 | retro-collect-accuracy | AC-5        | `pnpm retro:collect --since 2026-12-25` after merge, `gh` signed in          | done 2026-12-27                                     |
+| usage-handoff          | AC-6        | Trusted local Pro or Max session, after merge; `check` fails at 1: restore   | pending                                             |
