@@ -1,6 +1,8 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { build } from "vite";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { mountRound } from "../src/round-page.js";
 import { STARTER_DECKS } from "../src/starter-decks.js";
 import { fakeStorage, fakeWindow } from "./fake-window.js";
@@ -43,6 +45,18 @@ function rules(selector: RegExp): string {
     .filter((rule) => selector.test(rule[1]!.trim()))
     .map((rule) => rule[2])
     .join(";");
+}
+
+/** Where the public site is served. */
+const SITE = "https://chinup.samuelbush.me/";
+
+/** The width and height in a PNG file's header. */
+function pngSize(file: string): { width: number; height: number } {
+  const bytes = readFileSync(file);
+  // The signature, then the IHDR chunk, which starts with the width and height.
+  expect(bytes.subarray(0, 8).toString("hex"), `${file} is a PNG`).toBe("89504e470d0a1a0a");
+  expect(bytes.subarray(12, 16).toString("latin1")).toBe("IHDR");
+  return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
 }
 
 describe("look", () => {
@@ -196,6 +210,100 @@ describe("look", () => {
       expect(measured).toHaveBeenCalled();
       expect(parseFloat(word.style.fontSize)).toBeLessThan(parseFloat(before));
       expect(word.textContent).toBe("Penguin");
+    });
+  });
+
+  describe("in the built site", () => {
+    let out = "";
+
+    // A real build, public/ files and all: what the public site serves.
+    beforeAll(async () => {
+      out = mkdtempSync(join(tmpdir(), "chin-up-look-"));
+      // Vitest's NODE_ENV is "test", which would not be the real build.
+      vi.stubEnv("NODE_ENV", "production");
+      try {
+        await build({
+          root: join(import.meta.dirname, ".."),
+          mode: "public",
+          logLevel: "silent",
+          build: { outDir: out, emptyOutDir: true },
+        });
+      } finally {
+        vi.unstubAllEnvs();
+      }
+    }, 60_000);
+
+    afterAll(() => {
+      rmSync(out, { recursive: true, force: true });
+    });
+
+    /** The built page. Its link tags are renamed, or happy-dom tries to load them. */
+    function page() {
+      const html = readFileSync(join(out, "index.html"), "utf8");
+      const inert = html.replace(/<link\b([^>]*?)\/?>/g, "<x-link$1></x-link>");
+      return new DOMParser().parseFromString(inert, "text/html");
+    }
+
+    /** The content of the page's one meta tag with this name or property. */
+    function meta(key: string): string {
+      const tags = page().querySelectorAll(`meta[property="${key}"], meta[name="${key}"]`);
+      expect(tags.length, `${key} tags`).toBe(1);
+      return tags[0]!.getAttribute("content")?.trim() ?? "";
+    }
+
+    /** The address of the page's one link tag of this kind. */
+    function linked(rel: string): URL {
+      const tags = page().querySelectorAll(`x-link[rel="${rel}"]`);
+      expect(tags.length, `${rel} links`).toBe(1);
+      const href = tags[0]!.getAttribute("href");
+      expect(href, `${rel} href`).toBeTruthy();
+      return new URL(href!, SITE);
+    }
+
+    /** The built file that the site serves at this address. */
+    function served(address: URL): string {
+      expect(address.href.startsWith(SITE), `${address.href} is on the site`).toBe(true);
+      const file = join(out, decodeURIComponent(address.pathname));
+      expect(existsSync(file), `${address.pathname} is in the build`).toBe(true);
+      return file;
+    }
+
+    it("AC-7: the page names a 180 px iPhone icon, and the file is that size", () => {
+      expect(pngSize(served(linked("apple-touch-icon")))).toEqual({ width: 180, height: 180 });
+      expect(meta("apple-mobile-web-app-title")).toBe("Chin Up");
+    });
+
+    it("AC-7: the manifest names Chin Up, with 192 px and 512 px icons of those sizes", () => {
+      const address = linked("manifest");
+      const manifest = JSON.parse(readFileSync(served(address), "utf8")) as {
+        name?: string;
+        short_name?: string;
+        icons?: { src: string; sizes: string }[];
+      };
+      expect(manifest.name).toBe("Chin Up");
+      // The name under the icon, when there is one.
+      expect(manifest.short_name ?? "Chin Up").toBe("Chin Up");
+
+      const sizes = new Set<string>();
+      for (const icon of manifest.icons ?? []) {
+        // An icon's path starts from the manifest, not from the page.
+        const { width, height } = pngSize(served(new URL(icon.src, address)));
+        expect(icon.sizes, icon.src).toBe(`${width}x${height}`);
+        sizes.add(icon.sizes);
+      }
+      expect([...sizes]).toEqual(expect.arrayContaining(["192x192", "512x512"]));
+    });
+
+    it("AC-8: a texted link has the title Chin Up and a description", () => {
+      expect(meta("og:title")).toBe("Chin Up");
+      expect(meta("og:description")).not.toBe("");
+    });
+
+    it("AC-8: the link picture is on the public site, in the build, at 1200 x 630", () => {
+      const address = meta("og:image");
+      // A full address: apps that read the tag don't resolve a relative one.
+      expect(address.startsWith(SITE), address).toBe(true);
+      expect(pngSize(served(new URL(address)))).toEqual({ width: 1200, height: 630 });
     });
   });
 });

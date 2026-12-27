@@ -20,6 +20,8 @@ The Chin Up web app: static TypeScript built with Vite. Today: a round played by
 - `src/word-size.ts`: how big the word can be, and its lines, no DOM. `src/word-fit.ts`: draws it so, measuring in a hidden `#probe`.
 - `src/style.css`: the font and the colours (custom properties; no other stylesheet repeats a hex value). The tilt test takes the colours only: font rules need `#app[data-screen]`.
 - `public/fonts/`: Archivo from `@fontsource-variable/archivo` 6.0.1, unchanged, with its licence.
+- `art/icon.svg`, `art/link.svg`: the drawings of the Home Screen icon and the link picture. `public/*.png` are renders of them; `public/manifest.webmanifest` names the Android icons and makes the icon open the deck list, wherever it was added; the tags are in `index.html`.
+- To render again: open each SVG by `file://` in Playwright's Chromium (scale 1), wait for `document.fonts.ready`, screenshot: `icon.svg` at 180 (`apple-touch-icon`), 192 and 512 (`icon-*`), `icon.svg#maskable` at 512 (`icon-maskable-512`), `link.svg` at 1200 x 630.
 - `src/round.ts`: round rules, no DOM. `src/round-page.ts`: its screens, with `src/round.css`. `src/settings.ts`: timer and pass settings, saved on the phone. `src/starter-decks.ts`: the five starter decks. Keep their ids: Play links use them.
 - `src/wake-lock.ts`: keeps the screen on in a round. `src/el.ts`: element helper for every page.
 - `vite.config.ts`: writes `_headers`, always with `no-transform`, which stops Cloudflare adding its bot-check script to the page. Unless the mode is `public`, it adds `noindex` as a header and a meta tag.
@@ -34,7 +36,7 @@ The Chin Up web app: static TypeScript built with Vite. Today: a round played by
 - `docs/specs/iphone-tip.md`: `test/iphone-tip.test.ts`. AC-4 and AC-6 are live (`docs/setup.md`).
 - `docs/specs/share-deck.md`: `test/deck-link.test.ts`, `test/share-page.test.ts`. AC-5 is live (`docs/setup.md`).
 - `docs/specs/public-site.md`: `test/public-site.test.ts`, `test/publish-config.test.ts`. AC-6 and AC-7 are live (`docs/setup.md`).
-- `docs/specs/look.md`: `test/word-size.test.ts`, `test/look.test.ts`. AC-4 is live (`docs/setup.md`).
+- `docs/specs/look.md`: `test/word-size.test.ts`, `test/look.test.ts`. AC-6 was a live check, with results in the spec. AC-4 and AC-9 are live (`docs/setup.md`).
 
 ## Gotchas
 
