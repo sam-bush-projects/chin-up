@@ -21,7 +21,7 @@ export function mountApp(root: HTMLElement, win: Window & typeof globalThis): vo
     const deck =
       STARTER_DECKS.find((starter) => starter.id === id) ??
       loadDecks(win)?.find((saved) => saved.id === id);
-    if (deck) mountRound(root, win, { deck: deck.cards });
+    if (deck) mountRound(root, win, { deck: deck.cards, name: deck.name });
     else mountDecks(root, win);
   } else if (query.has("tilt")) {
     mountPage(root, win);

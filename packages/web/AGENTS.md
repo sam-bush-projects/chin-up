@@ -15,7 +15,7 @@ The Chin Up web app: static TypeScript built with Vite. Today: a round played by
 - `src/full-screen.ts`: hides the browser's address bar, where allowed. Call it inside a tap, after the tilt permission.
 - `src/iphone-tip.ts`: the ready screen's Home Screen tip, on an iPhone only, with the steps for the browser it is in.
 - `src/page.ts`: the tilt test page. `src/app.ts` picks the page by address (no `?round`, `?tilt` or `#…` opens the deck list); `src/main.ts` only calls it. `/?round` plays the Animals deck. `/?round&deck=<id>` plays a starter deck or a saved one; an unknown id shows the list.
-- `src/deck.ts`: deck rules, no DOM. `src/deck-store.ts`: decks saved on the phone, and asking the browser to keep them. `src/decks-page.ts`: the list and editor, with `src/decks.css`. It is never turned, so Play is a link to a new page load: `mountRound` never removes its listeners.
+- `src/deck.ts`: deck rules, no DOM. `src/deck-store.ts`: decks saved on the phone, and asking the browser to keep them. `src/decks-page.ts`: the list and editor, with `src/decks.css`. Each deck is a panel, with Play (`.play`) first and largest. It is never turned, so Play is a link to a new page load: `mountRound` never removes its listeners.
 - `src/deck-link.ts`: a deck packed into a link (`?decks#deck=…`), when it counts as long, and the share sheet or clipboard, no DOM. `src/share-page.ts`: the preview of a shared deck. Any non-empty `#…` opens it.
 - `src/word-size.ts`: how big the word can be, and its lines, no DOM. `src/word-fit.ts`: draws it so, measuring in a hidden `#probe`.
 - `src/style.css`: the font and the colours (custom properties; no other stylesheet repeats a hex value). The tilt test takes the colours only: font rules need `#app[data-screen]`.
@@ -42,4 +42,5 @@ The Chin Up web app: static TypeScript built with Vite. Today: a round played by
 - With rotation lock on the window stays upright, so `style.css` turns `#app` (`data-turn`). Inside it, `vh`, `vw` and `env(safe-area-inset-*)` still mean the phone's edges: use `--page-height` and the edge variables. happy-dom does no layout, so check CSS with Playwright against `vite preview`; `page.clock` plays a 60-second round in an instant.
 - Real tilt needs HTTPS and a tap, so check it on phones at the test address.
 - Publishing: a merge to `main` publishes the test site (`chinup-test.samuelbush.me`). Only a human running `publish` on `main` publishes `chinup.samuelbush.me`. Claude no longer uploads by hand. The old page can be served for about 30 seconds after, so compare the live files with that commit's build. A merge changes the test site at once: ask first if someone is testing there.
-- The round's ready screen only just fits a 568 x 320 px phone on its side. Check it there before adding a row.
+- The ready screen scrolls if a long deck name or the iPhone tip makes it too tall. Under 400 px high its settings sit side by side, so a short name fits a 568 x 320 px phone. Check it there before adding a row.
+- The score's two columns don't use `orientation`: a turned page still reports portrait. `#results` scrolls, not `#seen`, or the columns would overflow sideways.

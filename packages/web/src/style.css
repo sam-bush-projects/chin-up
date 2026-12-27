@@ -34,6 +34,11 @@ body {
 #app[data-screen] {
   font-family: Archivo, system-ui, sans-serif;
 }
+#app[data-screen] h1 {
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
 a {
   color: var(--gold);
 }
@@ -98,7 +103,7 @@ a {
   color: var(--text);
 }
 :is(select, input, textarea) {
-  border: 1px solid var(--muted);
+  border: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);
   border-radius: 10px;
   background: var(--panel);
   color: var(--text);

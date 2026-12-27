@@ -2,7 +2,9 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { mountRound } from "../src/round-page.js";
-import { fakeWindow } from "./fake-window.js";
+import { STARTER_DECKS } from "../src/starter-decks.js";
+import { fakeStorage, fakeWindow } from "./fake-window.js";
+import { openApp } from "./open-app.js";
 
 const SRC = join(import.meta.dirname, "../src");
 const PUBLIC = join(import.meta.dirname, "../public");
@@ -108,6 +110,48 @@ describe("look", () => {
       expect(uses.length, `uses of ${family}`).toBeGreaterThan(0);
       for (const use of uses) expect(use).toMatch(/system-ui,\s*sans-serif/);
     }
+  });
+
+  const heading = ({ root }: ReturnType<typeof openApp>) => root.querySelector("h1")?.textContent;
+
+  it("AC-5: the deck list's heading is Chin Up", () => {
+    const app = openApp("?decks");
+    expect(app.root.dataset.screen).toBe("decks");
+    expect(heading(app)).toBe("Chin Up");
+  });
+
+  it("AC-5: Play is the first button on each deck, saved or starter", () => {
+    const app = openApp("?decks");
+    app.write("Pets", "Cat\nDog\nFish\nBird\nFrog");
+    const decks = Array.from(app.el("decks").children);
+    expect(decks).toHaveLength(1 + STARTER_DECKS.length);
+    for (const deck of decks) {
+      // Play is a link drawn as a button, so both count.
+      const first = deck.querySelector("a, button")!;
+      expect(first.textContent).toBe("Play");
+      expect(first.classList.contains("play"), "class play").toBe(true);
+    }
+    const actions = (name: string) =>
+      Array.from(app.named(name).querySelectorAll("a, button"), (action) => action.textContent);
+    expect(actions("Pets")).toEqual(["Play", "Share", "Edit", "Copy", "Delete"]);
+    expect(actions("Food")).toEqual(["Play", "Copy"]);
+  });
+
+  it("AC-5: the ready screen of /?round&deck=food is headed Food", () => {
+    const app = openApp("?round&deck=food");
+    expect(app.root.dataset.screen).toBe("ready");
+    expect(heading(app)).toBe("Food");
+  });
+
+  it("AC-5: a saved deck's ready screen is headed with its name, as text and not HTML", () => {
+    const storage = fakeStorage();
+    const list = openApp("?decks", storage);
+    const name = "<b>Mum's</b> pets & co";
+    list.write(name, "Cat\nDog\nFish\nBird\nFrog");
+    const app = openApp(list.entry(name).search, storage);
+    expect(app.root.dataset.screen).toBe("ready");
+    expect(heading(app)).toBe(name);
+    expect(app.root.querySelector("h1")!.children).toHaveLength(0);
   });
 
   describe("in a round", () => {

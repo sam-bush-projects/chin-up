@@ -34,12 +34,73 @@
 #app[data-screen="paused"] {
   align-items: center;
   justify-content: center;
-  gap: 24px;
+  gap: 20px;
 }
-/* A phone on its side is too short for the whole ready screen otherwise. */
+/* A long deck name and the tip can be taller than the phone: scroll. Auto margins center
+   without cutting off the top, as justify-content would. */
+#app[data-screen="ready"] {
+  justify-content: flex-start;
+  overflow-y: auto;
+}
+#app[data-screen="ready"] > :first-child {
+  margin-top: auto;
+}
+#app[data-screen="ready"] > :last-child {
+  margin-bottom: auto;
+}
+/* The deck's name, which may be one long word. */
+#app[data-screen="ready"] h1 {
+  max-width: 100%;
+  color: var(--gold);
+  font-size: min(5rem, 17vw);
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+#app[data-screen="ready"] label {
+  justify-content: space-between;
+  width: min(100%, 320px);
+  font-weight: 700;
+}
+#app[data-screen="ready"] select {
+  min-width: 170px;
+  font-weight: 700;
+  text-align: center;
+  text-align-last: center;
+  -webkit-appearance: none;
+  appearance: none;
+}
+#start {
+  width: min(100%, 320px);
+  min-height: 84px;
+  font-size: 2.4rem;
+  font-weight: 800;
+}
+/* A phone on its side is too short for the whole ready screen otherwise: settings side by side. */
 @media (max-height: 400px) {
   #app[data-screen="ready"] {
-    gap: 8px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: safe center;
+    justify-items: center;
+    gap: 10px 24px;
+  }
+  #app[data-screen="ready"] > * {
+    grid-column: 1 / -1;
+  }
+  #app[data-screen="ready"] > label {
+    grid-column: auto;
+    justify-self: end;
+    width: auto;
+  }
+  #app[data-screen="ready"] > label ~ label {
+    justify-self: start;
+  }
+  #app[data-screen="ready"] h1 {
+    font-size: 3rem;
+  }
+  #start {
+    min-height: 64px;
   }
 }
 /* No spare room on a phone on its side, on the tallest iPhones too. */
@@ -77,25 +138,45 @@
   -webkit-mask: var(--icon);
   mask: var(--icon);
 }
-#score {
+#app[data-screen="score"] {
+  gap: 6px;
+}
+#app[data-screen] #score {
+  color: var(--gold);
+  font-size: 3.5rem;
   text-align: center;
 }
+#again {
+  min-height: 56px;
+}
 #to-decks {
+  align-self: center;
   padding: 12px 24px;
   color: inherit;
   font-size: 1.25rem;
   text-align: center;
 }
-#seen {
+#results {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+}
+/* Always two columns: a page turned by a transform still reports portrait. */
+#seen {
+  columns: 2;
+  column-gap: 16px;
   padding: 8px 0;
   list-style: none;
   color: var(--muted);
   font-size: 1.25rem;
-  line-height: 2;
+  font-weight: 600;
+  line-height: 1.4;
   text-align: center;
+  overflow-wrap: anywhere;
+}
+#seen li {
+  padding: 4px 0;
+  break-inside: avoid;
 }
 label {
   display: flex;
