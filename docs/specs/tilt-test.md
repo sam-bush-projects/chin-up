@@ -1,5 +1,5 @@
 ---
-status: approved # draft | approved | implemented | superseded
+status: implemented # draft | approved | implemented | superseded
 phase: product
 packages: [web]
 ---
@@ -87,4 +87,6 @@ Full screen also needs a tap: <https://developer.mozilla.org/en-US/docs/Web/API/
 - 2026-12-27, Android phone, after slice 3: Sam: "Works well android". The address bar goes away.
 - 2026-12-27, iPhone: asked whether five tilts down and five up showed Correct 5 and Pass 5, Sam said "Tilting worked great". The page does not go full screen there, as expected.
 - **AC-5: passed** on both phones, on Sam's word. Sam gave no counts in numbers.
-- **AC-7: passed on Android** ("Works with and without rotation lock."). Pending on iPhone: Sam has not said whether rotation lock was on there.
+- 2026-12-27, iPhone, rotation lock: asked whether rotation lock was on when they tried the iPhone, Sam said "Yes it worked".
+- **AC-7: passed** on both phones, on Sam's word (Android: "Works with and without rotation lock."). Sam gave no counts in numbers.
+- Left for later, now that both are recorded: move the tilt test off `/` (for example to `/?tilt`), and fix the browser tab, which still says "Chin Up tilt test" on the game's pages.
