@@ -40,3 +40,4 @@ Since: 2026-12-25
 | #113        | adapted | #44  | Slice 3 of `usage-handoff`. Script, skill and tests as in the template; own handoff; two Connected tools bullets joined.    |
 | #119        | adapted | #46  | Cleanup rules of `usage-handoff`, chosen by Sam. Own list of six finished handoffs; only the notes still open here moved.   |
 | #121        | adapted | #48  | Docs only: `session-per-slice` and step 6 of the specs workflow, with our own Decisions entry.                              |
+| #124        | adapted | #49  | Slice 4 of `usage-handoff`. Code, skill and tests as in the template, plus a merge-commit test; own handoff.                |
