@@ -16,7 +16,11 @@ const MARKS: Record<Mark, string> = { correct: "Correct", pass: "Passed", time: 
 export function mountRound(
   root: HTMLElement,
   win: Window & typeof globalThis,
-  { deck, random }: { deck: readonly string[]; random?: () => number },
+  {
+    deck,
+    name = "Chin Up",
+    random,
+  }: { deck: readonly string[]; name?: string; random?: () => number },
 ): void {
   let round: ReturnType<typeof createRound>;
   let timer: number | undefined;
@@ -85,7 +89,8 @@ export function mountRound(
       show(
         "score",
         el("h1", "score", `${view.correct} correct`),
-        el("ul", "seen", ...items),
+        // The list is in two columns, so its wrapper is what scrolls.
+        el("div", "results", el("ul", "seen", ...items)),
         again,
         toDecks,
       );
@@ -168,7 +173,7 @@ export function mountRound(
   const tip = iphoneTip(win);
   show(
     "ready",
-    el("h1", "", "Chin Up"),
+    el("h1", "", name),
     el("label", "", "Timer", timers),
     el("label", "", "Passes", passes),
     start,

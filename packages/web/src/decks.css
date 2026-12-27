@@ -5,6 +5,17 @@
   gap: 12px;
   overflow-wrap: anywhere;
 }
+/* An empty line would still take a gap. */
+:is(#message, #warning):empty {
+  display: none;
+}
+#app[data-screen="decks"] h1 {
+  font-size: 3.5rem;
+}
+h1 b {
+  color: var(--gold);
+  font-weight: inherit;
+}
 :is(#new, #backup, #cancel, #save, #discard) {
   min-height: 48px;
 }
@@ -16,15 +27,33 @@
   list-style: none;
 }
 #decks > li {
-  padding: 8px 0;
-  border-bottom: 1px solid var(--panel);
+  padding: 12px 14px 0;
+  border-radius: 12px;
+  background: var(--panel);
 }
-/* A phone on its side has no room for a list under the buttons: scroll the page, and keep the message in view. */
+#decks > li + li {
+  margin-top: 12px;
+}
+#decks h2 {
+  font-size: 1.6rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+#app[data-screen="shared"] #cards {
+  flex: 0 1 auto;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--panel);
+  line-height: 1.6;
+}
+/* A phone on its side has no room for a list under the rest: scroll the page, and keep the message in view. */
 @media (max-height: 480px) {
-  #app[data-screen="decks"] {
+  #app[data-screen="decks"],
+  #app[data-screen="shared"] {
     overflow-y: auto;
   }
-  #decks {
+  #decks,
+  #app[data-screen="shared"] #cards {
     flex: none;
     overflow: visible;
   }
@@ -32,6 +61,8 @@
     position: sticky;
     top: 0;
     background: var(--page);
+    /* Hides the list in the page's padding above. */
+    box-shadow: 0 -16px 0 var(--page);
   }
 }
 /* Three to a row, which fits a 320px wide phone. */
@@ -46,18 +77,34 @@
   place-items: center;
   min-height: 44px;
   padding: 0;
-  border: 1px solid;
-  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent);
+  border-radius: 10px;
   background: none;
   color: var(--gold);
   font-size: 1.125rem;
   text-decoration: none;
+}
+/* The largest, with Share (Copy on a starter deck) beside it. */
+#decks .actions > .play {
+  grid-column: span 2;
+  min-height: 52px;
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--on-gold);
+  font-size: 1.4rem;
+  font-weight: 800;
 }
 #decks .actions > :disabled {
   opacity: 0.5;
 }
 #decks summary {
   padding: 12px 0;
+}
+:is(#decks details, #cards) {
+  color: var(--muted);
+}
+#decks details ul {
+  padding: 0 0 12px 1.25em;
 }
 #warning:not(:empty) {
   padding: 8px 12px;
@@ -70,6 +117,7 @@
   flex-direction: column;
   align-items: stretch;
   gap: 4px;
+  font-weight: 700;
 }
 #app[data-screen="editor"] label:has(textarea) {
   flex: 1;
@@ -80,7 +128,8 @@
 #words,
 #link {
   font: inherit;
-  padding: 8px;
+  font-weight: 400;
+  padding: 10px 12px;
   -webkit-user-select: text;
   user-select: text;
 }

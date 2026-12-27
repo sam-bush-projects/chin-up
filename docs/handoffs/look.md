@@ -49,16 +49,16 @@ Reviewed 2026-12-27 by the main session.
 
 | #   | State       | Branch                         | PR  |
 | --- | ----------- | ------------------------------ | --- |
-| 1   | in review   | `claude/project-thread-f4liqb` |     |
-| 2   | not started |                                |     |
+| 1   | merged      | `claude/project-thread-f4liqb` | 76  |
+| 2   | in review   | `claude/project-thread-f96aup` |     |
 | 3   | not started |                                |     |
 
 ## Next session
 
-Start line: `Build slice 2 of docs/specs/look.md`, in a new session from latest main.
+Start line: `Build slice 3 of docs/specs/look.md`, in a new session from latest main.
 
-Now: branch `claude/project-thread-f4liqb`, nothing uncommitted, last `pnpm check` passed, next action: queue slice 1's PR when its checks are green, then build slice 2.
+Now: branch `claude/project-thread-f96aup`, nothing uncommitted, last `pnpm check` passed, next action: queue slice 2's PR when its checks are green, then build slice 3.
 
-Read: this file, the spec, `packages/web/AGENTS.md`.
+Read: this file, the spec, `packages/web/AGENTS.md`, and the project's `look/portfolio-colors.png` and `look/prototype/brand.mjs` for the drawing.
 
-Lessons: `data-long` has no effect on the page now, but two `my-decks` tests read it. The Play link is thinner than the other deck buttons; slice 2 makes it the largest. In Playwright, `page.clock` and a wait for `#word` before `runFor` keep a round's screenshots steady.
+Lessons: `data-long` has no effect on the page now, but two `my-decks` tests read it. In Playwright, `page.clock` and a wait for `#word` before `runFor` keep a round's screenshots steady; replace `navigator.clipboard` with a stub to see both share messages.

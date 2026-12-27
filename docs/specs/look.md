@@ -96,4 +96,5 @@ Product-owner decisions, dated.
 
 ## Live procedure results
 
-Not run yet.
+- 2026-12-27, AC-6, `vite preview` on slice 2 with Playwright (Chromium) at 390 x 844, 844 x 390 and 568 x 320 px: pass. Opened: deck list (with a saved deck, a 40-character name, the backup button, and a share link copied and not copied), editor (empty, filled, refused), shared deck, damaged link, ready (short and 40-character names, with and without the iPhone tip), countdown, word, paused and a score of 24 answers. A script found no text or button cut off, outside the page or over another, except lists that scroll. Not checked in Safari.
+- AC-4 and AC-9: not run yet.

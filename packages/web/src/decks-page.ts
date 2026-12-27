@@ -23,6 +23,7 @@ export function mountDecks(root: HTMLElement, win: Window, justSaved?: Saved): v
   // Card and deck text only ever goes in as text, never as HTML.
   const entry = ({ id, name, cards }: SavedDeck, ...more: Node[]) => {
     const play = el("a", "", "Play") as HTMLAnchorElement;
+    play.className = "play";
     play.setAttribute("href", `?round&deck=${encodeURIComponent(id)}`);
     const words = el("ul", "", ...cards.map((card) => el("li", "", card)));
     const details = el("details", "", el("summary", "", `${cards.length} cards`), words);
@@ -80,12 +81,12 @@ export function mountDecks(root: HTMLElement, win: Window, justSaved?: Saved): v
   const saved = (deck: SavedDeck) =>
     entry(
       deck,
+      share(deck),
       action("edit", "Edit", () => edit(deck)),
       copy(deck),
       action("delete", "Delete", () => {
         if (win.confirm(`Delete ${deck.name}?`)) list(deleteDeck(win, deck.id) ? "" : REFUSED);
       }),
-      share(deck),
     );
 
   const starter = (deck: SavedDeck) => entry(deck, copy(deck));
@@ -103,7 +104,7 @@ export function mountDecks(root: HTMLElement, win: Window, justSaved?: Saved): v
     }
     show(
       "decks",
-      el("h1", "", "Decks"),
+      el("h1", "", "Chin ", el("b", "", "Up")),
       el("p", "message", [problem, decks ? "" : UNREADABLE].filter(Boolean).join(". ")),
       warning,
       create,
