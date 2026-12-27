@@ -92,5 +92,6 @@ Too small:
 | [subagents](subagents.md) | harness | root, harness | implemented |
 | [template-sync](template-sync.md) | harness | root, harness | approved (AC-8 pending after merge) |
 | [test-pyramid](test-pyramid.md) | harness | root, test-utils, harness | implemented |
+| [tilt-test](tilt-test.md) | product | web | approved (AC-5 pending; AC-6, AC-7 in slice 2) |
 | [usage-handoff](usage-handoff.md) | harness | root, harness | approved (AC-6 pending after merge) |
 | [vertical-slices](vertical-slices.md) | harness | root, harness | implemented (AC-12 failed: slice 1 over budget) |

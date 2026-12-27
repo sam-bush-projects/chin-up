@@ -32,6 +32,7 @@ scripts/**
 
 # Deploy
 **/deploy/**
+**/wrangler.jsonc
 **/k8s/**
 **/nginx/**
 **/Dockerfile*

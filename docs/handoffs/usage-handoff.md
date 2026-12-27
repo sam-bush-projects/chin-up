@@ -49,7 +49,7 @@ Lessons:
 
 - `run.sh` must know a hook before `settings.json` registers it: an unknown hook exits 2, which on `UserPromptSubmit` blocks every prompt.
 - The status line is blank until the folder is trusted.
-- `AGENTS.md` is 17876 bytes and 199 lines after slice 4 (caps: 18,000 bytes, under 200 lines): an added line replaces another.
+- `AGENTS.md` is 17904 bytes and 199 lines after slice 4 (caps: 18,000 bytes, under 200 lines): an added line replaces another.
 - A `Now:` line starts its line and has its text on the same line. `checkHandoffs()` requires it only with `spec: none`, so `pnpm handoffs` prints `Now: none` for a real-spec handoff that has none.
 - `pnpm handoffs` needs `origin/main`: a clone without it gets one `handoffs:` line and exit 1. It never fetches, so run `git fetch origin main` first.
 - Only the next slice sets a merged slice's row to `merged`, so `pnpm handoffs` can show a merged slice as `in review`.
