@@ -56,10 +56,17 @@ body {
 #word {
   flex: 1;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   min-height: 0;
   font-size: 18vmin;
   font-weight: bold;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+/* A card of more than 20 characters, which would run into the buttons. */
+#word[data-long] {
+  font-size: 10vmin;
 }
 button {
   font: inherit;

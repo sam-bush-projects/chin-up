@@ -2,13 +2,18 @@ import { vi } from "vitest";
 import { mountApp } from "../src/app.js";
 import { fakeStorage, fakeWindow } from "./fake-window.js";
 
-/** Opens the app at an address. "blocked" is a phone where reading `localStorage` throws. */
+/**
+ * Opens the app at an address. "blocked" is a phone where reading `localStorage` throws.
+ * `manager` is the phone's `navigator.storage`, missing when left out.
+ */
 export function openApp(
   search: string,
   storage: ReturnType<typeof fakeStorage> | "blocked" = fakeStorage(),
+  manager?: object,
 ) {
   const fake = fakeWindow(undefined, storage === "blocked" ? fakeStorage() : storage);
   Object.assign(fake.win, { location: { search } });
+  fake.navigator.storage = manager;
   if (storage === "blocked") {
     Object.defineProperty(fake.win, "localStorage", {
       get: () => {
@@ -32,7 +37,13 @@ export function openApp(
     const href = item.querySelector("a")!.getAttribute("href")!;
     return { item, search: new URL(href, "https://chinup.test/").search };
   };
-  return { ...fake, root, el, write, entry };
+  /** The player's deck, or the sample, with exactly this name. */
+  const named = (name: string) =>
+    Array.from(el("decks").children).find((li) => li.querySelector("h2")?.textContent === name)!;
+  /** Taps a deck's Edit, Copy or Delete button. */
+  const press = (name: string, button: "edit" | "copy" | "delete") =>
+    named(name).querySelector<HTMLButtonElement>(`.${button}`)!.click();
+  return { ...fake, root, el, write, entry, named, press };
 }
 
 /** Starts a round and marks `count` words correct, returning them. Needs fake timers. */

@@ -80,6 +80,7 @@ export function mountRound(
         el("h1", "score", `${view.correct} correct`),
         el("ul", "seen", ...items),
         again,
+        toDecks,
       );
       return;
     }
@@ -88,6 +89,7 @@ export function mountRound(
     root.dataset.screen = view.phase;
     info.textContent = view.phase === "word" ? `${view.secondsLeft} s` : "Get ready";
     word.textContent = view.phase === "word" ? view.word : String(view.count);
+    word.toggleAttribute("data-long", view.phase === "word" && Array.from(view.word).length > 20);
     notice.textContent = view.phase === "word" && view.refused ? "No passes left" : "";
     timer = win.setTimeout(tick, TICK_MS);
   };
@@ -118,6 +120,10 @@ export function mountRound(
   };
   correct.addEventListener("click", () => answer("correct"));
   pass.addEventListener("click", () => answer("pass"));
+
+  // Full screen hides the browser's Back.
+  const toDecks = el("a", "to-decks", "Decks");
+  toDecks.setAttribute("href", "?decks");
 
   const start = el("button", "start", "Start");
   const reading = (beta: number, gamma: number) => {
@@ -158,5 +164,6 @@ export function mountRound(
     el("label", "", "Timer", timers),
     el("label", "", "Passes", passes),
     start,
+    toDecks,
   );
 }
