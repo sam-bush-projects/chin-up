@@ -80,6 +80,7 @@ Too small:
 | [mcp](mcp.md) | harness | root, harness | implemented |
 | [merge-main-before-push](merge-main-before-push.md) | harness | root, harness | approved (AC-5 pending after merge) |
 | [model-selection](model-selection.md) | harness | root, harness | approved (AC-5 pending after merge) |
+| [play-round](play-round.md) | product | web | approved (slices 1 to 3 to build; AC-10 pending) |
 | [pr-loop](pr-loop.md) | harness | root, harness | approved (AC-8 case 4 pending after merge) |
 | [pre-push-review](pre-push-review.md) | harness | root, harness | implemented |
 | [refactor-step](refactor-step.md) | harness | root, harness | implemented |

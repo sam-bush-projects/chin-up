@@ -1,0 +1,19 @@
+/* The ready and score screens. The countdown and word screens use style.css. */
+#app[data-screen="ready"] {
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+#score {
+  text-align: center;
+}
+#seen {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 0;
+  list-style: none;
+  font-size: 1.25rem;
+  line-height: 2;
+  text-align: center;
+}
