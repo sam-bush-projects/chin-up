@@ -70,7 +70,8 @@ describe("my-decks", () => {
     const { storage, saved } = twoDecks();
     const app = openApp("?decks", storage);
     const { root, el } = app;
-    expect(app.named("Sample deck").querySelector(".edit, .copy, .delete")).toBeNull();
+    expect(app.named("Animals").querySelector(".edit, .delete")).toBeNull();
+    expect(app.named("Animals").querySelector(".copy")).not.toBeNull();
 
     app.press("Farm", "edit");
     expect(root.dataset.screen).toBe("editor");

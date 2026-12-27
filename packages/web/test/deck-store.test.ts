@@ -43,7 +43,7 @@ describe("my-decks", () => {
       true,
     ],
   ])(
-    "AC-4: when %s, nothing is lost and the sample deck plays",
+    "AC-4: when %s, nothing is lost and the Animals deck plays",
     async (_, storage, stored, unreadable) => {
       const app = openApp("?decks", storage);
       const { root, el } = app;
@@ -60,7 +60,7 @@ describe("my-decks", () => {
       if (storage !== "blocked") expect(storage.getItem(KEY)).toBe(stored);
 
       el("cancel").click();
-      const round = openApp(app.entry("Sample deck").search, storage);
+      const round = openApp(app.entry("Animals").search, storage);
       expect(await play(round, 1)).toHaveLength(1);
     },
   );

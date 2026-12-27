@@ -2,16 +2,18 @@ import { loadDecks } from "./deck-store.js";
 import { mountDecks } from "./decks-page.js";
 import { mountPage } from "./page.js";
 import { mountRound } from "./round-page.js";
-import { SAMPLE_DECK } from "./sample-deck.js";
+import { STARTER_DECKS } from "./starter-decks.js";
 
 /** Picks the page by address. */
 export function mountApp(root: HTMLElement, win: Window & typeof globalThis): void {
   const query = new URLSearchParams(win.location.search);
   if (query.has("round")) {
-    const id = query.get("deck");
+    const id = query.get("deck") ?? "animals";
+    // Starter decks first: they play even when the saved decks can't be read.
     const deck =
-      id === null ? SAMPLE_DECK : loadDecks(win)?.find((saved) => saved.id === id)?.cards;
-    if (deck) mountRound(root, win, { deck });
+      STARTER_DECKS.find((starter) => starter.id === id) ??
+      loadDecks(win)?.find((saved) => saved.id === id);
+    if (deck) mountRound(root, win, { deck: deck.cards });
     else mountDecks(root, win);
   } else if (query.has("decks")) {
     mountDecks(root, win);

@@ -2,9 +2,10 @@ import { copyName, readDeck } from "./deck.js";
 import { decksKept, deleteDeck, keepDecks, loadDecks, saveDeck } from "./deck-store.js";
 import type { SavedDeck } from "./deck-store.js";
 import { el } from "./el.js";
-import { SAMPLE_DECK } from "./sample-deck.js";
+import { STARTER_DECKS } from "./starter-decks.js";
 
 const REFUSED = "Couldn't save on this phone";
+const UNREADABLE = "Couldn't read the decks saved on this phone";
 const WARNING = "This phone may delete decks if you don't open Chin Up for a week.";
 
 /** The deck list and the editor. Neither is ever turned. */
@@ -15,9 +16,9 @@ export function mountDecks(root: HTMLElement, win: Window): void {
   };
 
   // Card and deck text only ever goes in as text, never as HTML.
-  const entry = (name: string, cards: readonly string[], address: string, ...more: Node[]) => {
+  const entry = ({ id, name, cards }: SavedDeck, ...more: Node[]) => {
     const play = el("a", "", "Play") as HTMLAnchorElement;
-    play.setAttribute("href", address);
+    play.setAttribute("href", `?round&deck=${encodeURIComponent(id)}`);
     const words = el("ul", "", ...cards.map((card) => el("li", "", card)));
     const details = el("details", "", el("summary", "", `${cards.length} cards`), words);
     const actions = el("div", "", play, ...more);
@@ -32,20 +33,23 @@ export function mountDecks(root: HTMLElement, win: Window): void {
     return button;
   };
 
-  const saved = ({ id, name, cards }: SavedDeck) =>
+  const copy = ({ name, cards }: SavedDeck) =>
+    action("copy", "Copy", () => {
+      if (saveDeck(win, { name: copyName(name), cards })) list("", keepDecks(win));
+      else list(REFUSED);
+    });
+
+  const saved = (deck: SavedDeck) =>
     entry(
-      name,
-      cards,
-      `?round&deck=${encodeURIComponent(id)}`,
-      action("edit", "Edit", () => edit({ id, name, cards })),
-      action("copy", "Copy", () => {
-        if (saveDeck(win, { name: copyName(name), cards })) list("", keepDecks(win));
-        else list(REFUSED);
-      }),
+      deck,
+      action("edit", "Edit", () => edit(deck)),
+      copy(deck),
       action("delete", "Delete", () => {
-        if (win.confirm(`Delete ${name}?`)) list(deleteDeck(win, id) ? "" : REFUSED);
+        if (win.confirm(`Delete ${deck.name}?`)) list(deleteDeck(win, deck.id) ? "" : REFUSED);
       }),
     );
+
+  const starter = (deck: SavedDeck) => entry(deck, copy(deck));
 
   /** `kept` is the answer to a save that has just asked the browser to keep the decks. */
   const list = (problem = "", kept?: Promise<boolean>) => {
@@ -59,10 +63,10 @@ export function mountDecks(root: HTMLElement, win: Window): void {
     show(
       "decks",
       el("h1", "", "Decks"),
-      el("p", "message", decks ? problem : "Couldn't read the decks saved on this phone"),
+      el("p", "message", [problem, decks ? "" : UNREADABLE].filter(Boolean).join(". ")),
       warning,
       create,
-      el("ul", "decks", ...(decks ?? []).map(saved), entry("Sample deck", SAMPLE_DECK, "?round")),
+      el("ul", "decks", ...(decks ?? []).map(saved), ...STARTER_DECKS.map(starter)),
     );
   };
 
