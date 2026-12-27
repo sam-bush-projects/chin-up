@@ -33,7 +33,7 @@ Reviewed 2026-12-27 by the main session. The spec came with the template copy, a
 | 1   | merged    | `claude/project-thread-fx6g0b` | #42 |
 | 2   | merged    | `claude/project-thread-jkdyb4` | #43 |
 | 3   | merged    | `claude/project-thread-ealb2m` | #44 |
-| 4   | in review | `claude/project-thread-dcomup` |     |
+| 4   | in review | `claude/project-thread-dcomup` | #49 |
 
 States: `not started`, `in progress`, `in review`, `merged`.
 

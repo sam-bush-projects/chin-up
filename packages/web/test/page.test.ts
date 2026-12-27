@@ -10,15 +10,25 @@ function mount(requestPermission?: () => Promise<string>) {
   const el = (id: string) => root.querySelector<HTMLElement>(`#${id}`)!;
   const click = (id: string) => (el(id).click(), root.dataset.flash);
   const counts = () => ["correct-count", "pass-count"].map((id) => el(id).textContent?.trim());
-  return { ...fake, el, click, counts };
+  return { ...fake, root, el, click, counts };
 }
 
 describe("tilt-test", () => {
   it("AC-4: with tilt blocked, the buttons count and flash", async () => {
-    const { el, click, counts } = mount(() => Promise.resolve("denied"));
+    const { root, el, click, counts } = mount(() => Promise.resolve("denied"));
     click("start");
     await vi.waitFor(() => expect(el("status").textContent).toBe("Tilt blocked, use the buttons"));
-    expect(["correct", "correct", "pass"].map(click)).toEqual(["green", "green", "red"]);
+    const flashes = new MutationObserver(() => {});
+    flashes.observe(root, { attributeFilter: ["data-flash"], attributeOldValue: true });
+    for (const [id, colour] of [
+      ["correct", "green"],
+      ["correct", "green"],
+      ["pass", "red"],
+    ] as const) {
+      expect(click(id)).toBe(colour);
+      // Set from nothing each time, or the same colour twice would not flash again.
+      expect(flashes.takeRecords().at(-1)?.oldValue).toBeNull();
+    }
     expect(counts()).toEqual(["2", "1"]);
   });
 
