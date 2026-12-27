@@ -8,6 +8,20 @@ const CARDS = ["<img src=x onerror=alert(1)>", "Crème brûlée", "Lighthouse", 
 const DECK = { id: "a", name: "Odd things", cards: CARDS };
 const OWN = { id: "b", name: "Odd things", cards: ["Cat", "Dog", "Horse", "Rabbit", "Goldfish"] };
 const LINK = /^https:\/\/chinup\.test\/\?decks#deck=./;
+const NOTE = "This link is long. Some apps may cut it off.";
+const BARN = { name: "Barn", cards: [...OWN.cards, "Goat"] };
+// Varied cards, so compressing can't bring the link under 2,000 characters.
+const LONG = {
+  id: "l",
+  name: "Long one",
+  cards: Array.from({ length: 200 }, (_, card) =>
+    Array.from({ length: 8 }, (_, part) =>
+      (Math.imul(card * 8 + part + 1, 2654435761) >>> 0).toString(36),
+    )
+      .join("")
+      .slice(0, 60),
+  ),
+};
 
 function phone(...decks: (typeof DECK)[]) {
   const storage = fakeStorage();
@@ -15,11 +29,11 @@ function phone(...decks: (typeof DECK)[]) {
   return storage;
 }
 
-/** The deck list with DECK on it, once its Share button is ready. */
-async function sender(navigator: object) {
-  const app = openApp("?decks", phone(DECK));
+/** The deck list with this deck on it, once its Share button is ready. */
+async function sender(navigator: object, deck = DECK, address = "?decks") {
+  const app = openApp(address, phone(deck));
   Object.assign(app.navigator, navigator);
-  const button = () => app.named(DECK.name).querySelector<HTMLButtonElement>(".share")!;
+  const button = () => app.named(deck.name).querySelector<HTMLButtonElement>(".share")!;
   expect(button().disabled).toBe(true);
   await vi.waitFor(() => expect(button().disabled).toBe(false));
   return app;
@@ -37,6 +51,32 @@ async function receive(storage = phone(OWN), manager?: object) {
   const app = openApp(await sharedLink(), storage, manager);
   await vi.waitFor(() => expect(app.root.querySelector("#save")).not.toBeNull());
   return { ...app, storage };
+}
+
+const shareSheet = () => vi.fn<(data: { url: string }) => Promise<void>>(async () => {});
+const clipboard = () => vi.fn<(link: string) => Promise<void>>(async () => {});
+const settle = () => new Promise((done) => setTimeout(done, 50));
+const stored = (storage: ReturnType<typeof fakeStorage>) =>
+  JSON.parse(storage.getItem(KEY)!) as (typeof DECK)[];
+const unpack = (link: string) => unpackDeck(link.split("#deck=")[1]!);
+
+/** A phone with no decks, just after a new one is saved. */
+function savedNew(storage = phone()) {
+  const app = openApp("?decks", storage);
+  app.write(BARN.name, BARN.cards.join("\n"));
+  return { ...app, storage };
+}
+
+const backupButton = (app: ReturnType<typeof openApp>) =>
+  app.root.querySelector<HTMLButtonElement>("#backup");
+
+/** The backup button just after a save, once its link is ready. */
+async function backup(app: ReturnType<typeof openApp>) {
+  expect(backupButton(app)?.textContent).toBe("Keep a backup link");
+  const button = backupButton(app)!;
+  expect(button.disabled).toBe(true);
+  await vi.waitFor(() => expect(button.disabled).toBe(false));
+  return button;
 }
 
 describe("share-deck", () => {
@@ -142,4 +182,176 @@ describe("share-deck", () => {
       expect.objectContaining({ url: expect.stringMatching(LINK) }),
     );
   });
+
+  it.each(["shared", "copied", "failed"])(
+    "AC-6: a long link that is %s shows the note and still opens",
+    async (result) => {
+      const share = shareSheet();
+      const writeText = result === "copied" ? clipboard() : vi.fn(refusal("NotAllowedError"));
+      const navigator = result === "shared" ? { share } : { clipboard: { writeText } };
+      const app = await sender(navigator, LONG);
+      app.press(LONG.name, "share");
+      await vi.waitFor(() =>
+        expect(app.root.querySelector("#message #long-link")?.textContent).toBe(NOTE),
+      );
+
+      const field = app.root.querySelector<HTMLInputElement>("input#link");
+      if (result === "copied") expect(app.el("message").textContent).toContain("Link copied");
+      if (result === "failed") expect(field).not.toBeNull();
+      const link =
+        result === "shared"
+          ? share.mock.calls[0]![0].url
+          : result === "copied"
+            ? writeText.mock.calls[0]![0]
+            : field!.value;
+      expect(link.length).toBeGreaterThan(2000);
+
+      const opened = openApp(link, phone());
+      await vi.waitFor(() => expect(opened.root.querySelector("#save")).not.toBeNull());
+      expect(Array.from(opened.root.querySelectorAll("#cards li"), (li) => li.textContent)).toEqual(
+        LONG.cards,
+      );
+    },
+  );
+
+  it("AC-6: the note starts at 2,001 characters, address included, not at 2,000", async () => {
+    const tap = async (address: string) => {
+      const writeText = clipboard();
+      const app = await sender({ clipboard: { writeText } }, DECK, address);
+      app.press(DECK.name, "share");
+      await vi.waitFor(() => expect(app.el("message").textContent).toContain("Link copied"));
+      await settle();
+      return { app, length: writeText.mock.calls[0]![0].length };
+    };
+    // A longer path makes the same deck's link longer by as much.
+    const short = await tap("?decks");
+    expect(short.app.root.querySelector("#long-link")).toBeNull();
+    const padded = (length: number) => `/${"p".repeat(length - short.length)}?decks`;
+
+    const under = await tap(padded(2000));
+    expect(under.length).toBe(2000);
+    expect(under.app.root.querySelector("#long-link")).toBeNull();
+
+    const over = await tap(padded(2001));
+    expect(over.length).toBe(2001);
+    expect(over.app.el("long-link")?.textContent).toBe(NOTE);
+  });
+
+  it("AC-6: the next tap clears the note", async () => {
+    const app = openApp("?decks", phone(LONG, DECK));
+    Object.assign(app.navigator, { share: shareSheet() });
+    const tap = async (name: string) => {
+      const button = app.named(name).querySelector<HTMLButtonElement>(".share")!;
+      await vi.waitFor(() => expect(button.disabled).toBe(false));
+      button.click();
+      await settle();
+    };
+    await tap(LONG.name);
+    expect(app.el("message").textContent).toBe(NOTE);
+    await tap(DECK.name);
+    expect(app.el("message").textContent).toBe("");
+  });
+
+  it.each([
+    {
+      after: "a new deck",
+      save: async () => savedNew(),
+      deck: BARN,
+    },
+    {
+      after: "an edit",
+      save: async () => {
+        const app = openApp("?decks", phone(OWN));
+        app.press(OWN.name, "edit");
+        app.write(BARN.name, BARN.cards.join("\n"));
+        return app;
+      },
+      deck: BARN,
+    },
+    {
+      after: "a copy",
+      save: async () => {
+        const app = openApp("?decks", phone(OWN));
+        app.press(OWN.name, "copy");
+        return app;
+      },
+      deck: { name: `${OWN.name} copy`, cards: OWN.cards },
+    },
+    {
+      after: "saving a shared link",
+      save: async () => {
+        const app = await receive();
+        app.el("save").click();
+        return app;
+      },
+      deck: { name: DECK.name, cards: CARDS },
+    },
+  ])("AC-7: after $after, the backup button shares the deck as saved", async ({ save, deck }) => {
+    const app = await save();
+    const share = shareSheet();
+    Object.assign(app.navigator, { share });
+    const button = await backup(app);
+    const position = button.compareDocumentPosition(app.el("decks"));
+    expect(position).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    button.click();
+    // No await since the tap: a phone refuses a share sheet opened later.
+    expect(share).toHaveBeenCalledOnce();
+    const link = share.mock.calls[0]![0].url;
+    expect(link).toMatch(LINK);
+    expect(await unpack(link)).toEqual(deck);
+  });
+
+  it.each(["copied", "shown"])(
+    "AC-7: with no share sheet, the backup link is %s, as with Share",
+    async (result) => {
+      const writeText = result === "copied" ? clipboard() : vi.fn(refusal("NotAllowedError"));
+      const app = savedNew();
+      Object.assign(app.navigator, { clipboard: { writeText } });
+      (await backup(app)).click();
+      if (result === "copied") {
+        await vi.waitFor(() => expect(app.el("message").textContent).toBe("Link copied"));
+        expect(await unpack(writeText.mock.calls[0]![0])).toEqual(BARN);
+      } else {
+        await vi.waitFor(() => expect(app.root.querySelector("input#link")).not.toBeNull());
+        expect(await unpack(app.el<HTMLInputElement>("link").value)).toEqual(BARN);
+      }
+    },
+  );
+
+  it("AC-7: ignoring the backup button leaves the deck saved, and a reload drops it", async () => {
+    const share = shareSheet();
+    const app = savedNew();
+    Object.assign(app.navigator, { share });
+    await backup(app);
+    expect(share).not.toHaveBeenCalled();
+    expect(stored(app.storage)).toEqual([{ id: expect.any(String), ...BARN }]);
+
+    const reopened = openApp("?decks", app.storage);
+    expect(reopened.named(BARN.name)).toBeDefined();
+    expect(backupButton(reopened)).toBeNull();
+  });
+
+  it.each(["Cancel", "a delete", "a refused save"])(
+    "AC-7: the backup button is gone after %s",
+    async (then) => {
+      const app = savedNew();
+      await backup(app);
+      if (then === "Cancel") {
+        app.el("new").click();
+        app.el("cancel").click();
+      } else if (then === "a delete") {
+        app.win.confirm = () => true;
+        app.press(BARN.name, "delete");
+        expect(stored(app.storage)).toEqual([]);
+      } else {
+        app.storage.setItem = () => {
+          throw new Error("QuotaExceededError");
+        };
+        app.press(BARN.name, "copy");
+        expect(app.el("message").textContent).toBe("Couldn't save on this phone");
+      }
+      expect(app.root.dataset.screen).toBe("decks");
+      expect(backupButton(app)).toBeNull();
+    },
+  );
 });

@@ -15,24 +15,32 @@ Reviewed 2026-12-27 by the main session. Tests are in `packages/web/test/`, all 
 - **Share runs inside the tap.** Each deck is packed when the list is drawn, and its Share button is disabled until the link is ready. The sample deck has no Share button.
 - The result shows in the list's `#message`: `Link copied`, or a read-only input `#link` with the link.
 - `src/share-page.ts`: `mountShared(root, win)`, screen `shared`, never turned, buttons `#save` and `#discard`. Save adds a deck, clears the address with `replaceState` to `?decks`, then shows the list and asks the browser once to keep the decks. If the phone refuses, the preview stays with `Couldn't save on this phone`. A damaged link shows the spec's message and a `Decks` link.
-- Slice 2 (AC-6, AC-7 in `share-page.test.ts`): a check for over 2,000 characters in `deck-link.ts`, its note after Share whichever way the link went, and `Keep a backup link` in the list after any save, using slice 1's Share button. `saveDeck` returns only a boolean, so choose how the list learns which deck was saved. Use a varied deck for AC-6: repeated text compresses under the limit.
+- Slice 2 (AC-6, AC-7 in `share-page.test.ts`). Details added 2026-12-27 by the main session:
+  - `deck-link.ts` gains `isLong(link)`: the whole link, address included, is over 2,000 characters.
+  - The note `This link is long. Some apps may cut it off.` is its own element, id `long-link`, inside the list's `#message`, after the result. It shows whichever way the link went (`shared`, `copied`, `failed`), and never for a link of 2,000 or fewer. The next tap clears it with the rest of the message.
+  - `Keep a backup link` is one button, id `backup`, above the decks in the list. It shows right after any save: new, edited, copied, or saved from a shared link. It is slice 1's Share button under another label, so it is disabled until its link is ready and shows its result in `#message`. It holds the deck as `saveDeck` was given it.
+  - The list learns the deck from its caller: a save passes one object, `{ deck, kept }`, to `list` and `mountDecks` in place of `kept` alone. `saveDeck` still returns a boolean.
+  - It is gone the next time the list is drawn without a save: after Cancel, a delete, a refused save or a reload. Nothing about it is stored.
+  - Use a varied deck for AC-6: repeated text compresses under the limit. `press` in `test/open-app.ts` needs no change: `el("backup").click()`.
 
 ## Slices
 
-| #   | State       | Branch                         | PR  |
-| --- | ----------- | ------------------------------ | --- |
-| 1   | in review   | `claude/project-thread-qlzq0v` |     |
-| 2   | not started |                                |     |
+| #   | State     | Branch                         | PR  |
+| --- | --------- | ------------------------------ | --- |
+| 1   | merged    | `claude/project-thread-qlzq0v` | #60 |
+| 2   | in review | `claude/project-thread-ukmadi` |     |
 
 ## Next session
 
-Start line: `Build slice 2 of docs/specs/share-deck.md`, in a new session from latest main.
+Both slices are built. What is left is AC-5, the live procedure in `docs/setup.md`: Sam shares a 50-card deck between two phones.
 
-Now: slice 1 on branch `claude/project-thread-qlzq0v` (base main), nothing uncommitted once its PR is open, last `pnpm check` passed, next action: queue the PR when its checks are green.
+Start line: `Record AC-5 of docs/specs/share-deck.md`, in a new session from latest main, once Sam has the result.
 
-Read: this file, the spec, `packages/web/AGENTS.md`, the Lessons in `docs/handoffs/my-decks.md`.
+Now: slice 2 on branch `claude/project-thread-ukmadi` (base main), nothing uncommitted once its PR is open, last `pnpm check` passed, next action: queue the PR when its checks are green.
+
+Read: this file, the spec, `packages/web/AGENTS.md`.
 
 Lessons:
 
-- `share(deck)` in `decks-page.ts` makes the Share button and shows its result; slice 2 reuses it. A real browser needs https or localhost for the clipboard.
+- `share(deck)` in `decks-page.ts` makes the Share button and shows its result; `backup(deck)` is the same button under another label. A real browser needs https or localhost for the clipboard.
 - The message app's preview of a link shows the page title, still "Chin Up tilt test". Fix it with the address swap.

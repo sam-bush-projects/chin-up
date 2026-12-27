@@ -1,4 +1,4 @@
-import { deckLink, shareLink } from "./deck-link.js";
+import { deckLink, isLong, shareLink } from "./deck-link.js";
 import { copyName, readDeck } from "./deck.js";
 import type { Deck } from "./deck.js";
 import { decksKept, deleteDeck, keepDecks, loadDecks, saveDeck } from "./deck-store.js";
@@ -10,8 +10,11 @@ export const REFUSED = "Couldn't save on this phone";
 const UNREADABLE = "Couldn't read the decks saved on this phone";
 const WARNING = "This phone may delete decks if you don't open Chin Up for a week.";
 
+/** A deck just saved, and the answer to asking the browser to keep the decks. */
+type Saved = { deck: Deck; kept: Promise<boolean> };
+
 /** The deck list and the editor. Neither is ever turned. */
-export function mountDecks(root: HTMLElement, win: Window, kept?: Promise<boolean>): void {
+export function mountDecks(root: HTMLElement, win: Window, justSaved?: Saved): void {
   const show = (screen: string, ...children: Node[]) => {
     root.dataset.screen = screen;
     root.replaceChildren(...children);
@@ -37,7 +40,8 @@ export function mountDecks(root: HTMLElement, win: Window, kept?: Promise<boolea
 
   const copy = ({ name, cards }: SavedDeck) =>
     action("copy", "Copy", () => {
-      if (saveDeck(win, { name: copyName(name), cards })) list("", keepDecks(win));
+      const deck = { name: copyName(name), cards };
+      if (saveDeck(win, deck)) list("", { deck, kept: keepDecks(win) });
       else list(REFUSED);
     });
 
@@ -49,9 +53,12 @@ export function mountDecks(root: HTMLElement, win: Window, kept?: Promise<boolea
       message.replaceChildren();
       void shareLink(win, deck.name, link).then((result) => {
         if (result === "copied") message.replaceChildren("Link copied");
-        if (result !== "failed") return;
-        const field = Object.assign(el("input", "link"), { readOnly: true, value: link });
-        message.replaceChildren("Copy this link to send it", field);
+        if (result === "failed") {
+          const field = Object.assign(el("input", "link"), { readOnly: true, value: link });
+          message.replaceChildren("Copy this link to send it", field);
+        }
+        if (!isLong(link)) return;
+        message.append(el("span", "long-link", "This link is long. Some apps may cut it off."));
       });
     }) as HTMLButtonElement;
     button.disabled = true;
@@ -61,6 +68,14 @@ export function mountDecks(root: HTMLElement, win: Window, kept?: Promise<boolea
     });
     return button;
   };
+
+  // A link is a copy, so every save offers a new one.
+  const backup = (deck: Deck) =>
+    Object.assign(share(deck), {
+      id: "backup",
+      className: "",
+      textContent: "Keep a backup link",
+    });
 
   const saved = (deck: SavedDeck) =>
     entry(
@@ -75,14 +90,16 @@ export function mountDecks(root: HTMLElement, win: Window, kept?: Promise<boolea
 
   const starter = (deck: SavedDeck) => entry(deck, copy(deck));
 
-  /** `kept` is the answer to a save that has just asked the browser to keep the decks. */
-  const list = (problem = "", kept?: Promise<boolean>) => {
+  /** `justSaved` is there only when the list is drawn straight after a save. */
+  const list = (problem = "", justSaved?: Saved) => {
     const decks = loadDecks(win);
     const create = el("button", "new", "New deck");
     create.addEventListener("click", () => edit());
     const warning = el("p", "warning");
     if (decks?.length) {
-      void (kept ?? decksKept(win)).then((yes) => (warning.textContent = yes ? "" : WARNING));
+      void (justSaved?.kept ?? decksKept(win)).then(
+        (yes) => (warning.textContent = yes ? "" : WARNING),
+      );
     }
     show(
       "decks",
@@ -90,6 +107,7 @@ export function mountDecks(root: HTMLElement, win: Window, kept?: Promise<boolea
       el("p", "message", [problem, decks ? "" : UNREADABLE].filter(Boolean).join(". ")),
       warning,
       create,
+      ...(justSaved ? [backup(justSaved.deck)] : []),
       el("ul", "decks", ...(decks ?? []).map(saved), ...STARTER_DECKS.map(starter)),
     );
   };
@@ -106,8 +124,9 @@ export function mountDecks(root: HTMLElement, win: Window, kept?: Promise<boolea
     save.addEventListener("click", () => {
       const read = readDeck(name.value, words.value);
       if ("problem" in read) message.textContent = read.problem;
-      else if (saveDeck(win, read.deck, deck?.id)) list("", keepDecks(win));
-      else message.textContent = REFUSED;
+      else if (saveDeck(win, read.deck, deck?.id)) {
+        list("", { deck: read.deck, kept: keepDecks(win) });
+      } else message.textContent = REFUSED;
     });
     show(
       "editor",
@@ -118,5 +137,5 @@ export function mountDecks(root: HTMLElement, win: Window, kept?: Promise<boolea
     );
   };
 
-  list("", kept);
+  list("", justSaved);
 }

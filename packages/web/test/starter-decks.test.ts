@@ -61,6 +61,7 @@ describe("my-decks", () => {
       expect(listed(app)).toEqual([`${name} copy`, ...NAMES]);
       expect(buttons(app.named(`${name} copy`))).toEqual(["Edit", "Copy", "Delete", "Share"]);
       expect(buttons(app.named(name))).toEqual(["Copy"]);
+      expect(app.el("backup").textContent).toBe("Keep a backup link");
     },
   );
 
