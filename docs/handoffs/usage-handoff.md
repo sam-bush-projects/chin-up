@@ -28,29 +28,29 @@ Reviewed 2026-12-27 by the main session. The spec came with the template copy, a
 
 ## Slices
 
-| #   | State       | Branch                         | PR  |
-| --- | ----------- | ------------------------------ | --- |
-| 1   | merged      | `claude/project-thread-fx6g0b` | #42 |
-| 2   | merged      | `claude/project-thread-jkdyb4` | #43 |
-| 3   | merged      | `claude/project-thread-ealb2m` | #44 |
-| 4   | not started |                                |     |
+| #   | State     | Branch                         | PR  |
+| --- | --------- | ------------------------------ | --- |
+| 1   | merged    | `claude/project-thread-fx6g0b` | #42 |
+| 2   | merged    | `claude/project-thread-jkdyb4` | #43 |
+| 3   | merged    | `claude/project-thread-ealb2m` | #44 |
+| 4   | in review | `claude/project-thread-dcomup` |     |
 
 States: `not started`, `in progress`, `in review`, `merged`.
 
 ## Next session
 
-Start line: `Build slice 4 of docs/specs/usage-handoff.md`, in a new session from latest main, after the ports of template #119 and #121 have merged.
+Start line: `Record AC-6 of docs/specs/usage-handoff.md`, in a new local session from latest main, after slice 4 merges. No slice is left to build.
 
-Now: branch: a new one from origin/main; nothing uncommitted; last `pnpm check` passed; next action: check that the #119 and #121 rows in `docs/template-sync.md` are there (if #121's is missing, port it first), then write slice 4's failing tests (AC-8, AC-9).
+Now: branch: `claude/project-thread-dcomup`; nothing uncommitted once the slice 4 PR is open; last `pnpm check` passed; next action: queue the slice 4 PR once every check is green, then a human runs AC-6.
 
-Read: the spec, this plan, template PR 124, `scripts/handoffs.mjs`, `packages/harness/src/handoffs.ts` and `packages/harness/test/handoffs-cli.test.ts`.
+Read: AC-6 in the spec, and its row in `docs/setup.md`. The PR that records it sets the spec to `implemented` and deletes this file.
 
 Lessons:
 
 - `run.sh` must know a hook before `settings.json` registers it: an unknown hook exits 2, which on `UserPromptSubmit` blocks every prompt.
 - The status line is blank until the folder is trusted.
-- `AGENTS.md` is 17,877 bytes and 199 lines after slice 3 (caps: 18,000 bytes, under 200 lines): about 125 bytes left, and no line.
+- `AGENTS.md` is 17876 bytes and 199 lines after slice 4 (caps: 18,000 bytes, under 200 lines): an added line replaces another.
 - A `Now:` line starts its line and has its text on the same line. `checkHandoffs()` requires it only with `spec: none`, so `pnpm handoffs` prints `Now: none` for a real-spec handoff that has none.
-- `pnpm handoffs` skips a handoff whose spec is `implemented` or `superseded`, at the `continue` in `scripts/handoffs.mjs`. Slice 4's `cleanup:` line for it goes there.
+- `pnpm handoffs` needs `origin/main`: a clone without it gets one `handoffs:` line and exit 1. It never fetches, so run `git fetch origin main` first.
 - Only the next slice sets a merged slice's row to `merged`, so `pnpm handoffs` can show a merged slice as `in review`.
 - Claude Code sets `CLAUDE_PROJECT_DIR` for the status line command, though its docs don't say so: the template tested it live on 2.1.358. AC-6 checks it again here.
