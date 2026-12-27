@@ -17,7 +17,7 @@ Chin Up is played by tilting a phone held to the forehead. Tilt is the riskiest 
 - The web app package, `packages/web`: TypeScript, built with Vite into static files.
 - A tilt module the game will reuse: angle, correct or pass, permission.
 - One test page: a sample word, Start, Correct and Pass buttons, counts and a live readout.
-- A word that stays the right way up for friends when the phone's rotation lock is on.
+- A page that is always sideways, and the right way up for friends, even when the phone's rotation lock is on.
 - An unlisted test address, `chinup-test.samuelbush.me`.
 
 **Out:** (each item says where it goes instead)
@@ -34,7 +34,7 @@ Chin Up is played by tilting a phone held to the forehead. Tilt is the riskiest 
 - **Start** asks for tilt permission inside the tap, where the browser has `DeviceOrientationEvent.requestPermission` (iPhone). Elsewhere it starts listening at once.
 - The status line reads `Tilt on`, `Tilt blocked, use the buttons` (refused or failed) or `No tilt sensor, use the buttons` (no reading within 1 second).
 - The Correct and Pass buttons always work. A result flashes the screen green or red and adds one to its count.
-- **Word direction:** the word is always laid out for a phone held sideways. If the browser window is upright (rotation lock on), the page turns the word 90 degrees, towards whichever long edge is up. It keeps its last direction while the phone is tilted too far to tell.
+- **Page direction:** the page is always laid out for a phone held sideways. If the browser window is upright (rotation lock on, or the phone held upright), the whole page turns 90 degrees and fills the window: word, buttons and status line. Its top goes towards whichever long edge is up. Before the first reading, and with no tilt, it turns 90 degrees clockwise. It keeps its last direction while the phone is tilted too far to tell, or while neither long edge is clearly up. If the window is sideways, the page does not turn.
 - The test address is unlisted: no sign-in, a `noindex` header, and nothing links to it. The page sends no data anywhere.
 
 ## Acceptance criteria
@@ -44,15 +44,15 @@ Chin Up is played by tilting a phone held to the forehead. Tilt is the riskiest 
 - **AC-3:** Given a browser with `requestPermission`, when Start is tapped, then it is called once during the tap, and `granted` gives `Tilt on` while `denied` or an error gives `Tilt blocked, use the buttons`; given a browser without it, then no permission is asked; given no reading within 1 second, then the status is `No tilt sensor, use the buttons`. — `packages/web/test/permission.test.ts`
 - **AC-4:** Given the page with tilt blocked, when Correct is tapped twice and Pass once, then the counts read 2 and 1 and the screen flashes green, green, red. — `packages/web/test/page.test.ts`
 - **AC-5 (live procedure):** Given the build at `https://chinup-test.samuelbush.me`, when Sam opens it on an iPhone (Safari) and an Android phone (Chrome), taps Start, allows tilt, and tilts down five times and up five times with the phone held sideways at the forehead, then each phone shows Correct 5 and Pass 5. — results recorded below.
-- **AC-6:** Given an upright window, when the phone's right edge points up, then the word is turned 90 degrees clockwise, and when its left edge points up, 90 degrees anticlockwise; given a sideways window, then it is not turned; given the phone goes past 45 degrees up or down, then the last direction is kept. — `packages/web/test/word-direction.test.ts`
-- **AC-7 (live procedure):** Given the same address, when Sam repeats AC-5 with rotation lock on, then friends see the word the right way up, and the counts are again 5 and 5. — results recorded below.
+- **AC-6:** Given an upright window, when the page opens, then the whole page (word, buttons and status line) is turned 90 degrees clockwise; when the phone's right edge points up, then it is turned 90 degrees clockwise, and when its left edge points up, 90 degrees anticlockwise; given a sideways window, then it is not turned, also when the window changes while the page is open; given the phone goes past 45 degrees up or down, then the last direction is kept. — `packages/web/test/word-direction.test.ts`
+- **AC-7 (live procedure):** Given the same address, when Sam repeats AC-5 with rotation lock on, then the whole page is sideways, friends see the word the right way up, and the counts are again 5 and 5. — results recorded below.
 
 ## Slices
 
 | #   | ACs                          | What ships                                                                                      | Est. core lines |
 | --- | ---------------------------- | ----------------------------------------------------------------------------------------------- | --------------- |
 | 1   | AC-1, AC-2, AC-3, AC-4, AC-5 | Walking skeleton: the web package, the tilt module and the test page, live at the test address. | 350             |
-| 2   | AC-6, AC-7                   | The word stays the right way up with rotation lock on.                                          | 100             |
+| 2   | AC-6, AC-7                   | The whole page stays sideways and the right way up with rotation lock on.                       | 100             |
 
 ## Open questions
 
@@ -66,6 +66,7 @@ Product-owner decisions, dated.
 - 2026-12-26: spec approved by Sam, with the defaults for both open questions, below. Claude opens the two slice pull requests; approving the spec also approves the plan.
   - Publishing: Claude publishes each test build to `chinup-test.samuelbush.me` through Sam's connected Cloudflare account. It creates one Worker, `chin-up-test`, and one DNS name, and changes nothing else.
   - Angles: start at 45 and 25 degrees, and change them from what the phones show.
+- 2026-12-26: after the first Android try, Sam said "The ui is vertical instead of horizontal". So the whole page turns, not only the word. This changes the Page direction rule (was Word direction), AC-6 and AC-7.
 
 ## Dependencies
 
@@ -74,4 +75,5 @@ None. Tilt permission needs a tap and a secure page: <https://developer.mozilla.
 ## Live procedure results
 
 - 2026-12-26, Android phone, Chrome, first try, not a pass for AC-5: tilt fired both ways, but the window stayed upright. Sam: "The ui is vertical instead of horizontal". The counts were not a clean run of five and five.
+- 2026-12-27, sideways page, phone not named: Sam: "sideways version looks good". No counts given, so AC-5 and AC-7 stay pending.
 - iPhone: not run yet.
