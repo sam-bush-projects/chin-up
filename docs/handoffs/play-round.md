@@ -29,7 +29,7 @@ Reviewed 2026-12-27 by the main session. Tests are in `packages/web/test/`, all 
 
 | #   | State       | Branch                         | PR  |
 | --- | ----------- | ------------------------------ | --- |
-| 1   | in review   | `claude/project-thread-8gh2fq` |     |
+| 1   | in review   | `claude/project-thread-8gh2fq` | #47 |
 | 2   | not started |                                |     |
 | 3   | not started |                                |     |
 
@@ -37,7 +37,7 @@ Reviewed 2026-12-27 by the main session. Tests are in `packages/web/test/`, all 
 
 Start line: `Build slice 2 of docs/specs/play-round.md`, in a new session from latest main.
 
-Now: slice 1 on branch claude/project-thread-8gh2fq, stacked on PR 31's branch, nothing uncommitted, last `pnpm check` passed, next action: once PR 31, slice 1 and the sideways tilt page have merged, start slice 2.
+Now: slice 1 on branch claude/project-thread-8gh2fq (#47, base main), nothing uncommitted, last `pnpm check` passed, next action: once #47 and the sideways tilt page have merged, start slice 2.
 
 Read: this file, the spec, `packages/web/AGENTS.md`.
 
@@ -46,3 +46,4 @@ Lessons:
 - Cloud sessions start on Node 22. Install Node 26 with `nvm`, then `npm i -g pnpm@10.28.0`, because Node 26 has no corepack. Hooks and the commit need both on the `PATH`.
 - happy-dom does no layout. Check pages with Playwright against `vite preview`; `page.clock` plays a 60-second round in an instant.
 - The browser tab still says "Chin Up tilt test" on `/?round`. Fix it with the address swap.
+- The screen updates every 100 ms but `round.answer()` uses the exact time, so an answer in that gap can count for a word not shown yet. Settle it in slice 2, for tilt and taps together.
