@@ -43,7 +43,7 @@ export function openApp(
     const href = item.querySelector("a")!.getAttribute("href")!;
     return { item, search: new URL(href, "https://chinup.test/").search };
   };
-  /** The player's deck, or the sample, with exactly this name. */
+  /** The player's deck, or a starter deck, with exactly this name. */
   const named = (name: string) =>
     Array.from(el("decks").children).find((li) => li.querySelector("h2")?.textContent === name)!;
   /** Taps a deck's Edit, Copy, Delete or Share button. */

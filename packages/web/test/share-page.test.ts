@@ -151,7 +151,7 @@ describe("share-deck", () => {
       share: share && vi.fn(refusal(share)),
       clipboard: clipboard === "missing" ? undefined : { writeText },
     });
-    expect(app.named("Sample deck").querySelector(".share")).toBeNull();
+    expect(app.named("Animals").querySelector(".share")).toBeNull();
     app.press(DECK.name, "share");
     const shown = () => app.root.querySelector<HTMLInputElement>("input#link");
     const message = () => app.el("message").textContent;

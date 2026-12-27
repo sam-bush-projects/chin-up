@@ -4,9 +4,10 @@ import type { Deck } from "./deck.js";
 import { decksKept, deleteDeck, keepDecks, loadDecks, saveDeck } from "./deck-store.js";
 import type { SavedDeck } from "./deck-store.js";
 import { el } from "./el.js";
-import { SAMPLE_DECK } from "./sample-deck.js";
+import { STARTER_DECKS } from "./starter-decks.js";
 
 export const REFUSED = "Couldn't save on this phone";
+const UNREADABLE = "Couldn't read the decks saved on this phone";
 const WARNING = "This phone may delete decks if you don't open Chin Up for a week.";
 
 /** A deck just saved, and the answer to asking the browser to keep the decks. */
@@ -20,9 +21,9 @@ export function mountDecks(root: HTMLElement, win: Window, justSaved?: Saved): v
   };
 
   // Card and deck text only ever goes in as text, never as HTML.
-  const entry = (name: string, cards: readonly string[], address: string, ...more: Node[]) => {
+  const entry = ({ id, name, cards }: SavedDeck, ...more: Node[]) => {
     const play = el("a", "", "Play") as HTMLAnchorElement;
-    play.setAttribute("href", address);
+    play.setAttribute("href", `?round&deck=${encodeURIComponent(id)}`);
     const words = el("ul", "", ...cards.map((card) => el("li", "", card)));
     const details = el("details", "", el("summary", "", `${cards.length} cards`), words);
     const actions = el("div", "", play, ...more);
@@ -36,6 +37,13 @@ export function mountDecks(root: HTMLElement, win: Window, justSaved?: Saved): v
     button.addEventListener("click", tap);
     return button;
   };
+
+  const copy = ({ name, cards }: SavedDeck) =>
+    action("copy", "Copy", () => {
+      const deck = { name: copyName(name), cards };
+      if (saveDeck(win, deck)) list("", { deck, kept: keepDecks(win) });
+      else list(REFUSED);
+    });
 
   // Packed as the list is drawn: the share sheet only opens inside the tap itself.
   const share = (deck: Deck) => {
@@ -69,22 +77,18 @@ export function mountDecks(root: HTMLElement, win: Window, justSaved?: Saved): v
       textContent: "Keep a backup link",
     });
 
-  const saved = ({ id, name, cards }: SavedDeck) =>
+  const saved = (deck: SavedDeck) =>
     entry(
-      name,
-      cards,
-      `?round&deck=${encodeURIComponent(id)}`,
-      action("edit", "Edit", () => edit({ id, name, cards })),
-      action("copy", "Copy", () => {
-        const deck = { name: copyName(name), cards };
-        if (saveDeck(win, deck)) list("", { deck, kept: keepDecks(win) });
-        else list(REFUSED);
-      }),
+      deck,
+      action("edit", "Edit", () => edit(deck)),
+      copy(deck),
       action("delete", "Delete", () => {
-        if (win.confirm(`Delete ${name}?`)) list(deleteDeck(win, id) ? "" : REFUSED);
+        if (win.confirm(`Delete ${deck.name}?`)) list(deleteDeck(win, deck.id) ? "" : REFUSED);
       }),
-      share({ name, cards }),
+      share(deck),
     );
+
+  const starter = (deck: SavedDeck) => entry(deck, copy(deck));
 
   /** `justSaved` is there only when the list is drawn straight after a save. */
   const list = (problem = "", justSaved?: Saved) => {
@@ -100,11 +104,11 @@ export function mountDecks(root: HTMLElement, win: Window, justSaved?: Saved): v
     show(
       "decks",
       el("h1", "", "Decks"),
-      el("p", "message", decks ? problem : "Couldn't read the decks saved on this phone"),
+      el("p", "message", [problem, decks ? "" : UNREADABLE].filter(Boolean).join(". ")),
       warning,
       create,
       ...(justSaved ? [backup(justSaved.deck)] : []),
-      el("ul", "decks", ...(decks ?? []).map(saved), entry("Sample deck", SAMPLE_DECK, "?round")),
+      el("ul", "decks", ...(decks ?? []).map(saved), ...STARTER_DECKS.map(starter)),
     );
   };
 
