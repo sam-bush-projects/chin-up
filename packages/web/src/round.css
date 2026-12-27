@@ -11,6 +11,24 @@
     gap: 8px;
   }
 }
+/* No spare room on a phone on its side, on the tallest iPhones too. */
+@media (orientation: landscape) and (max-height: 500px) {
+  #tip {
+    display: none;
+  }
+}
+#tip {
+  max-width: 20em;
+  padding: 0 16px;
+  font-size: 0.875rem;
+  text-align: center;
+  text-wrap: balance;
+}
+#tip span {
+  display: block;
+  margin-top: 8px;
+  text-wrap: balance;
+}
 #score {
   text-align: center;
 }

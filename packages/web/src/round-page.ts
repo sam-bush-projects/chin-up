@@ -1,5 +1,6 @@
 import { el } from "./el.js";
 import { goFullScreen } from "./full-screen.js";
+import { iphoneTip } from "./iphone-tip.js";
 import { startTilt } from "./permission.js";
 import { createRound, type Mark } from "./round.js";
 import { loadSettings, PASSES, saveSettings, TIMERS } from "./settings.js";
@@ -158,6 +159,7 @@ export function mountRound(
   timers.addEventListener("change", change);
   passes.addEventListener("change", change);
 
+  const tip = iphoneTip(win);
   show(
     "ready",
     el("h1", "", "Chin Up"),
@@ -165,5 +167,6 @@ export function mountRound(
     el("label", "", "Passes", passes),
     start,
     toDecks,
+    ...(tip ? [tip] : []),
   );
 }

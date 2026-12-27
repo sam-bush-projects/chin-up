@@ -12,6 +12,7 @@ The Chin Up web app: static TypeScript built with Vite. Today: a tilt test page 
 - `src/permission.ts`: tilt permission, listener and status text.
 - `src/word-direction.ts`: which way the page turns in an upright window, no DOM.
 - `src/full-screen.ts`: hides the browser's address bar, where allowed. Call it inside a tap, after the tilt permission.
+- `src/iphone-tip.ts`: the ready screen's Home Screen tip, on an iPhone only.
 - `src/page.ts`: the tilt test page. `src/app.ts` picks the page by address; `src/main.ts` only calls it. `/?round` plays the Animals deck. `/?round&deck=<id>` plays a starter deck or a saved one; an unknown id shows the list.
 - `src/deck.ts`: deck rules, no DOM. `src/deck-store.ts`: decks saved on the phone, and asking the browser to keep them. `src/decks-page.ts`: the list and editor, with `src/decks.css`. It is never turned, so Play is a link to a new page load: `mountRound` never removes its listeners.
 - `src/deck-link.ts`: a deck packed into a link (`?decks#deck=…`), when it counts as long, and the share sheet or clipboard, no DOM. `src/share-page.ts`: the preview of a shared deck. Any non-empty `#…` opens it.
@@ -24,6 +25,7 @@ The Chin Up web app: static TypeScript built with Vite. Today: a tilt test page 
 - `docs/specs/tilt-test.md`: `test/tilt.test.ts`, `test/permission.test.ts`, `test/page.test.ts`, `test/word-direction.test.ts`, `test/full-screen.test.ts`.
 - `docs/specs/play-round.md`: `test/round.test.ts`, `test/round-page.test.ts`, `test/round-tilt.test.ts`, `test/settings.test.ts`. AC-10 was live, results in the spec.
 - `docs/specs/my-decks.md`: `test/deck.test.ts`, `test/deck-store.test.ts`, `test/decks-page.test.ts`, `test/starter-decks.test.ts`, with the helper `test/open-app.ts`.
+- `docs/specs/iphone-tip.md`: `test/iphone-tip.test.ts`. AC-4 is live (`docs/setup.md`).
 - `docs/specs/share-deck.md`: `test/deck-link.test.ts`, `test/share-page.test.ts`. AC-5 is live (`docs/setup.md`).
 
 ## Gotchas
