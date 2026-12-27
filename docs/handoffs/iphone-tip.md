@@ -28,6 +28,6 @@ Reviewed 2026-12-27 by the main session.
 
 Start line: `Record AC-4 of docs/specs/iphone-tip.md`, in a new session from latest main, once Sam has tried the tip on an iPhone.
 
-Now: branch `claude/project-thread-jpg4oa`, nothing uncommitted, last `pnpm check` passed, next action: once Sam approves the spec, set it to `approved`, mark the draft PR ready, and queue it when its checks are green.
+Now: branch `claude/project-thread-jpg4oa`, nothing uncommitted, last `pnpm check` passed, next action: queue the PR when its checks are green, then Sam runs AC-4 on an iPhone.
 
 Read: this file, the spec, `packages/web/AGENTS.md`.

@@ -1,5 +1,5 @@
 ---
-status: draft # draft | approved | implemented | superseded
+status: approved # draft | approved | implemented | superseded
 phase: product
 packages: [web]
 evidence-date: 2026-12-27
@@ -55,7 +55,7 @@ None open.
 Product-owner decisions, dated.
 
 - 2026-12-27: Sam asked for the tip on the start screen: "Yeah add a short tip".
-- 2026-12-27: the exact wording and the line about saved decks are Claude's choice. The project's coordinator (also Claude) gave the go-ahead to build them, which is not Sam's approval. The spec stays `draft`, and its pull request a draft, until Sam has seen the finished tip and approved it.
+- 2026-12-27: Claude chose the exact wording and the line about saved decks. Sam saw pictures of the finished tip and approved it (chose "Approve and queue it").
 
 ## Dependencies
 
