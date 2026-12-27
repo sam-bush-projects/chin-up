@@ -5,26 +5,28 @@ Which pull requests merged into the template are in this repo (spec: `docs/specs
 Upstream: sam-bush-projects/ai-bootstrap
 Since: 2026-12-25
 
-| Template PR | Status  | Port | Notes                                                                                                                    |
-| ----------- | ------- | ---- | ------------------------------------------------------------------------------------------------------------------------ |
-| #90         | ported  |      | In the template when this repo was copied.                                                                               |
-| #91         | ported  |      | In the template when this repo was copied.                                                                               |
-| #93         | adapted | #4   | Shorter `AGENTS.md` Status list; own handoff; the `reviewer` also lists untracked files. Includes the bug fix from #100. |
-| #100        | ported  | #4   | In the same PR as #93, because it fixes files that #93 adds.                                                             |
-| #95         | adapted | #5   | `AGENTS.md` trimmed to fit its caps. The PR template and `open-pr` gain only the `Refactor:` line.                       |
-| #94         | adapted | #6   | Slice 2 of `review-verdicts`. The note in `agent-queue.md` came in its own docs PR.                                      |
-| #102        | adapted | #6   | Ships with #94. The parser is travel-map's stricter one, from its PR 12.                                                 |
-| #103        | ported  | #7   | Slice 4 of `review-verdicts`, its own PR: with #94 and #102 it exceeds the 600-line cap.                                 |
-| #96         | adapted | #9   | Slice 3 of `review-verdicts`. `pr-verdicts.mjs` unchanged: it already counts every second line.                          |
-| #98         | skipped |      | Records the template's own AC-13 live check. Ours is pending in `docs/setup.md`.                                         |
-| #118        | adapted | #25  | Only its three placeholder and strikethrough fixes: the rest of the parser came with #102.                               |
-| #99         | adapted | #27  | From travel-map's port: `open-pr` step 13 also reads PR comments. Bootstrap prompt, README and `pr-loop` AC-8 left out.  |
-| #101        | adapted | #29  | AC-12 of `pr-loop`, same rules, this project's dates. Bootstrap prompt left out.                                         |
-| #115        | adapted | #26  | Slice 1 of `evidence-based-recommendations`. Own exempt list and handoff; other `AGENTS.md` lines trimmed to fit.        |
-| #116        | adapted | #28  | Slice 2 of `evidence-based-recommendations`. Agents, skills and tests as in the template; own handoff.                   |
-| #117        | adapted | #30  | Slice 3 of `evidence-based-recommendations`. Skill, retro files and tests as in the template; own handoff.               |
-| #104        | adapted | #32  | Three rules; no red-run exception (as job-alerts #187). Prompt, W51 retro left out; `retro-collect-accuracy`: with #106. |
-| #105        | adapted | #33  | Slice 3 of `setup-check`, which gets a Slices table. Check, tests and row as in the template; own `pr.md` wording.       |
-| #106        | adapted | #34  | With the `retro-collect-accuracy` spec from #104. Code and tests as in the template; own AC-5, handoff. Prompt left out. |
-| #107        | adapted | #35  | Docs only: records our own AC-5 of `retro-collect-accuracy` (PR 34), not the template's result.                          |
-| #108        | adapted | #36  | Slice 1 of `commit-conventions`. Code and tests as in the template; own handoff, other `AGENTS.md` lines trimmed.        |
+| Template PR | Status  | Port | Notes                                                                                                                      |
+| ----------- | ------- | ---- | -------------------------------------------------------------------------------------------------------------------------- |
+| #90         | ported  |      | In the template when this repo was copied.                                                                                 |
+| #91         | ported  |      | In the template when this repo was copied.                                                                                 |
+| #93         | adapted | #4   | Shorter `AGENTS.md` Status list; own handoff; the `reviewer` also lists untracked files. Includes the bug fix from #100.   |
+| #100        | ported  | #4   | In the same PR as #93, because it fixes files that #93 adds.                                                               |
+| #95         | adapted | #5   | `AGENTS.md` trimmed to fit its caps. The PR template and `open-pr` gain only the `Refactor:` line.                         |
+| #94         | adapted | #6   | Slice 2 of `review-verdicts`. The note in `agent-queue.md` came in its own docs PR.                                        |
+| #102        | adapted | #6   | Ships with #94. The parser is travel-map's stricter one, from its PR 12.                                                   |
+| #103        | ported  | #7   | Slice 4 of `review-verdicts`, its own PR: with #94 and #102 it exceeds the 600-line cap.                                   |
+| #96         | adapted | #9   | Slice 3 of `review-verdicts`. `pr-verdicts.mjs` unchanged: it already counts every second line.                            |
+| #98         | skipped |      | Records the template's own AC-13 live check. Ours is pending in `docs/setup.md`.                                           |
+| #118        | adapted | #25  | Only its three placeholder and strikethrough fixes: the rest of the parser came with #102.                                 |
+| #99         | adapted | #27  | From travel-map's port: `open-pr` step 13 also reads PR comments. Bootstrap prompt, README and `pr-loop` AC-8 left out.    |
+| #101        | adapted | #29  | AC-12 of `pr-loop`, same rules, this project's dates. Bootstrap prompt left out.                                           |
+| #115        | adapted | #26  | Slice 1 of `evidence-based-recommendations`. Own exempt list and handoff; other `AGENTS.md` lines trimmed to fit.          |
+| #116        | adapted | #28  | Slice 2 of `evidence-based-recommendations`. Agents, skills and tests as in the template; own handoff.                     |
+| #117        | adapted | #30  | Slice 3 of `evidence-based-recommendations`. Skill, retro files and tests as in the template; own handoff.                 |
+| #104        | adapted | #32  | Three rules; no red-run exception (as job-alerts #187). Prompt, W51 retro left out; `retro-collect-accuracy`: with #106.   |
+| #105        | adapted | #33  | Slice 3 of `setup-check`, which gets a Slices table. Check, tests and row as in the template; own `pr.md` wording.         |
+| #106        | adapted | #34  | With the `retro-collect-accuracy` spec from #104. Code and tests as in the template; own AC-5, handoff. Prompt left out.   |
+| #107        | adapted | #35  | Docs only: records our own AC-5 of `retro-collect-accuracy` (PR 34), not the template's result.                            |
+| #108        | adapted | #36  | Slice 1 of `commit-conventions`. Code and tests as in the template; own handoff, other `AGENTS.md` lines trimmed.          |
+| #109        | adapted | #37  | Slice 2 of `commit-conventions`. Workflow, ruleset file and tests as in the template; own ruleset id, setup rows, handoff. |
+| #110        | pending |      | Its own docs PR, right after #109: the text of `pr-loop`.                                                                  |
