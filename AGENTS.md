@@ -14,6 +14,7 @@
 ```sh
 pnpm install  # deps and git hooks; first in a new worktree and after adding a package
 pnpm check  # packages → format → lint → typecheck → test; stops at first failure
+pnpm handoffs  # open handoffs and the next action of each
 pnpm format  # Prettier fix
 pnpm test:e2e  # e2e tests; also in CI
 grep -rn "AC-3:" packages # a criterion's test
@@ -129,14 +130,14 @@ Five agents in `.claude/agents/`, run by the main session in this order. Specs: 
 Spec: `docs/specs/session-per-slice.md`.
 
 - One session per task or slice: write a spec, build one slice, fix one CI round, run one retro.
-- A building session ends at a handoff: `docs/handoffs/<slug>.md` holds the reviewed plan, the slice states and the `Next session` start line (`pnpm check` checks it). The next session starts from latest main with that start line and reads the handoff. The plan is not reviewed again.
+- A building session ends at a handoff: `docs/handoffs/<slug>.md` holds the reviewed plan, the slice states and the `Next session` start line (`pnpm check` checks it). The next session starts from latest main with that start line and reads the handoff; it, or a session with no task named, follows `resume`. The plan is not reviewed again.
 - Never poll, watch or sleep on CI in a building session. `open-pr` gives the PR link and the CI state, then the session ends. A red check is a new session's task.
 - Keep the handoff current: update its `Now:` line after every finished step. Hand off and end at the usage threshold (`usage-watch`), as after a compaction.
 - End at a handoff when the slice's PR is open, after any compaction, or when the context passes half the window; if summarized mid-slice, finish the current step first.
 
 ## Skills
 
-Seven skills in `.claude/skills/<name>/SKILL.md`. Spec: `docs/specs/skills.md` (`retro`: `docs/specs/learning-loop.md`; `port-template`: `docs/specs/template-sync.md`; `grill-me`: `docs/specs/grill-me.md`). Each has the five sections that `skills.test.ts` checks. Follow a skill's Steps in order; don't re-derive them from this file.
+Eight skills in `.claude/skills/<name>/SKILL.md`. Spec: `docs/specs/skills.md` (`retro`: `docs/specs/learning-loop.md`; `port-template`: `docs/specs/template-sync.md`; `grill-me`: `docs/specs/grill-me.md`; `resume`: `docs/specs/usage-handoff.md`). Each has the five sections that `skills.test.ts` checks. Follow a skill's Steps in order; don't re-derive them from this file.
 
 | Skill            | Use when                                                                    |
 | ---------------- | --------------------------------------------------------------------------- |
@@ -147,6 +148,7 @@ Seven skills in `.claude/skills/<name>/SKILL.md`. Spec: `docs/specs/skills.md` (
 | `retro`          | The weekly `Retro:` issue opens, or the human asks for a retro.             |
 | `port-template`  | Porting a `template-sync` issue.                                            |
 | `grill-me`       | A human wants to plan or think through an idea before a spec.               |
+| `resume`         | A session starts from a handoff start line, or with no task named.          |
 
 ## Hooks
 
@@ -168,9 +170,8 @@ Seven hooks in `.claude/hooks/`. They prevent accidents; they are **not a securi
 
 One MCP server in `.mcp.json`. Spec, with its headers and approval: `docs/specs/mcp.md`.
 
-- `github`: GitHub's hosted server, **read-only**, to check facts (files, issues, PRs, Actions logs). Toolsets: `repos,issues,pull_requests,actions`.
+- `github`: GitHub's hosted server, **read-only**, to check facts (files, issues, PRs, Actions logs). Toolsets: `repos,issues,pull_requests,actions`. It needs `GITHUB_MCP_PAT` (human only, `docs/setup.md`), or it does not connect. Never put the token in a file or `~/.bashrc`.
 - Writes: `gh` only, as Boundaries allow, else only if a human asks. A new server needs its own read-only rule set in `packages/harness/src/mcp.ts`.
-- It needs `GITHUB_MCP_PAT` (human only, `docs/setup.md`), or it does not connect. Never put the token in a file or `~/.bashrc`.
 
 ## Pull requests
 

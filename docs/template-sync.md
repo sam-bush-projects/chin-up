@@ -36,3 +36,4 @@ Since: 2026-12-25
 | #111        | adapted | #42  | Slice 1 of `usage-handoff`. Hook, status line and tests as in the template; own handoff, other `AGENTS.md` lines shortened. |
 | #114        | ported  | #42  | In the same PR as #111, because it corrects the reminder that #111 adds.                                                    |
 | #112        | adapted | #43  | Slice 2 of `usage-handoff`. Code and tests as in the template; own handoff; the spec adds that subagents get no reminder.   |
+| #113        | adapted | #44  | Slice 3 of `usage-handoff`. Script, skill and tests as in the template; own handoff; two Connected tools bullets joined.    |
