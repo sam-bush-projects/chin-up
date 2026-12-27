@@ -59,4 +59,4 @@ Now: branch `claude/project-thread-y1aon9`, nothing uncommitted, last `pnpm chec
 
 Read: this file, the spec, `packages/web/AGENTS.md`.
 
-Lessons: `iphone-tip` is being reworked and may touch `index.html`; merge whichever is second on top of the first. `AGENTS.md` is 10 bytes under its cap, so slice 2 must trim something there before it adds `publish.yml` to the Architecture map.
+Lessons: `iphone-tip`'s rework (#71) merged first and is merged in here; its AC-3 test reads `index.html`, so keep both `apple-mobile-web-app-*` tags. `AGENTS.md` is 10 bytes under its cap, so slice 2 must trim something there before it adds `publish.yml` to the Architecture map.
