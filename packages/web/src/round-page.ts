@@ -1,4 +1,5 @@
 import { el } from "./el.js";
+import { goFullScreen } from "./full-screen.js";
 import { startTilt } from "./permission.js";
 import { createRound, type Mark } from "./round.js";
 import { createDetector, facingAngle, type Result } from "./tilt.js";
@@ -116,9 +117,10 @@ export function mountRound(
   };
   start.addEventListener("click", () => {
     (start as HTMLButtonElement).disabled = true; // one listener, however often it is tapped
-    // Both ask inside the tap: nothing may be awaited before them.
+    // All ask inside the tap, so await nothing before them. Tilt first: full screen would lose its tap.
     const tilting = startTilt(win, (text) => (status.textContent = text), reading);
     wakeLock.on();
+    goFullScreen(win);
     void tilting.then(begin);
   });
   show("ready", el("h1", "", "Chin Up"), start);

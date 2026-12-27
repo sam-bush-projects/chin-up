@@ -28,6 +28,7 @@ Reviewed 2026-12-27 by the main session. Tests are in `packages/web/test/`, all 
   - Merge the two element helpers into `src/el.ts`; the tilt page must not change otherwise. Add the AC-10 row to `docs/setup.md`.
   - Not in this slice: swapping the addresses (round at `/`, tilt at `/?tilt`) and the tab title. They wait until tilt-test AC-5 and AC-7 are recorded.
 - Slice 3 (AC-8 in `round.test.ts`, AC-9 in `settings.test.ts`): `src/settings.ts` with defaults; save unlimited as a word, since JSON turns `Infinity` into `null`. One bad value resets both. A refused pass starts no flash and no lock.
+- Slice 4 (AC-12 in `round-tilt.test.ts`), reviewed 2026-12-27 by the main session. `round-page.ts` calls `goFullScreen(win)` from `src/full-screen.ts` in the Start click, after `startTilt()` and `wakeLock.on()`, with nothing awaited before it. The helper hides a refusal, a throw and a missing API; no change to it. It can be built before slice 3.
 - Slice 1 is built before the tilt live results, which the spec lists as a dependency: it uses only the `Result` type from `tilt.ts`, so they can't change it.
 
 ## Slices
@@ -35,14 +36,15 @@ Reviewed 2026-12-27 by the main session. Tests are in `packages/web/test/`, all 
 | #   | State       | Branch                         | PR  |
 | --- | ----------- | ------------------------------ | --- |
 | 1   | merged      | `claude/project-thread-8gh2fq` | #47 |
-| 2   | in review   | `claude/project-thread-9jx6x5` |     |
+| 2   | merged      | `claude/project-thread-9jx6x5` | #52 |
 | 3   | not started |                                |     |
+| 4   | in review   | `claude/project-thread-9jx6x5` |     |
 
 ## Next session
 
 Start line: `Build slice 3 of docs/specs/play-round.md`, in a new session from latest main.
 
-Now: slice 2 on branch `claude/project-thread-9jx6x5` (base main), nothing uncommitted once its PR is open, last `pnpm check` passed, next action: once the PR has merged, start slice 3. AC-10 waits for Sam's phones.
+Now: slice 4 on branch `claude/project-thread-9jx6x5` (base main), nothing uncommitted once its PR is open, last `pnpm check` passed, next action: build slice 3, which doesn't wait for slice 4. AC-10 waits for Sam's phones.
 
 Read: this file, the spec, `packages/web/AGENTS.md`.
 
@@ -51,5 +53,4 @@ Lessons:
 - Cloud sessions start on Node 22. Install Node 26 with `nvm`, then `npm i -g pnpm@10.28.0`, because Node 26 has no corepack. Hooks and the commit need both on the `PATH`.
 - happy-dom does no layout. Check pages with Playwright against `vite preview`; `page.clock` plays a 60-second round in an instant.
 - The browser tab still says "Chin Up tilt test" on `/?round`. Fix it with the address swap.
-- Slice 2 has no full screen code. The tilt page's thread may add a shared helper for Android, where the address bar takes about a fifth of a turned page.
 - Publishing works from a cloud session: the Cloudflare connector's `execute` tool uploads `dist` to `chin-up-test`.

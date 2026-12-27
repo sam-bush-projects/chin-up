@@ -30,6 +30,13 @@ function grantedLock() {
   return { request, releases };
 }
 
+/** A mounted round whose whole document is `documentElement`. */
+function mountDocument(documentElement: object, requestPermission?: () => Promise<string>) {
+  const page = mount(requestPermission);
+  Object.assign(page.win.document, { documentElement });
+  return page;
+}
+
 /** Plays a whole round with the buttons on a phone that will not stay awake. */
 async function playsNormally({ root, el, listed }: ReturnType<typeof mount>) {
   await wait(3100);
@@ -192,5 +199,52 @@ describe("play-round", () => {
     grant({ release });
     await wait(0);
     expect(release).toHaveBeenCalled();
+  });
+
+  it("AC-12: Start asks for full screen once, in the tap, after the tilt permission", async () => {
+    const ask = vi.fn(() => new Promise<string>(() => {}));
+    const requestFullscreen = vi.fn<(options?: unknown) => Promise<void>>(() => Promise.resolve());
+    const documentElement = { requestFullscreen };
+    const { el } = mountDocument(documentElement, ask);
+    expect(requestFullscreen).not.toHaveBeenCalled(); // not before the tap
+    el("start").click();
+    el("start").click();
+    // Permission is still unanswered and nothing was awaited, so this was in the tap.
+    expect(requestFullscreen).toHaveBeenCalledExactlyOnceWith({ navigationUI: "hide" });
+    expect(requestFullscreen.mock.contexts[0]).toBe(documentElement);
+    expect(ask).toHaveBeenCalledBefore(requestFullscreen);
+  });
+
+  it.each([
+    ["rejects", () => Promise.reject(new TypeError("refused"))],
+    [
+      "throws",
+      (): Promise<void> => {
+        throw new TypeError("refused");
+      },
+    ],
+  ])("AC-12: the round plays normally when the full screen request %s", async (_, refuse) => {
+    // A click listener's error does not reach click(): the DOM reports it on the window.
+    const errors = vi.fn();
+    window.addEventListener("error", errors);
+    const requestFullscreen = vi.fn(refuse);
+    const page = mountDocument({ requestFullscreen });
+    page.el("start").click();
+    expect(requestFullscreen).toHaveBeenCalledTimes(1);
+    await playsNormally(page);
+    expect(errors).not.toHaveBeenCalled();
+    window.removeEventListener("error", errors);
+  });
+
+  it("AC-12: the round plays normally in a browser with no full screen", async () => {
+    const errors = vi.fn();
+    window.addEventListener("error", errors);
+    const lookedFor = vi.fn(() => undefined);
+    const page = mountDocument(Object.defineProperty({}, "requestFullscreen", { get: lookedFor }));
+    page.el("start").click();
+    expect(lookedFor).toHaveBeenCalled();
+    await playsNormally(page);
+    expect(errors).not.toHaveBeenCalled();
+    window.removeEventListener("error", errors);
   });
 });
