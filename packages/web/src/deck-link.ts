@@ -81,6 +81,9 @@ export async function deckLink(win: Window, deck: Deck): Promise<string> {
   return `${origin}${pathname}?decks#deck=${await packDeck(deck)}`;
 }
 
+/** Some apps may cut off a link this long. */
+export const isLong = (link: string) => link.length > 2000;
+
 /** Opens the share sheet, or copies the link. Call it inside a tap, with no `await` before. */
 export async function shareLink(win: Window, name: string, link: string) {
   if (typeof win.navigator.share === "function") {
