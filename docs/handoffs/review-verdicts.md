@@ -96,12 +96,18 @@ Third parser fix, 2026-12-27, from template PR 130. The file is still the same a
 - A fence or heading inside an HTML block (`<details>`, `<div>`) is read as text, and a comment mark inside a tag opens no comment.
 - An empty bullet ends at a blank line, so an indented comment mark or fence after it no longer hides a second verdict line.
 
+Fourth parser fix, 2026-12-27, from template PR 133. The file is still the same as the template's:
+
+- A comment also ends at `--!>`, as in HTML.
+- Verdict lines after a comment that outlives its HTML block or bullet, or after a tag with an unclosed quote, no longer pass. They can still contradict one.
+- A second verdict line with `<?x?>`, `<!X>` or CDATA in its name counts. A comment mark that is escaped or in a tag's title hides nothing.
+
 Known gaps, each needing unusual input:
 
-- A comment that outlives its HTML block, quote or list item ends at any later `-->`.
+- A comment mark can still hide a second line inside inline code that spans lines, inside inline `<? ?>` or CDATA, or after a stray backtick in a tag.
+- A second line whose name holds a link, an HTML entity, or a tag with a `>` in a quoted value does not count.
 - A tag left open across a blank line, then a fence or heading, can hide a second line.
-- After a tag with an unclosed quote (`<div title="`) and a blank line, verdict lines that sit only inside a later comment are accepted.
-- The rest are under Risks in template PR 130.
+- An underlined heading does not end the Commands run section.
 
 Lessons:
 
