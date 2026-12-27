@@ -1,0 +1,103 @@
+---
+status: approved # draft | approved | implemented | superseded
+phase: product
+packages: [web]
+evidence-date: 2026-12-26
+---
+
+# play-round: play one full round, from countdown to score
+
+## Problem
+
+The tilt test proves the controls, but there is no game yet. A group needs to play a whole round on one phone: get ready, guess words against the clock, and see how they did.
+
+## Scope
+
+**In:**
+
+- Round rules in one domain module: word order, clock, answers, pass limit, result.
+- Screens: ready, countdown, word, score.
+- Tilt and buttons as the controls, reusing `tilt-test`'s module.
+- `tilt-test`'s sideways page, for the screens used while the phone is held sideways.
+- Timer and pass settings.
+- One built-in sample deck, so the round can be played before decks exist.
+
+**Out:** (each item says where it goes instead)
+
+- Writing, saving and picking decks, and the starter decks → `my-decks`.
+- Final colours, type and sounds → a later look spec.
+- Team names and running scores → after launch.
+
+## Behaviour
+
+- Start asks for tilt permission, then a 3-second countdown runs, then the first word shows and the clock starts.
+- Tilts and taps before the first word do nothing. After the countdown, tilt counts only once the phone has been upright, as in `tilt-test`.
+- **Page direction:** the countdown, word and score screens are always sideways, even with rotation lock on. The ready screen and its settings follow the phone like any other page.
+- Words come in random order and never repeat in a round. The round ends when time runs out or the deck does.
+- Correct or pass flashes green or red for 0.6 seconds, then the next word shows. The clock keeps running, and answers during the flash are ignored.
+- **Settings:** timer 30, 60, 90 or 120 seconds (default 60); passes unlimited, 3 or none (default unlimited). They are remembered on the phone. With no passes left, a pass does nothing and the screen says `No passes left`.
+- If the page is hidden (a call, a locked screen), the clock stops. Coming back shows Resume, which runs the countdown again on the same word.
+- The phone is asked to keep its screen on during a round. If it can't, the round still works.
+- The score screen shows the number correct and every word seen, marked correct or passed. A word still showing when time ran out is listed as `Time ran out`. Play again starts a new round with the same settings.
+
+## Acceptance criteria
+
+- **AC-1:** Given a 5-word deck and a fixed shuffle, when every word is answered, then each word shows exactly once and the round ends before the clock does. — `packages/web/test/round.test.ts`
+- **AC-2:** Given a 60-second round, when 60 seconds pass after the countdown, then the round ends, later answers change nothing, and the word showing is marked `Time ran out`. — `packages/web/test/round.test.ts`
+- **AC-3:** Given a word is showing, when a second answer comes within 0.6 seconds of the first, then only the first counts. — `packages/web/test/round.test.ts`
+- **AC-4:** Given the page, when Start is tapped, the countdown ends, and Correct, Correct and Pass are tapped before time runs out, then the score screen shows 2 correct and lists each word with its mark. — `packages/web/test/round-page.test.ts`
+- **AC-5:** Given a round with tilt on, when the phone tilts down and then up, returning to upright between, then the round records one correct and one pass; given the same tilts during the countdown, then nothing is recorded. — `packages/web/test/round-tilt.test.ts`
+- **AC-6:** Given 40 seconds left, when the page is hidden for 30 seconds and Resume is tapped, then the same word shows after the countdown with 40 seconds left. — `packages/web/test/round.test.ts`
+- **AC-7:** Given a phone that refuses to keep its screen on, when a round starts, then it plays normally and shows no error. — `packages/web/test/round-tilt.test.ts`
+- **AC-8:** Given passes set to 3, when a fourth pass is made, then the word stays and `No passes left` shows; given passes set to none, then the first pass does the same. — `packages/web/test/round.test.ts`
+- **AC-9:** Given the timer is set to 90 and passes to 3, when the page is reopened, then both are still set; given the saved settings are missing, unreadable or out of range, then 60 and unlimited are used. — `packages/web/test/settings.test.ts`
+- **AC-10 (live procedure):** Given the test address, when Sam plays one full round by tilt and one by buttons on an iPhone and an Android phone, then each score matches what was played. — results recorded below.
+- **AC-11:** Given an upright window, when the countdown, word and score screens show, then the page is turned sideways; when the ready screen shows, then it is not turned. — `packages/web/test/round-page.test.ts`
+
+## Slices
+
+| #   | ACs                            | What ships                                                                               | Est. core lines |
+| --- | ------------------------------ | ---------------------------------------------------------------------------------------- | --------------- |
+| 1   | AC-1, AC-2, AC-3, AC-4         | Walking skeleton: a full round played with the buttons, from countdown to score.         | 380             |
+| 2   | AC-5, AC-6, AC-7, AC-10, AC-11 | The round played by tilt on a real phone, surviving interruptions and a sleeping screen. | 240             |
+| 3   | AC-8, AC-9                     | Timer and pass settings.                                                                 | 180             |
+
+## Open questions
+
+Each has a default answer that applies if nobody answers.
+
+- **Which screens are always sideways?** → default: A.
+
+  | Option                                                                    | Basis    | Evidence                                                                                                                        | Source |
+  | ------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------- | ------ |
+  | **A. Countdown, word and score; the rest follow the phone (recommended)** | judgment | Those three are used with the phone held sideways. Sam asked for a horizontal game screen. Menus and typing are easier upright. |        |
+  | B. Every screen                                                           | judgment | One rule, but with rotation lock on the keyboard would open across a turned page.                                               |        |
+
+- **What happens to the word showing when time runs out?** → default: A.
+
+  | Option                                                     | Basis    | Evidence                                           | Source |
+  | ---------------------------------------------------------- | -------- | -------------------------------------------------- | ------ |
+  | **A. Listed as `Time ran out`, not counted (recommended)** | judgment | Nobody answered it, so neither mark would be true. |        |
+  | B. Counted as a pass                                       | judgment | Simpler list, but it shows a pass nobody made.     |        |
+
+- **Does an interruption stop the clock?** → default: A.
+
+  | Option                                         | Basis    | Evidence                                                                                                                 | Source                                                                           |
+  | ---------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+  | **A. Yes, with a Resume button (recommended)** | practice | The browser tells the page when it is hidden, and the guide says to stop work the player doesn't want in the background. | https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event |
+  | B. No, the clock keeps running                 | judgment | Less to build, but a phone call loses the round.                                                                         |                                                                                  |
+
+## Decisions
+
+Product-owner decisions, dated.
+
+- 2026-12-25: timer choices 30, 60, 90 and 120 seconds, default 60. Passes unlimited, 3 or none, default unlimited.
+- 2026-12-27: spec approved by Sam, with the default for each open question above. Claude opens the slice pull requests without asking each time; Sam decides every merge.
+
+## Dependencies
+
+- `tilt-test`, slices 1 and 2, with its live results.
+
+## Live procedure results
+
+Not run yet.
