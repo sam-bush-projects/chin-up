@@ -10,6 +10,9 @@
   #app[data-screen="ready"] {
     gap: 8px;
   }
+}
+/* No spare room on a phone on its side, on the tallest iPhones too. */
+@media (orientation: landscape) and (max-height: 500px) {
   #tip {
     display: none;
   }

@@ -8,7 +8,11 @@ export function iphoneTip(win: Window): HTMLElement | null {
   if (!/iPhone|iPod/.test(win.navigator.userAgent)) return null;
   const { standalone } = win.navigator as Navigator & { standalone?: boolean };
   if (standalone === true || win.matchMedia?.("(display-mode: standalone)").matches) return null;
-  const tip = el("p", "tip", "Hide the address bar: tap Share, then Add to Home Screen.");
+  const tip = el(
+    "p",
+    "tip",
+    "Hide the address bar: tap Share (it may be under •••), then Add to Home Screen.",
+  );
   // The Home Screen app has its own storage.
   if (loadDecks(win)?.length) {
     tip.append(el("span", "", "Decks you saved here won't move with it."));

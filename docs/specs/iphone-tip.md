@@ -1,5 +1,5 @@
 ---
-status: approved # draft | approved | implemented | superseded
+status: draft # draft | approved | implemented | superseded
 phase: product
 packages: [web]
 evidence-date: 2026-12-27
@@ -27,7 +27,7 @@ A round goes full screen on Android, but not on an iPhone: Safari only lets vide
 
 ## Behaviour
 
-- The tip reads: `Hide the address bar: tap Share, then Add to Home Screen.`
+- The tip reads: `Hide the address bar: tap Share (it may be under •••), then Add to Home Screen.`
 - It shows on the ready screen, under the buttons, when the phone is an iPhone and the page is not already open from the Home Screen.
 - If the player has saved decks, a second line reads: `Decks you saved here won't move with it.`
 - On a phone held sideways the ready screen has no spare room, so the tip is hidden there.
@@ -55,13 +55,14 @@ None open.
 Product-owner decisions, dated.
 
 - 2026-12-27: Sam asked for the tip on the start screen: "Yeah add a short tip".
-- 2026-12-27: the exact wording and the line about saved decks are Claude's choice. The project's coordinator (also Claude) gave the go-ahead to build them, which is not Sam's approval. Sam sees the finished tip before the pull request is queued.
+- 2026-12-27: the exact wording and the line about saved decks are Claude's choice. The project's coordinator (also Claude) gave the go-ahead to build them, which is not Sam's approval. The spec stays `draft`, and its pull request a draft, until Sam has seen the finished tip and approved it.
 
 ## Dependencies
 
 - `play-round`: the ready screen. `my-decks`: the saved decks.
 - Only videos go full screen in iPhone Safari: <https://bugs.webkit.org/show_bug.cgi?id=310661>.
 - From iOS 26 every Home Screen site opens as an app; before that it needs a page setting: <https://webkit.org/blog/17333/webkit-features-in-safari-26-0/>.
+- In iOS 26 Safari's default compact layout, Share is behind the ••• button: <https://community.glideapps.com/t/ios-26-add-to-home-screen-workflow-change/84599> (a user's report, to confirm in AC-4).
 - A Home Screen app does not share storage with Safari: <https://bugs.webkit.org/show_bug.cgi?id=181849>.
 
 ## Live procedure results
