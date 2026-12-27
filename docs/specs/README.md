@@ -78,6 +78,7 @@ Too small:
 | [hooks](hooks.md) | harness | root, harness | implemented |
 | [iphone-tip](iphone-tip.md) | product | web | implemented |
 | [learning-loop](learning-loop.md) | harness | root, harness | implemented |
+| [look](look.md) | product | web | approved (AC-4, AC-6, AC-9 pending after merge) |
 | [mcp](mcp.md) | harness | root, harness | implemented |
 | [merge-main-before-push](merge-main-before-push.md) | harness | root, harness | approved (AC-5 pending after merge) |
 | [model-selection](model-selection.md) | harness | root, harness | approved (AC-5 pending after merge) |
