@@ -8,7 +8,7 @@ spec: docs/specs/my-decks.md
 
 Reviewed 2026-12-27 by the main session. Tests are in `packages/web/test/`, all unit tier, under `describe("my-decks")`.
 
-- **Addresses:** `/` stays the tilt test and `/?round` a built-in deck (Animals), until tilt-test AC-5 and AC-7 are recorded. `/?decks` is the list and editor. `/?round&deck=<id>` plays a saved deck; an unknown id shows the list.
+- **Addresses:** `/` stays the tilt test and `/?round` a built-in deck (Animals), until tilt-test AC-5 and AC-7 are recorded. `/?decks` is the list and editor. `/?round&deck=<id>` plays a starter or saved deck; an unknown id shows the list.
 - **Play is a link, not an in-page swap.** `mountRound` never removes its `resize`, `visibilitychange` and tilt listeners, so a list on the same page load would be turned sideways.
 - Slice 1 (AC-1, AC-2 in `deck.test.ts`; AC-4 in `deck-store.test.ts`; AC-3, AC-5 in `decks-page.test.ts`). No change to `round-page.ts`.
   - `src/deck.ts` holds the rules, `src/deck-store.ts` the saved list (key `chin-up-decks`), `src/decks-page.ts` the list and editor, `src/app.ts` the address choice. `test/open-app.ts` opens the app at an address and plays a round.
@@ -27,7 +27,7 @@ Reviewed 2026-12-27 by the main session. Tests are in `packages/web/test/`, all 
   - `app.ts`: plain `/?round` plays Animals. `/?round&deck=<id>` looks in the starter decks first, so they play when saved data can't be read, then in the saved ones.
   - `decks-page.ts`: the starter decks come after the player's own. Each has Play (`?round&deck=<id>`) and Copy, no Edit or Delete. Copy is the same code as for a saved deck, refusals and the keep-data question included.
   - Tests that named "Sample deck" name "Animals" instead; the AC-6 line that says it has no buttons now expects Copy only.
-  - Sam reads the words before this PR is queued.
+  - Sam reads the words before this PR is queued. Done 2026-12-27: American terms, and no Detective, President or Prison.
 
 ## Slices
 
@@ -41,7 +41,7 @@ Reviewed 2026-12-27 by the main session. Tests are in `packages/web/test/`, all 
 
 Start line: `Set docs/specs/my-decks.md to implemented`, in a new session from latest main, once slice 3's PR is merged.
 
-Now: slice 3 on branch `claude/project-thread-xaqidm` (base main), nothing uncommitted once its PR is open, last `pnpm check` passed, next action: Sam reads the words, then queue the PR when its checks are green. All three slices are then built, with no live procedure: set the spec to `implemented`, here and in the spec index, and delete this file.
+Now: slice 3 on branch `claude/project-thread-xaqidm` (base main), nothing uncommitted once its PR is open, last `pnpm check` passed, next action: queue the PR when its checks are green. Sam read the words on 2026-12-27 and asked for American terms and three words out. All three slices are then built, with no live procedure: set the spec to `implemented`, here and in the spec index, and delete this file.
 
 Read: this file, the spec, `packages/web/AGENTS.md`, the Lessons in `docs/handoffs/play-round.md`.
 

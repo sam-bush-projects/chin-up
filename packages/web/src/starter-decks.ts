@@ -10,7 +10,7 @@ export const STARTER_DECKS: readonly SavedDeck[] = [
     "animals",
     "Animals",
     "Penguin,Elephant,Kangaroo,Giraffe,Octopus,Butterfly,Crocodile,Flamingo,Hedgehog,Koala," +
-      "Shark,Owl,Sloth,Cheetah,Gorilla,Peacock,Tortoise,Dolphin,Skunk,Bat," +
+      "Shark,Owl,Sloth,Cheetah,Gorilla,Peacock,Turtle,Dolphin,Skunk,Bat," +
       "Camel,Polar bear,Spider,Rabbit,Parrot,Snail,Squirrel,Lobster,Wolf,Zebra," +
       "Goldfish,Porcupine,Beaver,Rattlesnake,Hippo,Meerkat,Frog,Ostrich,Jellyfish,Raccoon," +
       "Cow,Panda,Woodpecker,Chameleon,Seahorse,Moose,Bee,Rooster,Llama,Walrus",
@@ -19,26 +19,26 @@ export const STARTER_DECKS: readonly SavedDeck[] = [
     "food",
     "Food",
     "Pizza,Banana,Pancake,Popcorn,Ice cream,Spaghetti,Sushi,Taco,Watermelon,Chocolate," +
-      "Cheese,Pineapple,Hot dog,Doughnut,Broccoli,Avocado,Scrambled eggs,Burger,Garlic bread,Honey," +
+      "Cheese,Pineapple,Hot dog,Donut,Broccoli,Avocado,Scrambled eggs,Burger,Garlic bread,Honey," +
       "Peanut butter,Carrot,Lemon,Curry,Soup,Sandwich,Pretzel,Coconut,Mushroom,Birthday cake," +
       "Meatballs,Toast,Strawberry,Pumpkin pie,Pickle,Corn on the cob,Noodles,Waffle,Onion,Marshmallow," +
-      "Apple,Ravioli,Cereal,Salad,Croissant,Cupcake,Dumpling,Mashed potato,Smoothie,Gingerbread",
+      "Apple,Ravioli,Cereal,Salad,Croissant,Cupcake,Dumpling,Mashed potatoes,Smoothie,Gingerbread",
   ),
   deck(
     "jobs",
     "Jobs",
-    "Firefighter,Dentist,Astronaut,Teacher,Chef,Pilot,Farmer,Plumber,Hairdresser,Detective," +
-      "Vet,Lifeguard,Magician,Judge,Builder,Nurse,Librarian,Clown,Photographer,Taxi driver," +
-      "Waiter,Ballet dancer,Baker,Beekeeper,Electrician,Gardener,Postal worker,Scientist,Soldier,Tattoo artist," +
-      "Train driver,Zookeeper,Carpenter,Football coach,Florist,Journalist,Surgeon,DJ,Butcher,Tour guide," +
-      "Lumberjack,Stunt performer,Window cleaner,Opera singer,Spy,Mechanic,Fashion designer,Weather presenter,Referee,President",
+    "Firefighter,Dentist,Astronaut,Teacher,Chef,Pilot,Farmer,Plumber,Hairdresser," +
+      "Veterinarian,Lifeguard,Magician,Judge,Construction worker,Nurse,Librarian,Clown,Photographer,Taxi driver," +
+      "Waiter,Ballet dancer,Baker,Beekeeper,Electrician,Gardener,Mail carrier,Scientist,Soldier,Tattoo artist," +
+      "Train conductor,Zookeeper,Carpenter,Football coach,Florist,Journalist,Surgeon,DJ,Butcher,Tour guide," +
+      "Lumberjack,Stunt performer,Window washer,Opera singer,Spy,Mechanic,Fashion designer,Weather forecaster,Referee",
   ),
   deck(
     "places",
     "Places",
-    "Beach,Airport,Library,Hospital,Cinema,Zoo,Castle,Desert,Jungle,Lighthouse," +
-      "Supermarket,Theme park,Museum,Train station,Farm,Swimming pool,Volcano,Cave,Igloo,Haunted house," +
-      "Space station,Treehouse,Campsite,Ski slope,Playground,Prison,Bakery,Aquarium,Stadium,Hotel," +
+    "Beach,Airport,Library,Hospital,Movie theater,Zoo,Castle,Desert,Jungle,Lighthouse," +
+      "Grocery store,Theme park,Museum,Train station,Farm,Swimming pool,Volcano,Cave,Igloo,Haunted house," +
+      "Space station,Treehouse,Campground,Ski slope,Playground,Bakery,Aquarium,Stadium,Hotel," +
       "Paris,New York,Egypt,Australia,North Pole,Hollywood,Japan,Venice,The Moon,Hawaii," +
       "Eiffel Tower,Great Wall of China,Mount Everest,Niagara Falls,Big Ben,Car wash,Fire station,Gym,School,Attic",
   ),
