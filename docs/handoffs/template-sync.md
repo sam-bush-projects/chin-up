@@ -45,3 +45,7 @@ Lessons:
 
 - Slice 1 split in two after it measured 665 core lines with the spec in it: land a spec in its own PR when the code is near the cap.
 - `docs/specs/skills.md` AC-1 and AC-8 missed `port-template`. Sam approved adding it in the `grill-me` PR (2026-12-25).
+- From the deleted `evidence-based-recommendations` handoff: a spec ported from the template that is on the template's exempt list needs its name added to `LEGACY_NO_EVIDENCE` in its own port, or `pnpm check` fails.
+- From the deleted `refactor-step` handoff: in a thread with several repos checked out, agents with the same name collide. Name this repo's agent file in the prompt.
+- From the deleted `evidence-based-recommendations` handoff: the first retro here has nothing to compare, because `docs/retros/2026-W50.md` named no measures. It writes "None" and names the first ones.
+- From the deleted `agent-queue` handoff: two things in `pnpm pr:queue` are still unproven, the GraphQL route from a local session and GitHub's "already in the queue" wording. A wrong guess about the wording exits 2.
