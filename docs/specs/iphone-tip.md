@@ -64,7 +64,7 @@ Product-owner decisions, dated.
 - 2026-12-27: Sam asked for the tip on the start screen: "Yeah add a short tip".
 - 2026-12-27: Claude chose the exact wording and the line about saved decks. Sam saw pictures of the finished tip and approved it (chose "Approve and queue it").
 - 2026-12-27: Sam then asked for the tip to say it is for iPhones, so it does not confuse Android users. It now starts with `iPhone tip:`. Android phones never show it.
-- 2026-12-27: Sam tried slice 1 in Messenger and in Chrome and got stuck: "How to get to page on home screen? Tip doesn't really help much." So the steps now depend on the browser (slice 2, AC-5, AC-6). Sam has not yet approved the new wording; the pull request is not queued before that.
+- 2026-12-27: Sam tried slice 1 in Messenger and in Chrome and got stuck: "How to get to page on home screen? Tip doesn't really help much." So the steps now depend on the browser (slice 2, AC-5, AC-6). Sam saw pictures of the three tips and approved them (chose "Approve and queue it").
 
 ## Dependencies
 
