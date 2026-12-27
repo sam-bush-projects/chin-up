@@ -29,7 +29,7 @@ Reviewed 2026-12-27 by the main session. The spec came with the template copy, a
 
 | #   | State       | Branch                         | PR  |
 | --- | ----------- | ------------------------------ | --- |
-| 1   | in review   | `claude/project-thread-fx6g0b` |     |
+| 1   | in review   | `claude/project-thread-fx6g0b` | #42 |
 | 2   | not started |                                |     |
 | 3   | not started |                                |     |
 | 4   | not started |                                |     |

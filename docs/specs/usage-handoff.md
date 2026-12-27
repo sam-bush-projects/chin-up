@@ -99,6 +99,7 @@ Product-owner decisions, dated.
 
 - 2026-12-17: Sam approved the spec with every open question at its default.
 - 2026-12-27: Slice 1 takes the reminder's last sentence from the template, where Sam chose it on 2026-12-26 (`sam-bush-projects/ai-bootstrap` PR 114). It said "Do not commit or push unless the human asked", which contradicts `approval-rules`; it now points at `AGENTS.md` Boundaries. No criterion changed.
+- 2026-12-27: `usage-watch` is silent in a subagent, as in the template: a subagent can't hand off, and would use up the session's one warning.
 
 ## Dependencies
 
