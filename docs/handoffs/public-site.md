@@ -29,7 +29,9 @@ Reviewed 2026-12-27 by the main session.
 - `packages/web/wrangler.jsonc`: the top level stays the test Worker; `env.public` is the Worker `chin-up` at `chinup.samuelbush.me`.
 - `.github/workflows/publish.yml`: a `test` job on a push to `main`, and a `public` job on a run by hand, only when the ref is `main`. Setup as in `ci.yml`, a token check before the deploy, secrets only in the steps that need them, one concurrency group per site without cancelling.
 - Docs: `docs/setup.md` (both secrets, AC-6, AC-7), `packages/web/AGENTS.md`, the Architecture map in `AGENTS.md`.
-- Before the PR: `wrangler deploy --dry-run` for both, `pnpm test:e2e`, /security-review. From memory, so check in the docs: Wrangler's inherited keys and empty `--env`, and which config Vitest prefers.
+- Before the PR: `wrangler deploy --dry-run` for both, `pnpm test:e2e`, /security-review. Checked 2026-12-27 in Cloudflare's docs and with `--dry-run` on Wrangler 4.177.0: `name`, `compatibility_date`, `assets`, `routes`, `workers_dev` and `preview_urls` are inherited, so `env.public` overrides only `name` and `routes`. `--env=""` picks the top level, `--env=public` the public Worker. Vitest uses `vitest.config.ts` over `vite.config.ts`.
+- `wrangler` and `yaml` are installed. The public build is `vite build --mode public`; the test build has no mode. Both jobs run on the same steps: checkout, Node, corepack, install, build, token check, deploy.
+- The Cloudflare token needs Workers Scripts edit (account) and Workers Routes edit (`samuelbush.me` only). Not limited to one Worker: slice 3 creates the Worker `chin-up`.
 
 ### Slice 3
 
@@ -47,16 +49,16 @@ Docs only: Sam presses the button; record AC-6 and AC-7, close the spec, delete 
 
 | #   | State       | Branch                         | PR  |
 | --- | ----------- | ------------------------------ | --- |
-| 1   | in review   | `claude/project-thread-y1aon9` |     |
-| 2   | not started |                                |     |
+| 1   | merged      | `claude/project-thread-y1aon9` | #72 |
+| 2   | in review   | `claude/project-thread-crlewm` |     |
 | 3   | not started |                                |     |
 
 ## Next session
 
-Start line: `Build slice 2 of docs/specs/public-site.md`, in a new session from latest main.
+Start line: `Build slice 3 of docs/specs/public-site.md`, in a new session from latest main.
 
-Now: branch `claude/project-thread-y1aon9`, nothing uncommitted, last `pnpm check` passed, next action: queue slice 1's PR when its checks are green, then build slice 2.
+Now: branch `claude/project-thread-crlewm`, nothing uncommitted, last `pnpm check` passed, next action: Sam saves both Cloudflare secrets, then queue slice 2's PR when its checks are green.
 
-Read: this file, the spec, `packages/web/AGENTS.md`.
+Read: this file, the spec, `packages/web/AGENTS.md`, `docs/setup.md`.
 
-Lessons: `iphone-tip`'s rework (#71) merged first and is merged in here; its AC-3 test reads `index.html`, so keep both `apple-mobile-web-app-*` tags. `AGENTS.md` is 10 bytes under its cap, so slice 2 must trim something there before it adds `publish.yml` to the Architecture map.
+Lessons: the first merge after the secrets are set runs AC-6: read the `publish` run, then compare the live script file with that commit's build. `AGENTS.md` is 4 bytes under its cap. `publish.yml` has never run on GitHub before slice 2 merges.
