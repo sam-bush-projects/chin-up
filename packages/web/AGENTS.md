@@ -29,7 +29,7 @@ The Chin Up web app: static TypeScript built with Vite. Today: a tilt test page 
 ## Gotchas
 
 - The first `deviceorientation` event can have null angles. That is not a reading.
-- With rotation lock on the window stays upright, so `style.css` turns `#app` (`data-turn`). Inside it, `vh`, `vw` and `env(safe-area-inset-*)` still mean the phone's edges: use `--page-height` and the edge variables. happy-dom does no layout, so check CSS in a real browser.
+- With rotation lock on the window stays upright, so `style.css` turns `#app` (`data-turn`). Inside it, `vh`, `vw` and `env(safe-area-inset-*)` still mean the phone's edges: use `--page-height` and the edge variables. happy-dom does no layout, so check CSS with Playwright against `vite preview`; `page.clock` plays a 60-second round in an instant.
 - Real tilt needs HTTPS and a tap, so check it on phones at the test address.
 - Publishing: Claude uploads `dist` to the Worker `chin-up-test` (`chinup-test.samuelbush.me`) through the human's Cloudflare connection. The old page can be served for about 30 seconds after, so compare the live files with `dist`. Ask first if someone is testing there.
 - The round's ready screen only just fits a 568 x 320 px phone on its side. Check it there before adding a row.
