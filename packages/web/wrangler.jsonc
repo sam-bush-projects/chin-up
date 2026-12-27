@@ -1,0 +1,8 @@
+{
+  "name": "chin-up-test",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "./dist" },
+  "routes": [{ "pattern": "chinup-test.samuelbush.me", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+}

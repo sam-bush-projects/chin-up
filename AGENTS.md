@@ -6,8 +6,8 @@
 
 ## Status
 
-- **Exists:** no product code yet, only the harness, guardrails included.
-- **Planned:** the game, one spec at a time, starting with a tilt test on real phones.
+- **Exists:** `packages/web` (tilt test page) and the harness, guardrails included. The Architecture map says what is where.
+- **Planned:** the game, one spec at a time.
 
 ## Commands
 
@@ -34,7 +34,7 @@ pnpm pr:queue <n>  # queue: your own green PR; others when asked
 - `AGENTS.md`: project memory, the single source; `CLAUDE.md` only imports it. `docs/specs/` (`README.md`: workflow, index); `docs/handoffs/`, one per spec being built; `docs/briefs/`, from `grill-me`.
 - `docs/setup.md`: human setup ledger, with verify commands and pending live procedures. `docs/harness-plan.md`: layer plan, owner's decisions.
 - `docs/harness-bootstrap-prompt.md`: the template's brief; harness tests read it. `docs/testing.md`: test tiers. `docs/models.md`: agent models. `.claude/rules/`: detail loaded by each rule's `paths:`.
-- `packages/*` join `pnpm check` with no root config change. `harness` checks the harness config; `test-utils` is shared.
+- `packages/*` join `pnpm check` with no root config change. `web` is the game; `harness` checks the harness config; `test-utils` is shared.
 - PR conflicts: `scripts/pr-conflicts.mjs`, `scripts/conflict-autofix.mjs`, `.github/workflows/conflict-autofix.yml`. Template sync: `scripts/template-sync.mjs`, `.github/workflows/template-sync.yml` (daily), `docs/template-sync.md` (ledger).
 
 ## Dependency rules

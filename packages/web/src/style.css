@@ -1,0 +1,62 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+body {
+  font-family: system-ui, sans-serif;
+}
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+}
+#bar,
+#answers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#word {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  font-size: 18vmin;
+  font-weight: bold;
+}
+button {
+  font: inherit;
+  font-size: 1.25rem;
+  padding: 8px 24px;
+}
+#answers button {
+  flex: 1;
+  height: 25vh;
+  font-size: 2rem;
+}
+#app[data-flash="green"] {
+  animation: green 0.6s;
+}
+#app[data-flash="red"] {
+  animation: red 0.6s;
+}
+@keyframes green {
+  0%,
+  80% {
+    background: #2a9d3f;
+  }
+}
+@keyframes red {
+  0%,
+  80% {
+    background: #d62828;
+  }
+}
