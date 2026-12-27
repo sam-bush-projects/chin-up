@@ -43,6 +43,7 @@ A claude.ai subscription has a rolling 5-hour and a 7-day usage limit. When a se
 - `usage-watch.mjs` runs on `UserPromptSubmit` and `PostToolUse` (every tool). It reads `.claude/usage.json` and the `Usage handoff threshold` row from `AGENTS.md` Limits (percent, default 85 if the row is missing). For each window whose `resets_at` is in the future and whose `used_percentage` is at or over the threshold, it prints hook JSON with `additionalContext`:
   `usage-watch: 5-hour limit at 87% (resets 2026-12-17 22:00 UTC). Finish the current step, update the handoff (docs/handoffs/<slug>.md, Now: line), tell the human, and end the session. Commit and push only as AGENTS.md Boundaries allow.`
 - It warns once per session per window: it records `session_id` and the window's `resets_at` in `.claude/usage-warned.json` (git-ignored) and stays silent while both match. A new window (new `resets_at`) or a new session warns again.
+- In a subagent (the input has `agent_id`) it prints and records nothing: a subagent can't hand off, and would use up the session's one warning.
 - No file, an unreadable file, or all windows under the threshold: no output, exit 0. The hook fails open: it is a reminder, not a guard.
 - `AGENTS.md` Sessions: "Keep the handoff current: update its `Now:` line after every finished step. Hand off and end at the usage threshold (`usage-watch`), as after a compaction."
 - `checkHandoffs()` accepts `spec: none`: it then needs only a Next session section with a `Now:` line, and skips the slice checks.

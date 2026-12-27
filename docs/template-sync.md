@@ -35,3 +35,4 @@ Since: 2026-12-25
 | #128        | adapted | #41  | Slice 1 fix of `evidence-based-recommendations`. Code, tests and rule as in the template; own handoff state.                |
 | #111        | adapted | #42  | Slice 1 of `usage-handoff`. Hook, status line and tests as in the template; own handoff, other `AGENTS.md` lines shortened. |
 | #114        | ported  | #42  | In the same PR as #111, because it corrects the reminder that #111 adds.                                                    |
+| #112        | adapted | #43  | Slice 2 of `usage-handoff`. Code and tests as in the template; own handoff; the spec adds that subagents get no reminder.   |
