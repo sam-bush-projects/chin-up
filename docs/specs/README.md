@@ -76,7 +76,7 @@ Too small:
 | [guardrails](guardrails.md) | harness | root, harness | approved (AC-9 step 8, AC-14 pending after merge; AC-14 passed before merge) |
 | [harness-foundation](harness-foundation.md) | harness | root | implemented |
 | [hooks](hooks.md) | harness | root, harness | implemented |
-| [iphone-tip](iphone-tip.md) | product | web | draft |
+| [iphone-tip](iphone-tip.md) | product | web | approved (AC-4 pending after merge) |
 | [learning-loop](learning-loop.md) | harness | root, harness | implemented |
 | [mcp](mcp.md) | harness | root, harness | implemented |
 | [merge-main-before-push](merge-main-before-push.md) | harness | root, harness | approved (AC-5 pending after merge) |

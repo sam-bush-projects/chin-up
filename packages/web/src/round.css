@@ -10,6 +10,21 @@
   #app[data-screen="ready"] {
     gap: 8px;
   }
+  #tip {
+    display: none;
+  }
+}
+#tip {
+  max-width: 20em;
+  padding: 0 16px;
+  font-size: 0.875rem;
+  text-align: center;
+  text-wrap: balance;
+}
+#tip span {
+  display: block;
+  margin-top: 8px;
+  text-wrap: balance;
 }
 #score {
   text-align: center;
