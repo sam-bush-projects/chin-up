@@ -30,4 +30,4 @@ Since: 2026-12-25
 | #108        | adapted | #36  | Slice 1 of `commit-conventions`. Code and tests as in the template; own handoff, other `AGENTS.md` lines trimmed.          |
 | #109        | adapted | #37  | Slice 2 of `commit-conventions`. Workflow, ruleset file and tests as in the template; own ruleset id, setup rows, handoff. |
 | #110        | adapted | #38  | Docs only: the text of `pr-loop`, with our own date; handoff slice states.                                                 |
-| #126        | adapted |      | Only what was new here: times, reply ids and where a "go on" counts. Step 13 had the rest since #27.                       |
+| #126        | adapted | #39  | Only what was new here: times, reply ids and where a "go on" counts. Step 13 had the rest since #27.                       |
