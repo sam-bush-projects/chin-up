@@ -5,6 +5,15 @@ import { mountRound } from "./round-page.js";
 import { mountShared } from "./share-page.js";
 import { STARTER_DECKS } from "./starter-decks.js";
 
+/** Stores the game for offline play. A browser that can't or won't plays online, with no message. */
+async function storeForOffline(win: Window): Promise<void> {
+  try {
+    await win.navigator.serviceWorker.register("/sw.js");
+  } catch {
+    // No worker: no such feature, refused, or `vite dev`, which builds none.
+  }
+}
+
 /** Picks the page by address. */
 export function mountApp(root: HTMLElement, win: Window & typeof globalThis): void {
   const query = new URLSearchParams(win.location.search);
@@ -28,4 +37,5 @@ export function mountApp(root: HTMLElement, win: Window & typeof globalThis): vo
   } else {
     mountDecks(root, win);
   }
+  void storeForOffline(win);
 }
