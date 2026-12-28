@@ -18,7 +18,7 @@ export function mountPrivacy(root: HTMLElement): void {
     part("Tilt", " is read on your phone during a round. It is never sent anywhere."),
     part(
       "Visits",
-      " to the deck list are counted with Cloudflare Web Analytics. It tells us the country, the type of device, the browser and system, the site you came from, and how fast the page loaded. It uses no cookies, and Cloudflare says it doesn't store your IP address with the counts.",
+      " to the deck list are counted with Cloudflare Web Analytics. It tells us the country, the type of device, the browser and system, the site you came from, how fast the page loaded and answered your taps, which part of it was largest or moved, and how much memory it used. It uses no cookies, and Cloudflare says it doesn't store your IP address with the counts.",
     ),
     part(
       "Hosting",
