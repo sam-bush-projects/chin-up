@@ -40,7 +40,7 @@ The Chin Up web app: static TypeScript built with Vite. Today: a round played by
 - `docs/specs/share-deck.md`: `test/deck-link.test.ts`, `test/share-page.test.ts`. AC-5 is live (`docs/setup.md`).
 - `docs/specs/public-site.md`: `test/public-site.test.ts`, `test/publish-config.test.ts`. AC-6 and AC-7 were live checks, with results in the spec.
 - `docs/specs/offline.md`: `test/offline.test.ts`, which builds the site four times and runs the built `sw.js`. AC-6 and AC-7 were live checks, with results in the spec.
-- `docs/specs/look.md`: `test/word-size.test.ts`, `test/look.test.ts`. AC-6 was a live check, with results in the spec. AC-4 and AC-9 are live (`docs/setup.md`).
+- `docs/specs/look.md`: `test/word-size.test.ts`, `test/look.test.ts`. AC-6 and AC-9 were live checks, with results in the spec. AC-4 is live (`docs/setup.md`).
 - `docs/specs/visit-counts.md`: `test/visit-counts.test.ts`, which builds the site twice. AC-5 is a live check, with results in the spec. AC-6 is live (`docs/setup.md`).
 
 ## Gotchas

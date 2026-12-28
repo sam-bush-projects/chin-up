@@ -132,7 +132,7 @@ A spec stays `approved (… pending after merge)` until these are recorded in it
 | usage-handoff          | AC-6        | Trusted local Pro or Max session, after merge; `check` fails at 1: restore                       | pending                                             |
 | share-deck             | AC-5        | Slice 1 published at chinup-test.samuelbush.me/?decks; two phones                                | done 2026-12-27                                     |
 | look                   | AC-4        | `Penguin` (/?round) and `Riding a roller coaster` (/?round&deck=act-it-out), 10 feet away        | pending                                             |
-| look                   | AC-9        | Public site published; iPhone, Android, a texted link; icon opens the decks, a round tilts       | pending                                             |
+| look                   | AC-9        | Public site published; iPhone, Android, a texted link; icon opens the decks, a round tilts       | done 2026-12-28                                     |
 | public-site            | AC-6        | The secrets above; `curl -sI https://chinup-test.samuelbush.me` and its script file, after merge | done 2026-12-27                                     |
 | public-site            | AC-7        | A human runs `publish` on `main`; an iPhone and an Android phone                                 | done 2026-12-28                                     |
 | offline                | AC-7        | Slice 2 published at chinup-test.samuelbush.me; two phones in airplane mode, and the iPhone icon | done 2026-12-28                                     |

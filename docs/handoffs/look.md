@@ -50,18 +50,18 @@ Reviewed 2026-12-27 by the main session.
 
 ## Slices
 
-| #   | State     | Branch                         | PR  |
-| --- | --------- | ------------------------------ | --- |
-| 1   | merged    | `claude/project-thread-f4liqb` | 76  |
-| 2   | merged    | `claude/project-thread-f96aup` | 78  |
-| 3   | in review | `claude/project-thread-hklrvt` |     |
+| #   | State  | Branch                         | PR  |
+| --- | ------ | ------------------------------ | --- |
+| 1   | merged | `claude/project-thread-f4liqb` | 76  |
+| 2   | merged | `claude/project-thread-f96aup` | 78  |
+| 3   | merged | `claude/project-thread-hklrvt` | 79  |
 
 ## Next session
 
-Start line: `Record AC-4 and AC-9 of docs/specs/look.md`, in a new session from latest main, once Sam has run them.
+Start line: `Record AC-4 of docs/specs/look.md`, in a new session from latest main, once Sam has run it.
 
-Now: branch `claude/project-thread-hklrvt`, nothing uncommitted, last `pnpm check` passed, next action: queue slice 3's PR when its checks are green. No slice is left to build.
+Now: all slices are merged and AC-9 passed, nothing uncommitted, last `pnpm check` passed, next action: Sam runs AC-4, reading words from 10 feet away.
 
-Read: this file, the spec, and the `look` rows in `docs/setup.md`. AC-9 waits for slice 3 of `public-site`, which publishes the site that the link picture's address is on. When both pass, set the spec to `implemented` and delete this file.
+Read: this file, the spec, and the `look` rows in `docs/setup.md`. When AC-4 passes, set the spec to `implemented` and delete this file.
 
 Lessons: `data-long` has no effect on the page now, but two `my-decks` tests read it. In Playwright, `page.clock` and a wait for `#word` before `runFor` keep a round's screenshots steady; replace `navigator.clipboard` with a stub to see both share messages.
