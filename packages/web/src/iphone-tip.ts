@@ -1,6 +1,7 @@
 /** Tells an iPhone player how to lose the address bar: Safari only lets videos go full screen. */
 import { loadDecks } from "./deck-store.js";
 import { el } from "./el.js";
+import { fromHomeScreen } from "./home-screen.js";
 
 /** The words with the Share icon in front of one, which `round.css` draws. */
 function withShare(after: string): (string | HTMLElement)[] {
@@ -27,8 +28,7 @@ function steps(userAgent: string): (string | HTMLElement)[] {
 export function iphoneTip(win: Window): HTMLElement | null {
   // An iPad has full screen.
   if (!/iPhone|iPod/.test(win.navigator.userAgent)) return null;
-  const { standalone } = win.navigator as Navigator & { standalone?: boolean };
-  if (standalone === true || win.matchMedia?.("(display-mode: standalone)").matches) return null;
+  if (fromHomeScreen(win)) return null;
   const tip = el("p", "tip", ...steps(win.navigator.userAgent));
   // The Home Screen app has its own storage.
   if (loadDecks(win)?.length) {
