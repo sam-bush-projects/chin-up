@@ -12,7 +12,7 @@ The Chin Up web app: static TypeScript built with Vite. Today: a round played by
 - `src/tilt.ts`: facing angle and correct/pass detector, no DOM.
 - `src/permission.ts`: tilt permission, listener and status text.
 - `src/word-direction.ts`: which way the page turns in an upright window, no DOM.
-- `src/full-screen.ts`: hides the browser's address bar, where allowed. Call it inside a tap, after the tilt permission. It does nothing in the Home Screen app, and returns whether the tap is taking the page into full screen: a round then counts down from 6, not 3, to outlast Chrome's notice.
+- `src/full-screen.ts`: hides the browser's address bar, where allowed. Call it inside a tap, after the tilt permission. It does nothing in the Home Screen app, so Chrome's full-screen notice never shows there.
 - `src/home-screen.ts`: was the page opened from its Home Screen icon?
 - `src/iphone-tip.ts`: the ready screen's Home Screen tip, on an iPhone only, with the steps for the browser it is in.
 - `src/page.ts`: the tilt test page. `src/app.ts` picks the page by address (no `?round`, `?tilt`, `?privacy` or `#…` opens the deck list); `src/main.ts` only calls it. `/?round` plays the Animals deck. `/?round&deck=<id>` plays a starter deck or a saved one; an unknown id shows the list.

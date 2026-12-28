@@ -40,8 +40,8 @@ The tilt test proves the controls, but there is no game yet. A group needs to pl
 - If the page is hidden (a call, a locked screen), the clock stops. Coming back shows Resume, which runs the countdown again on the same word.
 - The phone is asked to keep its screen on during a round. If it can't, the round still works.
 - **Full screen:** the tap on Start also asks for full screen, after the tilt permission, as in `tilt-test`. If the browser has no full screen for pages (iPhone) or refuses it, the round plays as before and shows no error. The taps on Resume and Play again ask again, because a call or a swipe can take the phone out of full screen. The page never goes back by itself.
-- **Chrome's full-screen notice:** on Android, Chrome covers part of the page with `Drag from top…` for a few seconds each time a page enters full screen. A page can't turn it off. So a tap that takes the page from the browser into full screen gets a 6-second countdown instead of 3. The countdown stays 3 seconds when the page is already full screen, when the browser has no full screen, and when it refuses before the countdown begins. A refusal after that leaves the longer countdown.
-- **Home Screen app:** opened from its Home Screen icon the page has no address bar, so it never asks for full screen, and every countdown is 3 seconds.
+- **Chrome's full-screen notice:** on Android, Chrome covers part of the page with `Drag from top…` each time a page enters full screen, for more than 6 seconds on Sam's phone. A page can't turn it off, and it covers the first words. The countdown stays 3 seconds all the same.
+- **Home Screen app:** opened from its Home Screen icon the page has no address bar, so it never asks for full screen, and the notice never shows.
 - The score screen shows the number correct and every word seen, marked correct or passed. A word still showing when time ran out is listed as `Time ran out`. Play again starts a new round with the same settings.
 
 ## Acceptance criteria
@@ -58,9 +58,9 @@ The tilt test proves the controls, but there is no game yet. A group needs to pl
 - **AC-10 (live procedure):** Given the test address, when Sam plays one full round by tilt and one by buttons on an iPhone and an Android phone, then each score matches what was played. — results recorded below.
 - **AC-11:** Given an upright window, when the countdown, word and score screens show, then the page is turned sideways; when the ready screen shows, then it is not turned. — `packages/web/test/round-page.test.ts`
 - **AC-12:** Given a browser with full screen, when Start is tapped, then full screen is asked for once, during the tap and after the tilt permission; when Resume or Play again is tapped, then it is asked for once more during that tap; given a browser that refuses it or has none, then the round plays normally and shows no error. — `packages/web/test/round-tilt.test.ts`
-- **AC-13:** Given a browser with full screen and a page that is not in it, when Start, Resume or Play again is tapped, then the countdown runs from 6 and the word shows after 6 seconds; given a page already in full screen, a browser with none, or one that refuses before the countdown begins, then it runs from 3 and the word shows after 3 seconds. — `packages/web/test/round-notice.test.ts`
+- **AC-13:** Given any browser, whether full screen is granted, refused, already on or missing, when Start, Resume or Play again is tapped, then the countdown runs from 3 and the word shows after 3 seconds. — `packages/web/test/round-notice.test.ts`
 - **AC-14:** Given the game opened from its Home Screen icon, when Start, Resume or Play again is tapped, then full screen is never asked for and each countdown is 3 seconds. — `packages/web/test/round-notice.test.ts`
-- **AC-15 (live procedure):** Given the test address on Sam's Android phone, when a round starts in Chrome, then Chrome's notice is gone before the first word shows; when a round starts from the Home Screen icon, then no notice shows. — results recorded below.
+- **AC-15 (live procedure):** Given the test address on Sam's Android phone, when a round starts in Chrome or from the Home Screen icon, then the countdown runs from 3; from the icon, no notice shows. — results recorded below.
 
 ## Slices
 
@@ -70,7 +70,8 @@ The tilt test proves the controls, but there is no game yet. A group needs to pl
 | 2   | AC-5, AC-6, AC-7, AC-10, AC-11 | The round played by tilt on a real phone, surviving interruptions and a sleeping screen. | 240             |
 | 3   | AC-8, AC-9                     | Timer and pass settings.                                                                 | 180             |
 | 4   | AC-12                          | The browser's address bar is hidden during a round, where the browser allows it.         | 80              |
-| 5   | AC-13, AC-14, AC-15            | Chrome's full-screen notice no longer covers the first word.                             | 90              |
+| 5   | AC-14, AC-15                   | The Home Screen app never shows Chrome's full-screen notice.                             | 90              |
+| 6   | AC-13                          | Every countdown is 3 seconds again.                                                      | 60              |
 
 ## Open questions
 
@@ -99,10 +100,10 @@ Each has a default answer that applies if nobody answers.
 
 - **How long is the countdown when the page enters full screen?** → default: A.
 
-  | Option                         | Basis    | Evidence                                                                                                                                           | Source |
-  | ------------------------------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-  | **A. 6 seconds (recommended)** | judgment | Sam's screenshot shows the notice outlasting the 3-second countdown. No published length was found, so 6 is a guess to check on the phone (AC-15). |        |
-  | B. 4 or 5 seconds              | judgment | Less waiting, but a higher chance that the notice still covers the word.                                                                           |        |
+  | Option                                        | Basis    | Evidence                                                                                                    | Source |
+  | --------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------- | ------ |
+  | **A. 3 seconds, as everywhere (recommended)** | judgment | Sam's choice. The notice lasts over 6 seconds on Sam's phone, so it still covers the first words in Chrome. |        |
+  | B. 6 seconds                                  | judgment | Built in slice 5 to outlast the notice, then taken out: it was too short to outlast the notice.             |        |
 
 ## Decisions
 
@@ -113,6 +114,8 @@ Product-owner decisions, dated.
 - 2026-12-27: Sam said "queue all when ready", so Claude now queues the game's pull requests once their checks pass. This replaces deciding each merge.
 - 2026-12-27: after trying the tilt page on Android, Sam approved going full screen on Start, on the test page and in rounds (slice 4, AC-12). Sam then chose to ask again on Resume and Play again.
 - 2026-12-27: Sam's screenshot from Android showed Chrome's notice over the first word. Asked how to handle it, Sam chose "Wait it out, and skip it in the app" (slice 5, AC-13 to AC-15).
+- 2026-12-27: with the 6-second countdown published, Sam's phone still counted from 3, and Sam said "Countdown starts from 3 but I want to keep it that way". So every countdown is 3 seconds (slice 6, which changes AC-13 and AC-15). The Home Screen app still skips full screen.
+- 2026-12-27: Sam said the notice lasts more than 6 seconds. Asked whether to stop going full screen in Chrome instead, Sam chose "Keep full screen and the pop-up".
 
 ## Dependencies
 

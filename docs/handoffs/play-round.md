@@ -4,7 +4,7 @@ spec: docs/specs/play-round.md
 
 # play-round: handoff
 
-Slices 1 to 4 are done. This file covers slice 5.
+Slices 1 to 4 are done. This file covers slices 5 and 6.
 
 ## Plan
 
@@ -19,6 +19,12 @@ Slice 5. Reviewed 2026-12-27 by the main session.
 - Existing tests stay unchanged and pass.
 - Five source files, one more than the size sign allows. It stays one slice: `iphone-tip.ts` changes only to share the Home Screen check.
 
+Slice 6. Reviewed 2026-12-27 by the main session.
+
+- Sam wants every countdown to start from 3, so the longer one of slice 5 goes. The Home Screen app still skips full screen.
+- AC-13: the same test file, now expecting 3 seconds in every case.
+- `src/round.ts` and `src/round-page.ts` go back to what they were before slice 5. `src/full-screen.ts` keeps the Home Screen check and returns nothing again.
+
 ## Slices
 
 | #   | State     | Branch                         | PR  |
@@ -27,14 +33,15 @@ Slice 5. Reviewed 2026-12-27 by the main session.
 | 2   | merged    | `claude/project-thread-9jx6x5` | #52 |
 | 3   | merged    | `claude/project-thread-e9gsgo` | #54 |
 | 4   | merged    | `claude/project-thread-9jx6x5` | #55 |
-| 5   | in review | `claude/project-thread-f4liqb` |     |
+| 5   | merged    | `claude/project-thread-f4liqb` | #82 |
+| 6   | in review | `claude/project-thread-f4liqb` |     |
 
 ## Next session
 
-Start line: none; slice 5 is the last.
+Start line: none; slice 6 is the last.
 
-Now: branch `claude/project-thread-f4liqb`, uncommitted: the slice, until its commit; last `pnpm check` passed, next action: commit, open the PR and queue it when its checks are green, then AC-15 on Sam's phone.
+Now: branch `claude/project-thread-f4liqb`, slice 6 built and `pnpm check` passed, next action: queue its PR when its checks are green, then AC-15 on Sam's phone.
 
 Read: this file and the spec.
 
-Lessons: Chrome publishes no length for its notice. If AC-15 fails, change the 6 seconds in the spec, the tests, `round-page.ts` and `packages/web/AGENTS.md`.
+Lessons: Chrome's notice lasts over 6 seconds on Sam's phone, and a page can't turn it off. A longer countdown was tried and taken out: don't bring it back without Sam's ask.

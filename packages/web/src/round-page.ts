@@ -10,9 +10,6 @@ import { createDirection } from "./word-direction.js";
 import { createWordFit } from "./word-fit.js";
 
 const TICK_MS = 100;
-// Chrome on Android covers the page with a notice as it enters full screen, so wait
-// longer. `undefined` keeps the round's usual countdown.
-const countdown = (entering: () => boolean) => (entering() ? 6000 : undefined);
 const MARKS: Record<Mark, string> = { correct: "Correct", pass: "Passed", time: "Time ran out" };
 
 /** One round: ready, countdown, words, pause and score. */
@@ -72,8 +69,8 @@ export function mountRound(
       const resume = el("button", "resume", "Resume");
       resume.addEventListener("click", () => {
         wakeLock.on();
-        const entering = goFullScreen(win);
-        round.resume(performance.now(), countdown(entering));
+        goFullScreen(win);
+        round.resume(performance.now());
         show("countdown", ...play);
         tick();
       });
@@ -86,7 +83,8 @@ export function mountRound(
       const again = el("button", "again", "Play again");
       again.addEventListener("click", () => {
         wakeLock.on();
-        begin(goFullScreen(win));
+        goFullScreen(win);
+        begin();
       });
       show(
         "score",
@@ -108,10 +106,9 @@ export function mountRound(
     timer = win.setTimeout(tick, TICK_MS);
   };
 
-  const begin = (entering: () => boolean) => {
+  const begin = () => {
     const { seconds, passes } = settings;
-    const now = performance.now();
-    round = createRound(deck, seconds, now, random, passes, countdown(entering));
+    round = createRound(deck, seconds, performance.now(), random, passes);
     if (win.document.hidden) round.pause(performance.now());
     show("countdown", ...play);
     tick();
@@ -152,9 +149,8 @@ export function mountRound(
     // All ask inside the tap, so await nothing before them. Tilt first: full screen would lose its tap.
     const tilting = startTilt(win, (text) => (status.textContent = text), reading);
     wakeLock.on();
-    const entering = goFullScreen(win);
-    // A refusal that beats the permission answer still shortens the countdown.
-    void tilting.then(() => begin(entering));
+    goFullScreen(win);
+    void tilting.then(begin);
   });
 
   const select = (id: string, choices: readonly number[], name: (choice: number) => string) => {

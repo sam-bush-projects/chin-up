@@ -16,7 +16,6 @@ type Phone = {
   standalone?: boolean;
   /** The one `display-mode` that matches. */
   displayMode?: "browser" | "standalone" | "fullscreen";
-  requestPermission?: () => Promise<string>;
 };
 
 function mount({
@@ -24,9 +23,8 @@ function mount({
   inFullScreen = false,
   standalone = false,
   displayMode = "browser",
-  requestPermission,
 }: Phone) {
-  const fake = fakeWindow(requestPermission);
+  const fake = fakeWindow();
   const documentElement = requestFullscreen ? { requestFullscreen } : {};
   Object.assign(fake.win.document, {
     documentElement,
@@ -49,8 +47,7 @@ type Page = ReturnType<typeof mount>;
 async function tap({ el, hide, show }: Page, button: (typeof TAPS)[number]) {
   el("start").click();
   if (button === "Resume") {
-    // Long enough for either countdown.
-    await wait(6100);
+    await wait(3100);
     hide();
     show();
     el("resume").click();
@@ -78,76 +75,36 @@ describe("play-round", () => {
   beforeEach(() => void vi.useFakeTimers());
   afterEach(() => void vi.useRealTimers());
 
-  it.each(TAPS)("AC-13: %s taking the page into full screen counts down from 6", async (button) => {
-    const page = mount({ requestFullscreen: vi.fn(granted) });
-    await tap(page, button);
-    await countsDownFrom(page, 6);
-  });
-
-  it.each(TAPS)("AC-13: %s in a page already in full screen counts down from 3", async (button) => {
-    const page = mount({ requestFullscreen: vi.fn(granted), inFullScreen: true });
-    await tap(page, button);
-    await countsDownFrom(page, 3);
-  });
-
-  it.each(TAPS)("AC-13: %s in a browser with no full screen counts down from 3", async (button) => {
-    const page = mount({});
-    await tap(page, button);
-    await countsDownFrom(page, 3);
-  });
-
-  it.each(TAPS)("AC-13: %s with full screen refused at once counts down from 3", async (button) => {
-    const requestFullscreen = vi.fn((): Promise<void> => {
-      throw new TypeError("refused");
-    });
+  it.each(TAPS)("AC-13: %s taking the page into full screen counts down from 3", async (button) => {
+    const requestFullscreen = vi.fn(granted);
     const page = mount({ requestFullscreen });
     await tap(page, button);
-    expect(requestFullscreen).toHaveBeenCalled();
+    expect(requestFullscreen).toHaveBeenCalledTimes(button === "Start" ? 1 : 2);
     await countsDownFrom(page, 3);
   });
 
-  it("AC-13: a refusal that arrives before the countdown begins leaves it at 3", async () => {
-    let grant!: (answer: string) => void;
-    const page = mount({
-      requestFullscreen: () => Promise.reject(new TypeError("refused")),
-      requestPermission: () => new Promise<string>((resolve) => (grant = resolve)),
-    });
-    page.el("start").click();
-    await wait(1000);
-    expect(page.root.dataset.screen).toBe("ready");
-    grant("granted");
-    await wait(0);
+  it.each([
+    ["in full screen already", { requestFullscreen: granted, inFullScreen: true }],
+    ["in a browser with no full screen", {}],
+    [
+      "with full screen refused",
+      { requestFullscreen: () => Promise.reject(new TypeError("refused")) },
+    ],
+    [
+      "with a full screen request that is never answered",
+      { requestFullscreen: () => new Promise<void>(() => {}) },
+    ],
+  ])("AC-13: Start %s counts down from 3", async (_, phone) => {
+    const page = mount(phone);
+    await tap(page, "Start");
     await countsDownFrom(page, 3);
   });
 
-  it("AC-13: a refusal that arrives after the countdown begins leaves it at 6", async () => {
-    let refuse!: (reason: Error) => void;
-    const page = mount({
-      requestFullscreen: () => new Promise<void>((_, reject) => (refuse = reject)),
-    });
-    page.el("start").click();
-    await wait(0);
-    expect(page.el("word").textContent).toBe("6");
-    refuse(new TypeError("refused"));
-    await wait(5900);
-    expect(page.root.dataset.screen).toBe("countdown");
-    await wait(100);
-    expect(page.root.dataset.screen).toBe("word");
-  });
-
-  it("AC-13: a browser that never answers the full screen request does not hang the round", async () => {
-    const page = mount({ requestFullscreen: () => new Promise<void>(() => {}) });
-    page.el("start").click();
-    await wait(0);
-    await countsDownFrom(page, 6);
-  });
-
-  it("AC-13: a browser page whose display mode is fullscreen is not taken for the app", async () => {
+  it("AC-14: a browser page whose display mode is fullscreen is not taken for the app", async () => {
     const requestFullscreen = vi.fn(granted);
     const page = mount({ requestFullscreen, displayMode: "fullscreen" });
     await tap(page, "Start");
     expect(requestFullscreen).toHaveBeenCalledTimes(1);
-    await countsDownFrom(page, 6);
   });
 
   describe.each([
