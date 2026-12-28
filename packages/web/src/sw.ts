@@ -1,10 +1,10 @@
 // The service worker: stores the game on the first visit and answers from the store after that.
-import { answer, isOwnRead, removeOthers, store, type Version } from "./offline-store.js";
+import { answer, isOwnRead, removeOld, restore, store, type Version } from "./offline-store.js";
 
 interface Waiting {
   waitUntil(work: Promise<unknown>): void;
 }
-interface Asking {
+interface Asking extends Waiting {
   request: Request;
   respondWith(response: Promise<Response>): void;
 }
@@ -27,10 +27,11 @@ worker.addEventListener("install", (event) => {
 });
 
 worker.addEventListener("activate", (event) => {
-  event.waitUntil(removeOthers(worker.VERSION, worker.caches));
+  event.waitUntil(removeOld(worker.VERSION, worker.caches));
 });
 
 worker.addEventListener("fetch", (event) => {
   if (!isOwnRead(event.request, worker.location.origin)) return;
   event.respondWith(answer(worker.VERSION, event.request, worker.caches, download));
+  event.waitUntil(restore(worker.VERSION, event.request, worker.caches, download));
 });

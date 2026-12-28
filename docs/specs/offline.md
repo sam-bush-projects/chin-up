@@ -89,4 +89,5 @@ Product-owner decisions, dated.
 
 ## Live procedure results
 
-Not run yet.
+- 2026-12-28, AC-6, `vite preview` with Playwright (Chromium), three builds with a different script each: pass. After one visit, with the server stopped and the network off, a round played from the deck list to its score, in Archivo; `/?decks`, `/?tilt`, `/?round&deck=food` and a damaged shared link opened too. When the second build replaced the first, the second page opened with a connection was the new one, and the page still open got its own script offline. After the third build, the first was deleted. With the stored files cleared and the worker kept, one visit stored them again. No page errors. Not checked in Safari.
+- AC-7: not run yet.
