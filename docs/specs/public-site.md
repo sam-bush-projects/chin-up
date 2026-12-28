@@ -93,12 +93,13 @@ Product-owner decisions, dated.
 
 - 2026-12-27: spec approved by Sam (chose "Approve it"), with the default for each open question above. The card named the deck list as the first page, merges updating the test site, and the public site changing only by the button.
 - 2026-12-27: AC-8 added, approved by Sam (answered "yes" to adding a test that a failed build or missing token leaves the site unchanged). It tests the Behaviour line that was already there.
+- 2026-12-28: Sam asked for the fix that lets only `main` use the Cloudflare secrets ("do the fix"). Both `publish` jobs use the GitHub environment `cloudflare`, and AC-5's test checks it. The environment itself is a human step in `docs/setup.md`.
 
 ## Dependencies
 
 - `play-round`, `my-decks` and `share-deck`, all implemented.
 - `iphone-tip` is being reworked and also touches `index.html`. Merge whichever is second on top of the first.
-- Human steps, before slice 2 can publish: make a Cloudflare API token limited to this account and `samuelbush.me`, then store it with `gh secret set CLOUDFLARE_API_TOKEN -R sam-bush-projects/chin-up`, and the account id with `gh secret set CLOUDFLARE_ACCOUNT_ID -R sam-bush-projects/chin-up`. Slice 2 adds both to `docs/setup.md`.
+- Human steps, before slice 2 can publish: make a Cloudflare API token limited to this account and `samuelbush.me`, then store it with `gh secret set CLOUDFLARE_API_TOKEN -R sam-bush-projects/chin-up`, and the account id with `gh secret set CLOUDFLARE_ACCOUNT_ID -R sam-bush-projects/chin-up`. Slice 2 adds both to `docs/setup.md`. Since 2026-12-28 they move to the `cloudflare` environment: follow `docs/setup.md`.
 
 ## Live procedure results
 

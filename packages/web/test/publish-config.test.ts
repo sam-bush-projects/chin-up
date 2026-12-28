@@ -183,7 +183,15 @@ describe("public-site", () => {
       const { steps, ...job } = publish().jobs[id] ?? { steps: [] };
       expect(job.if).toBe(condition);
       // No job-level env, defaults, needs or continue-on-error.
-      expect(Object.keys(job).sort()).toEqual(["concurrency", "if", "runs-on", "timeout-minutes"]);
+      expect(Object.keys(job).sort()).toEqual([
+        "concurrency",
+        "environment",
+        "if",
+        "runs-on",
+        "timeout-minutes",
+      ]);
+      // The environment that only main may use holds the Cloudflare secrets.
+      expect(job.environment).toBe("cloudflare");
 
       // Every step, in order. The exact objects leave no room for an `if`, a
       // `continue-on-error`, a checkout `ref`, or a secret in another step.

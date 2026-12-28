@@ -1,6 +1,8 @@
 # Publishes packages/web to Cloudflare (docs/specs/public-site.md).
 # A merge to main publishes the test site. The public site changes only when a
 # human runs this workflow by hand on main.
+# Both jobs use the `cloudflare` environment, so that its secrets can be limited
+# to main. The limit is a GitHub setting (docs/setup.md).
 name: publish
 
 on:
@@ -16,6 +18,7 @@ jobs:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    environment: cloudflare
     concurrency:
       group: publish-test
       cancel-in-progress: false
@@ -58,6 +61,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    environment: cloudflare
     concurrency:
       group: publish-public
       cancel-in-progress: false
