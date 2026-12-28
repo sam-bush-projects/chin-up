@@ -83,7 +83,7 @@ describe("play-round", () => {
     await countsDownFrom(page, 3);
   });
 
-  it.each([
+  describe.each([
     ["in full screen already", { requestFullscreen: granted, inFullScreen: true }],
     ["in a browser with no full screen", {}],
     [
@@ -94,10 +94,12 @@ describe("play-round", () => {
       "with a full screen request that is never answered",
       { requestFullscreen: () => new Promise<void>(() => {}) },
     ],
-  ])("AC-13: Start %s counts down from 3", async (_, phone) => {
-    const page = mount(phone);
-    await tap(page, "Start");
-    await countsDownFrom(page, 3);
+  ])("%s", (_, phone) => {
+    it.each(TAPS)("AC-13: %s counts down from 3", async (button) => {
+      const page = mount(phone);
+      await tap(page, button);
+      await countsDownFrom(page, 3);
+    });
   });
 
   it("AC-14: a browser page whose display mode is fullscreen is not taken for the app", async () => {
