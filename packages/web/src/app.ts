@@ -1,9 +1,11 @@
 import { loadDecks } from "./deck-store.js";
 import { mountDecks } from "./decks-page.js";
 import { mountPage } from "./page.js";
+import { mountPrivacy } from "./privacy-page.js";
 import { mountRound } from "./round-page.js";
 import { mountShared } from "./share-page.js";
 import { STARTER_DECKS } from "./starter-decks.js";
+import { countVisit } from "./visits.js";
 
 /** Stores the game for offline play. A browser that can't or won't plays online, with no message. */
 async function storeForOffline(win: Window): Promise<void> {
@@ -34,8 +36,12 @@ export function mountApp(root: HTMLElement, win: Window & typeof globalThis): vo
     else mountDecks(root, win);
   } else if (query.has("tilt")) {
     mountPage(root, win);
+  } else if (query.has("privacy")) {
+    mountPrivacy(root);
   } else {
     mountDecks(root, win);
+    // Only the public site's deck list is counted, and only when the page opens on it.
+    if (import.meta.env.MODE === "public") countVisit();
   }
   void storeForOffline(win);
 }

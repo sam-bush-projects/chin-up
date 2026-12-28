@@ -102,6 +102,8 @@ export function mountDecks(root: HTMLElement, win: Window, justSaved?: Saved): v
         (yes) => (warning.textContent = yes ? "" : WARNING),
       );
     }
+    const privacy = el("a", "privacy", "Privacy");
+    privacy.setAttribute("href", "?privacy");
     show(
       "decks",
       el("h1", "", "Chin ", el("b", "", "Up")),
@@ -110,6 +112,7 @@ export function mountDecks(root: HTMLElement, win: Window, justSaved?: Saved): v
       create,
       ...(justSaved ? [backup(justSaved.deck)] : []),
       el("ul", "decks", ...(decks ?? []).map(saved), ...STARTER_DECKS.map(starter)),
+      privacy,
     );
   };
 

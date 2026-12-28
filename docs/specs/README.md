@@ -102,3 +102,4 @@ Too small:
 | [tilt-test](tilt-test.md) | product | web | implemented |
 | [usage-handoff](usage-handoff.md) | harness | root, harness | approved (AC-6 pending after merge) |
 | [vertical-slices](vertical-slices.md) | harness | root, harness | implemented (AC-12 failed: slice 1 over budget) |
+| [visit-counts](visit-counts.md) | product | web | approved (AC-6 pending after merge) |
