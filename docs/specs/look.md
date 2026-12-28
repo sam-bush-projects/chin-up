@@ -1,5 +1,5 @@
 ---
-status: approved # draft | approved | implemented | superseded
+status: implemented # draft | approved | implemented | superseded
 phase: product
 packages: [web]
 evidence-date: 2026-12-27
@@ -98,4 +98,4 @@ Product-owner decisions, dated.
 
 - 2026-12-27, AC-6, `vite preview` on slice 2 with Playwright (Chromium) at 390 x 844, 844 x 390 and 568 x 320 px: pass. Opened: deck list (with a saved deck, a 40-character name, the backup button, and a share link copied and not copied), editor (empty, filled, refused), shared deck, damaged link, ready (short and 40-character names, with and without the iPhone tip), countdown, word, paused and a score of 24 answers. A script found no text or button cut off, outside the page or over another, except lists that scroll. Not checked in Safari.
 - 2026-12-28 (UTC), AC-9, the public site at `7749dc7` (the merge commit of #83), on an iPhone and an Android phone: pass. Sam was given the steps: play a round by tilt, add the game to the Home Screen and play from the icon, then text the link and look for the picture and the name Chin Up. Sam answered that list with "All tests worked", so the link picture rests on that one sentence. The steps were not reported one by one. Earlier the same evening Sam was asked to add the icon again from the test site and said "yes it worked for both".
-- AC-4: not run yet.
+- 2026-12-28 (UTC), AC-4: pass. Asked to have someone read the words from about 10 feet away, Sam said "Yes can read from 10 feet". Sam did not say which phone or which words.
