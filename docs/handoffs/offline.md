@@ -30,7 +30,9 @@ Reviewed 2026-12-27 by the main session.
 ### Slice 2
 
 - Tests: AC-4, with two more builds whose script changes. A then B: `/` is B's, and A's hashed script still answers offline. After C, A is gone and B's still answers. A, B, then A again keeps B. A half-stored leftover is never kept in place of the real one before.
-- `src/offline-store.ts`: keep the own version and the newest other complete one; look in the own cache, then the one before, then the network. Store `/` last, so a cache with `/` is complete. Cache order is creation order: delete and recreate a cache that exists under the same name.
+- `src/offline-store.ts`, `store`: download every file first, then delete any cache of the same name, then put, with `/` last. So a cache with `/` is complete, cache order is creation order, and a failed download touches nothing. A failed put still deletes that cache.
+- `removeOthers` becomes: keep the own version and the newest other complete one. `answer`: look in the own cache, then in any other (a hashed file is the same in each), then the network.
+- Cleared files, the question from PR 80: the spec says one visit with a connection stores them again, but files are stored only at install. So when `/` is asked for and the own cache has no `/`, store the version again in the background (`waitUntil`), without delaying or failing the answer. Test under AC-2: caches emptied, worker kept, one visit online, then offline works; and the same visit offline, or with a newer site, fails nothing.
 - Then AC-6 with a throwaway Playwright script, results in the spec; the index row becomes `approved (AC-7 pending after merge)`.
 
 ### Answers to the plan's questions
@@ -42,22 +44,21 @@ Reviewed 2026-12-27 by the main session.
 
 ## Slices
 
-| #   | State       | Branch                         | PR  |
-| --- | ----------- | ------------------------------ | --- |
-| 1   | in review   | `claude/project-thread-gupw3y` |     |
-| 2   | not started |                                |     |
+| #   | State     | Branch                         | PR  |
+| --- | --------- | ------------------------------ | --- |
+| 1   | merged    | `claude/project-thread-gupw3y` | 80  |
+| 2   | in review | `claude/project-thread-f3p6ts` |     |
 
 ## Next session
 
-Start line: `Build slice 2 of docs/specs/offline.md`, in a new session from latest main, once slice 1 is merged.
+Start line: `Record the live results of docs/specs/offline.md`, in a new session from latest main, once slice 2 is merged and Sam has tried AC-7 on both phones.
 
-Now: branch `claude/project-thread-gupw3y`, nothing uncommitted, last `pnpm check` passed, next action: queue slice 1's PR when its checks are green.
+Now: branch `claude/project-thread-f3p6ts`, nothing uncommitted, last `pnpm check` passed, next action: queue slice 2's PR when its checks are green.
 
-Read: this file, the spec and `packages/web/AGENTS.md`.
+Read: the spec and its row in `docs/setup.md`.
 
 Lessons:
 
 - Vite 8 copies `public/` before `writeBundle`, so the list sees every file. A build with `write: false` skips the plugin.
-- The fake cache in `test/offline.test.ts` has only `put` and `match`. Slice 2 needs more of it.
-- Slice 1 deletes the version before it as soon as the new one starts (`removeOthers`). Slice 2 changes that.
-- The slice came to more core lines than the spec's estimate: the spec, this file and the fakes count too.
+- Playwright's `waitForFunction` doesn't wait for an async check: ask in a loop with `evaluate`.
+- After AC-7 passes, set the spec to `implemented`, its rows in the index and `docs/setup.md` to done, and delete this file.

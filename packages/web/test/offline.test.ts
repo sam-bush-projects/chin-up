@@ -2,14 +2,24 @@ import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { build } from "vite";
+import { build, type Plugin } from "vite";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { openApp } from "./open-app.js";
 
 const SITE = "https://chinup.test";
 const FONT = "/fonts/archivo.woff2";
 const temp = mkdtempSync(join(tmpdir(), "offline-"));
-const [A, B] = [join(temp, "a"), join(temp, "b")];
+// B has another font than A. C and D each have another script.
+const [A, B, C, D] = ["a", "b", "c", "d"].map((name) => join(temp, name)) as [
+  string,
+  string,
+  string,
+  string,
+];
+const otherScript = (mark: string): Plugin => ({
+  name: "other-script",
+  transform: (code, id) => (id.endsWith("/src/main.ts") ? `${code}\nwindow.name="${mark}";` : null),
+});
 
 beforeAll(async () => {
   const root = join(import.meta.dirname, "..");
@@ -20,8 +30,14 @@ beforeAll(async () => {
   writeFileSync(join(publicDir, FONT), font);
   // Vitest's NODE_ENV is "test", which would not be the real build.
   vi.stubEnv("NODE_ENV", "production");
-  await build({ root, logLevel: "silent", build: { outDir: A } });
-  await build({ root, publicDir, logLevel: "silent", build: { outDir: B } });
+  const site = (outDir: string, options: object = {}) =>
+    build({ root, logLevel: "silent", build: { outDir }, ...options });
+  await Promise.all([
+    site(A),
+    site(B, { publicDir }),
+    site(C, { plugins: [otherScript("c")] }),
+    site(D, { plugins: [otherScript("d")] }),
+  ]);
   vi.unstubAllEnvs();
 }, 60_000);
 afterAll(() => rmSync(temp, { recursive: true, force: true }));
@@ -119,17 +135,41 @@ function worker(dir: string, caches = fakeCaches()) {
     await lifecycle("install");
     await lifecycle("activate");
   };
+  const waits: Promise<unknown>[] = [];
+  /** Waits for what the worker does after it has answered. */
+  const settled = () => Promise.all(waits);
   /** The worker's answer, or `undefined` when it leaves the request to the browser. */
   const request = (address: string, method = "GET") => {
     let answer: Promise<Answer> | undefined;
     listeners.get("fetch")!({
       request: { url: new URL(address, SITE).href, method },
       respondWith: (response: Promise<Answer>) => void (answer = Promise.resolve(response)),
-      waitUntil: () => {},
+      waitUntil: (wait: Promise<unknown>) => waits.push(wait),
     });
     return answer;
   };
-  return { caches, net, fetch, self, install, request };
+  return { caches, net, fetch, self, install, request, settled };
+}
+
+/** Opens a page of a build, on a phone with these caches: its worker installs and takes over. */
+async function visit(dir: string, caches = fakeCaches()) {
+  const phone = worker(dir, caches);
+  await phone.install();
+  return phone;
+}
+/** The bytes answered, or `undefined` when neither the store nor the network has them. */
+const bytes = (phone: ReturnType<typeof worker>, path: string) =>
+  phone.request(path)!.then(
+    (answer) => answer.body,
+    () => undefined,
+  );
+const script = (dir: string) =>
+  Object.keys(version(dir).files).find((path) => /^\/assets\/.*\.js$/.test(path))!;
+/** With no connection: is this build's own script still answered? */
+async function expectScript(phone: ReturnType<typeof worker>, dir: string, kept = true) {
+  phone.net.offline = true;
+  const expected = kept ? read(dir, script(dir)) : undefined;
+  expect(await bytes(phone, script(dir)), `script of ${dir.slice(-1)}`).toEqual(expected);
 }
 
 describe("offline", () => {
@@ -172,6 +212,38 @@ describe("offline", () => {
     expect(phone.fetch).not.toHaveBeenCalled();
   });
 
+  it("AC-2: files the browser cleared are stored again on a visit with a connection", async () => {
+    const phone = await visit(C);
+    phone.caches.all.clear();
+    const stored = () => [...phone.caches.all.values()].flatMap((entries) => [...entries.keys()]);
+    // Offline, or with another version on the site, nothing is stored and nothing more fails.
+    phone.net.offline = true;
+    await expect(phone.request("/")).rejects.toThrow();
+    await phone.settled();
+    phone.net.offline = false;
+    phone.net.stale = "/";
+    expect(await bytes(phone, "/")).toEqual(read(A, "/"));
+    await phone.settled();
+    expect(stored()).toEqual([]);
+
+    phone.net.stale = "";
+    const download = phone.fetch.getMockImplementation()!;
+    let release = () => {};
+    const held = new Promise<void>((done) => (release = done));
+    phone.fetch.mockImplementation(async (input, init) => {
+      if (href(input) === href(FONT)) await held;
+      return download(input, init);
+    });
+    // The page is answered while the font is still downloading.
+    expect(await bytes(phone, "/")).toEqual(read(C, "/"));
+    release();
+    await phone.settled();
+    phone.net.offline = true;
+    for (const path of Object.keys(version(C).files)) {
+      expect(await bytes(phone, path), path).toEqual(read(C, path));
+    }
+  });
+
   it.each(["fails to download", "doesn't match", "can't be stored"])(
     "AC-3: a file that %s drops the new version, and the earlier one still answers",
     async (problem) => {
@@ -191,6 +263,57 @@ describe("offline", () => {
     },
   );
 
+  it("AC-4: the new version opens next, the one before keeps its files, older ones go", async () => {
+    const { caches } = await visit(A);
+    const second = await visit(C, caches);
+    second.net.offline = true;
+    expect(script(C)).not.toBe(script(A));
+    expect(await bytes(second, "/")).toEqual(read(C, "/"));
+    await expectScript(second, A);
+
+    const third = await visit(D, caches);
+    third.net.offline = true;
+    expect(await bytes(third, "/")).toEqual(read(D, "/"));
+    await expectScript(third, C);
+    await expectScript(third, A, false);
+    expect(await caches.keys()).toEqual([version(C).name, version(D).name]);
+  });
+
+  it("AC-4: a version published again counts as the newest", async () => {
+    const { caches } = await visit(A);
+    await visit(C, caches);
+    const again = await visit(A, caches);
+    again.net.offline = true;
+    expect(await bytes(again, "/")).toEqual(read(A, "/"));
+    await expectScript(again, C);
+
+    const next = await visit(D, caches);
+    await expectScript(next, A);
+    await expectScript(next, C, false);
+  });
+
+  it("AC-4: an older version that fails to store again changes nothing", async () => {
+    const { caches } = await visit(A);
+    const current = await visit(C, caches);
+    const again = worker(A, caches);
+    again.net.fail = FONT;
+    await expect(again.install()).rejects.toThrow();
+    current.net.offline = true;
+    expect(await bytes(current, "/")).toEqual(read(C, "/"));
+    await expectScript(current, C);
+    await expectScript(current, A);
+  });
+
+  it("AC-4: a half-stored leftover is not kept in place of the version before", async () => {
+    const { caches, fetch } = await visit(A);
+    // What a phone that stopped in the middle of storing D leaves behind.
+    const leftover = await caches.open(version(D).name);
+    await leftover.put(script(A).replace(/[^/]+$/, "half.js"), await fetch("/"));
+    const next = await visit(C, caches);
+    await expectScript(next, A);
+    expect(await caches.keys()).toEqual([version(A).name, version(C).name]);
+  });
+
   it("AC-5: only plain reads of this site are answered from the store", async () => {
     const phone = worker(A);
     await phone.install();
@@ -208,6 +331,8 @@ describe("offline", () => {
     };
     Object.assign(phone.caches, { open: broken, match: broken, keys: broken, has: broken });
     expect((await phone.request(FONT))?.body).toEqual(read(A, FONT));
+    expect((await phone.request("/"))?.body).toEqual(read(A, "/"));
+    await phone.settled();
   });
 
   it("AC-5: the page registers the worker, and opens where the browser can't or won't", async () => {
