@@ -78,7 +78,7 @@ Too small:
 | [hooks](hooks.md) | harness | root, harness | implemented |
 | [iphone-tip](iphone-tip.md) | product | web | implemented |
 | [learning-loop](learning-loop.md) | harness | root, harness | implemented |
-| [look](look.md) | product | web | approved (AC-4, AC-9 pending after merge) |
+| [look](look.md) | product | web | approved (AC-4 pending after merge) |
 | [mcp](mcp.md) | harness | root, harness | implemented |
 | [merge-main-before-push](merge-main-before-push.md) | harness | root, harness | approved (AC-5 pending after merge) |
 | [model-selection](model-selection.md) | harness | root, harness | approved (AC-5 pending after merge) |
@@ -87,7 +87,7 @@ Too small:
 | [play-round](play-round.md) | product | web | approved (AC-15 pending after merge) |
 | [pr-loop](pr-loop.md) | harness | root, harness | approved (AC-8 case 4 pending after merge) |
 | [pre-push-review](pre-push-review.md) | harness | root, harness | implemented |
-| [public-site](public-site.md) | product | root, web | approved (AC-7 pending after merge) |
+| [public-site](public-site.md) | product | root, web | implemented |
 | [refactor-step](refactor-step.md) | harness | root, harness | implemented |
 | [retro-collect-accuracy](retro-collect-accuracy.md) | harness | root, harness | implemented |
 | [review-verdicts](review-verdicts.md) | harness | root, harness | approved (AC-5 and AC-13 pending after merge) |
