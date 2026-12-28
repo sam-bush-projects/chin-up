@@ -1,7 +1,8 @@
-/* The deck list and the editor. Both stay upright and scroll inside #app. */
+/* The deck list, the editor, a shared deck and the privacy note. All stay upright and scroll inside #app. */
 #app[data-screen="decks"],
 #app[data-screen="editor"],
-#app[data-screen="shared"] {
+#app[data-screen="shared"],
+#app[data-screen="privacy"] {
   gap: 12px;
   overflow-wrap: anywhere;
 }
@@ -146,7 +147,10 @@ h1 b {
 #long-link {
   display: block;
 }
-#app[data-screen="shared"] a {
+#app[data-screen="privacy"] {
+  overflow-y: auto;
+}
+:is(#privacy, #app[data-screen="shared"] a, #app[data-screen="privacy"] a) {
   line-height: 44px;
   text-align: center;
 }

@@ -1,6 +1,6 @@
 # packages/web
 
-The Chin Up web app: static TypeScript built with Vite. Today: a round played by tilt or buttons at `/?round`, a tilt test page at `/?tilt`, and decks at `/` (also `/?decks`): five starter decks (play, copy) and the player's own (write, save, pick, edit, copy, delete, share by link). A shared link opens a preview of the deck.
+The Chin Up web app: static TypeScript built with Vite. Today: a round played by tilt or buttons at `/?round`, a tilt test page at `/?tilt`, and decks at `/` (also `/?decks`): five starter decks (play, copy) and the player's own (write, save, pick, edit, copy, delete, share by link). A shared link opens a preview of the deck. `/?privacy` is the privacy note.
 
 ## Commands
 
@@ -15,7 +15,8 @@ The Chin Up web app: static TypeScript built with Vite. Today: a round played by
 - `src/full-screen.ts`: hides the browser's address bar, where allowed. Call it inside a tap, after the tilt permission. It does nothing in the Home Screen app, and returns whether the tap is taking the page into full screen: a round then counts down from 6, not 3, to outlast Chrome's notice.
 - `src/home-screen.ts`: was the page opened from its Home Screen icon?
 - `src/iphone-tip.ts`: the ready screen's Home Screen tip, on an iPhone only, with the steps for the browser it is in.
-- `src/page.ts`: the tilt test page. `src/app.ts` picks the page by address (no `?round`, `?tilt` or `#…` opens the deck list); `src/main.ts` only calls it. `/?round` plays the Animals deck. `/?round&deck=<id>` plays a starter deck or a saved one; an unknown id shows the list.
+- `src/page.ts`: the tilt test page. `src/app.ts` picks the page by address (no `?round`, `?tilt`, `?privacy` or `#…` opens the deck list); `src/main.ts` only calls it. `/?round` plays the Animals deck. `/?round&deck=<id>` plays a starter deck or a saved one; an unknown id shows the list.
+- `src/visits.ts`: Cloudflare's visit counter. `src/app.ts` adds it only in a public build, on a page that opens on the deck list. `src/privacy-page.ts`: the note at `/?privacy`; keep it true to what is collected.
 - `src/deck.ts`: deck rules, no DOM. `src/deck-store.ts`: decks saved on the phone, and asking the browser to keep them. `src/decks-page.ts`: the list and editor, with `src/decks.css`. Each deck is a panel, with Play (`.play`) first and largest. It is never turned, so Play is a link to a new page load: `mountRound` never removes its listeners.
 - `src/deck-link.ts`: a deck packed into a link (`?decks#deck=…`), when it counts as long, and the share sheet or clipboard, no DOM. `src/share-page.ts`: the preview of a shared deck. Any non-empty `#…` opens it.
 - `src/word-size.ts`: how big the word can be, and its lines, no DOM. `src/word-fit.ts`: draws it so, measuring in a hidden `#probe`.
@@ -40,6 +41,7 @@ The Chin Up web app: static TypeScript built with Vite. Today: a round played by
 - `docs/specs/public-site.md`: `test/public-site.test.ts`, `test/publish-config.test.ts`. AC-6 and AC-7 are live (`docs/setup.md`).
 - `docs/specs/offline.md`: `test/offline.test.ts`, which builds the site four times and runs the built `sw.js`. AC-6 was a live check, with results in the spec. AC-7 is live (`docs/setup.md`).
 - `docs/specs/look.md`: `test/word-size.test.ts`, `test/look.test.ts`. AC-6 was a live check, with results in the spec. AC-4 and AC-9 are live (`docs/setup.md`).
+- `docs/specs/visit-counts.md`: `test/visit-counts.test.ts`, which builds the site twice. AC-5 is a live check, with results in the spec. AC-6 is live (`docs/setup.md`).
 
 ## Gotchas
 
