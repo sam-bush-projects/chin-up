@@ -1,5 +1,5 @@
 ---
-status: approved # draft | approved | implemented | superseded
+status: implemented # draft | approved | implemented | superseded
 phase: product
 packages: [web]
 evidence-date: 2026-12-27
@@ -110,14 +110,13 @@ Run by Claude with a throwaway Playwright script (Chromium 159, 390 x 844), twic
 - **Shared deck's page:** nothing was sent from it, or from the list after Save. The two reports that arrived as one opened carry the page id of the counted list being left.
 - **What a report holds:** the address without its query or `#…` part, the site you came from, load times and the slowest tap, which part of the page was largest or moved (`#app>h1`, `#decks>li`, never its text), the browser, memory use, and a random id for that page view.
 
-### AC-6: visit counted, note incomplete, 2026-12-28
+### AC-6: passed, 2026-12-28
 
 Sam opened the public site on a phone and sent a screenshot of Web Analytics, taken at 03:26 UTC (20:26 in Denver on 2026-12-27). Claude read the same numbers, grouped by kind of data, from Cloudflare's API.
 
 - **Visit: passed.** The last 24 hours, for `chinup.samuelbush.me` without bots, show 11 visits and 13 page views. The first came after the publish at 02:52 UTC. 10 of the 13 page views are from phones, and every one has the path `/`.
-- **Note: not passed yet.** Web Analytics also shows the navigation type (12 `navigate`, 1 `reload`) and the part of the page that was tapped (`#words`). The note named neither. It now names both.
-- **Published note:** the site still had the first wording at the time of the check, because the publish ran before PR 84 merged.
-- **Left to do:** Sam publishes the site again, then the note at `/?privacy` is compared with the kinds of data above. The visit does not need checking again.
+- **Note: passed on the second publish.** At first the note was incomplete: Web Analytics also shows the navigation type (12 `navigate`, 1 `reload`) and the part of the page that was tapped (`#words`). The note named neither. It now names both.
+- **Published note:** Sam published again at 06:25 UTC, after PR 88. Claude then opened `/?privacy` on the public site in a browser: its five paragraphs match the note above word for word. The table below shows that they cover what Web Analytics holds, except the bot guess (Decisions, 2026-12-28).
 
 What Web Analytics holds, from its API on 2026-12-28 and [Cloudflare's list](https://developers.cloudflare.com/web-analytics/data-metrics/dimensions/), and where the note says it:
 
@@ -128,10 +127,10 @@ What Web Analytics holds, from its API on 2026-12-28 and [Cloudflare's list](htt
 | Device type                                                   | "the type of device"                                       |
 | Browser, its engine and version; operating system and version | "the browser and system"                                   |
 | Referrer                                                      | "the site you came from"                                   |
-| Navigation type, and whether the page came from a cache       | "how the page was opened" (added now)                      |
+| Navigation type, and whether the page came from a cache       | "how the page was opened"                                  |
 | Page load time, largest paint, response to a tap              | "how fast it loaded and answered your taps"                |
 | The element that was largest or moved                         | "which part of it was largest, moved"                      |
-| The element that was tapped                                   | "or was tapped" (added now)                                |
+| The element that was tapped                                   | "or was tapped"                                            |
 | Bot or not, a filter                                          | not named: it is Cloudflare's own guess, to leave bots out |
 
 Memory use is in the note because the counter sends it (AC-5). The API shows no field for it.
