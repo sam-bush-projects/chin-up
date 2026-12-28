@@ -41,7 +41,7 @@ After launch, Sam can't tell whether anyone uses Chin Up. Players can't tell wha
   >
   > **Tilt** is read on your phone during a round. It is never sent anywhere.
   >
-  > **Visits** to the deck list are counted with Cloudflare Web Analytics. It tells us the country, the type of device, the browser and system, the site you came from, and how fast the page loaded. It uses no cookies, and Cloudflare says it doesn't store your IP address with the counts.
+  > **Visits** to the deck list are counted with Cloudflare Web Analytics. It tells us the country, the type of device, the browser and system, the site you came from, how fast the page loaded and answered your taps, which part of it was largest or moved, and how much memory it used. It uses no cookies, and Cloudflare says it doesn't store your IP address with the counts.
   >
   > **Hosting** is by Cloudflare, which handles every request to the site, as any web host does.
 
@@ -87,6 +87,7 @@ Product-owner decisions, dated.
 
 - 2026-12-25: anonymous visit counts with Cloudflare Web Analytics are in the first version (game plan).
 - 2026-12-27: spec approved by Sam, with the wording of the privacy note (chose "Approve it") and the default for each open question above.
+- 2026-12-28: Sam had the note's **Visits** part widened ("Yes widen privacy note"), because AC-5 showed that the counter also sends the slowest tap, which part of the page was largest or moved, and memory use.
 
 ## Dependencies
 

@@ -46,18 +46,18 @@ Docs only: AC-6 results in the spec, `implemented` in the spec, index and `docs/
 
 | #   | State       | Branch                         | PR  |
 | --- | ----------- | ------------------------------ | --- |
-| 1   | in review   | `claude/project-thread-ax08o3` |     |
+| 1   | merged      | `claude/project-thread-ax08o3` | 83  |
 | 2   | not started |                                |     |
 
 ## Next session
 
-Start line: `Build slice 2 of docs/specs/visit-counts.md`, in a new session from latest main, once Sam has published the public site and tried AC-6.
+Start line: `Build slice 2 of docs/specs/visit-counts.md`, in a new session from latest main, once Sam has published the public site with the wider note (the follow-up to PR 83) and tried AC-6.
 
-Now: branch `claude/project-thread-ax08o3`, nothing uncommitted, last `pnpm check` passed, next action: queue slice 1's PR when its checks are green.
+Now: branch `claude/project-thread-ax08o3`, nothing uncommitted, last `pnpm check` passed, next action: queue the wider note's PR when its checks are green.
 
 Read: the spec and its row in `docs/setup.md`.
 
 Lessons:
 
-- The counter drops the query and the `#…` part of an address itself. It still sends load times, the slowest tap and memory use: in AC-6, compare the dashboard with the note's "how fast the page loaded", and take a wording change to Sam.
+- The counter drops the query and the `#…` part of an address itself. In AC-6, compare what the dashboard shows with the note, and take a wording change to Sam.
 - To record the counter's reports whole, map its hosts to a local HTTPS server (`--host-resolver-rules`): Playwright doesn't show the body of a `sendBeacon`.
