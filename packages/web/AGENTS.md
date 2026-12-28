@@ -34,7 +34,7 @@ The Chin Up web app: static TypeScript built with Vite. Today: a round played by
 ## Specs and tests
 
 - `docs/specs/tilt-test.md`: `test/tilt.test.ts`, `test/permission.test.ts`, `test/page.test.ts`, `test/word-direction.test.ts`, `test/full-screen.test.ts`.
-- `docs/specs/play-round.md`: `test/round.test.ts`, `test/round-page.test.ts`, `test/round-tilt.test.ts`, `test/round-notice.test.ts`, `test/settings.test.ts`. AC-10 was live, results in the spec. AC-15 is live (`docs/setup.md`).
+- `docs/specs/play-round.md`: `test/round.test.ts`, `test/round-page.test.ts`, `test/round-tilt.test.ts`, `test/round-notice.test.ts`, `test/settings.test.ts`. AC-10 and AC-15 were live checks, with results in the spec.
 - `docs/specs/my-decks.md`: `test/deck.test.ts`, `test/deck-store.test.ts`, `test/decks-page.test.ts`, `test/starter-decks.test.ts`, with the helper `test/open-app.ts`.
 - `docs/specs/iphone-tip.md`: `test/iphone-tip.test.ts`. AC-4 and AC-6 are live (`docs/setup.md`).
 - `docs/specs/share-deck.md`: `test/deck-link.test.ts`, `test/share-page.test.ts`. AC-5 is live (`docs/setup.md`).
