@@ -116,7 +116,7 @@ Sam opened the public site on a phone and sent a screenshot of Web Analytics, ta
 
 - **Visit: passed.** The last 24 hours, for `chinup.samuelbush.me` without bots, show 11 visits and 13 page views. The first came after the publish at 02:52 UTC. 10 of the 13 page views are from phones, and every one has the path `/`.
 - **Note: passed on the second publish.** At first the note was incomplete: Web Analytics also shows the navigation type (12 `navigate`, 1 `reload`) and the part of the page that was tapped (`#words`). The note named neither. It now names both.
-- **Published note:** Sam published again at 06:25 UTC, after PR 88. Claude then opened `/?privacy` on the public site in a browser: its five paragraphs match the note above word for word. The table below shows that they cover what Web Analytics holds, except the bot guess (Decisions, 2026-12-28).
+- **Published note:** Sam published again after PR 88 (`publish` run 52239183236, finished 06:25:36 UTC). After it finished, Claude opened `/?privacy` on the public site in a browser: its five paragraphs match the note above word for word. The table below shows that they cover what Web Analytics holds, except the bot guess (Decisions, 2026-12-28).
 
 What Web Analytics holds, from its API on 2026-12-28 and [Cloudflare's list](https://developers.cloudflare.com/web-analytics/data-metrics/dimensions/), and where the note says it:
 
