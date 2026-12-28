@@ -1,5 +1,5 @@
 ---
-status: approved # draft | approved | implemented | superseded
+status: implemented # draft | approved | implemented | superseded
 phase: product
 packages: [web]
 evidence-date: 2026-12-26
@@ -124,4 +124,6 @@ Product-owner decisions, dated.
 ## Live procedure results
 
 - 2026-12-27, AC-10, iPhone and Android phone: pass. Sam said "Works well". Asked about a round by tilt and one with the buttons on each phone, with matching scores, Sam said "Both", then "Both rounds and phones". No scores were given in numbers.
-- AC-15: not run yet.
+- 2026-12-28 (UTC), AC-15, Chrome on Sam's Android phone, the public site at `6b0d5fc` (with slice 6): pass. Asked to start a round and say whether it counts from 3, Sam said "From 3".
+- 2026-12-28 (UTC), AC-15, the Home Screen icon on the same phone, the public site at `7749dc7`: pass. Sam was asked to check that Chrome's pop-up doesn't show when the game opens from the icon, and answered the whole list of phone steps with "All tests worked". Slice 6 came later and didn't change how the icon's app skips full screen. The countdown from the icon was not reported on its own; AC-14's tests cover it.
+- Both AC-15 checks used the public site, not the test address. It is the same game, published by hand.
