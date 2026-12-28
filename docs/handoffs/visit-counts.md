@@ -47,7 +47,7 @@ AC-6 results in the spec. The check found two kinds of data the note left out, s
 | #   | State     | Branch                         | PR  |
 | --- | --------- | ------------------------------ | --- |
 | 1   | merged    | `claude/project-thread-ax08o3` | 83  |
-| 2   | in review | `claude/project-thread-43jyg2` |     |
+| 2   | in review | `claude/project-thread-43jyg2` | 88  |
 
 ## Next session
 
@@ -55,7 +55,7 @@ Start line: `Finish slice 2 of docs/specs/visit-counts.md`, in a new session fro
 
 Then: check that `/?privacy` on the public site matches the spec, record it under AC-6, set `implemented` in the spec and index, mark the `docs/setup.md` row done, and delete this file.
 
-Now: branch `claude/project-thread-43jyg2`, nothing uncommitted, last `pnpm check` passed, next action: Sam confirms the wording, then queue the PR when its checks are green.
+Now: branch `claude/project-thread-43jyg2`, nothing uncommitted, last `pnpm check` passed, next action: queue PR 88 when its checks are green (Sam approved the wording).
 
 Read: the spec and its row in `docs/setup.md`.
 

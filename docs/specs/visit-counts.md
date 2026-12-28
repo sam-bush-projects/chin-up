@@ -88,7 +88,7 @@ Product-owner decisions, dated.
 - 2026-12-25: anonymous visit counts with Cloudflare Web Analytics are in the first version (game plan).
 - 2026-12-27: spec approved by Sam, with the wording of the privacy note (chose "Approve it") and the default for each open question above.
 - 2026-12-28: Sam had the note's **Visits** part widened ("Yes widen privacy note"), because AC-5 showed that the counter also sends the slowest tap, which part of the page was largest or moved, and memory use.
-- 2026-12-28: AC-6 showed that Web Analytics also lists how the page was opened and which part was tapped, so the **Visits** part names them too. Claude's proposal; Sam had not confirmed the wording when this was written.
+- 2026-12-28: AC-6 showed that Web Analytics also lists how the page was opened and which part was tapped, so the **Visits** part names them too. Sam approved the wording ("Yes"), and that it leaves out Cloudflare's own guess at whether a visitor is a bot, which only filters bots out of the numbers.
 
 ## Dependencies
 
