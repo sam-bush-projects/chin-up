@@ -18,13 +18,14 @@ The Chin Up web app: static TypeScript built with Vite. Today: a round played by
 - `src/deck.ts`: deck rules, no DOM. `src/deck-store.ts`: decks saved on the phone, and asking the browser to keep them. `src/decks-page.ts`: the list and editor, with `src/decks.css`. Each deck is a panel, with Play (`.play`) first and largest. It is never turned, so Play is a link to a new page load: `mountRound` never removes its listeners.
 - `src/deck-link.ts`: a deck packed into a link (`?decks#deck=…`), when it counts as long, and the share sheet or clipboard, no DOM. `src/share-page.ts`: the preview of a shared deck. Any non-empty `#…` opens it.
 - `src/word-size.ts`: how big the word can be, and its lines, no DOM. `src/word-fit.ts`: draws it so, measuring in a hidden `#probe`.
+- `src/sw.ts`: the service worker's events, for offline play. `src/offline-store.ts`: its rules, no DOM: a whole version or none, what it answers, what it keeps. Only `sw.ts` imports it: a shared chunk would put an `import` in `sw.js`, a classic script. `src/app.ts` registers `/sw.js`.
 - `src/style.css`: the font and the colours (custom properties; no other stylesheet repeats a hex value). The tilt test takes the colours only: font rules need `#app[data-screen]`.
 - `public/fonts/`: Archivo from `@fontsource-variable/archivo` 6.0.1, unchanged, with its licence.
 - `art/icon.svg`, `art/link.svg`: the drawings of the Home Screen icon and the link picture. `public/*.png` are renders of them; `public/manifest.webmanifest` names the Android icons and makes the icon open the deck list, wherever it was added; the tags are in `index.html`.
 - To render again: open each SVG by `file://` in Playwright's Chromium (scale 1), wait for `document.fonts.ready`, screenshot: `icon.svg` at 180 (`apple-touch-icon`), 192 and 512 (`icon-*`), `icon.svg#maskable` at 512 (`icon-maskable-512`), `link.svg` at 1200 x 630.
 - `src/round.ts`: round rules, no DOM. `src/round-page.ts`: its screens, with `src/round.css`. `src/settings.ts`: timer and pass settings, saved on the phone. `src/starter-decks.ts`: the five starter decks. Keep their ids: Play links use them.
 - `src/wake-lock.ts`: keeps the screen on in a round. `src/el.ts`: element helper for every page.
-- `vite.config.ts`: writes `_headers`, always with `no-transform`, which stops Cloudflare adding its bot-check script to the page. Unless the mode is `public`, it adds `noindex` as a header and a meta tag.
+- `vite.config.ts`: writes `_headers`, always with `no-transform`, which stops Cloudflare adding its bot-check script to the page. Unless the mode is `public`, it adds `noindex` as a header and a meta tag. Builds `src/sw.ts` as `sw.js`, and writes its first line: the files to store, with their fingerprints. All of the build is stored but `_headers`, `link.png`, `fonts/OFL.txt`, `sw.js` and dotfiles.
 - `wrangler.jsonc`: the top level is the test Worker `chin-up-test`; `env.public` is the public Worker `chin-up`.
 - `.github/workflows/publish.yml`: publishes both.
 
@@ -36,12 +37,14 @@ The Chin Up web app: static TypeScript built with Vite. Today: a round played by
 - `docs/specs/iphone-tip.md`: `test/iphone-tip.test.ts`. AC-4 and AC-6 are live (`docs/setup.md`).
 - `docs/specs/share-deck.md`: `test/deck-link.test.ts`, `test/share-page.test.ts`. AC-5 is live (`docs/setup.md`).
 - `docs/specs/public-site.md`: `test/public-site.test.ts`, `test/publish-config.test.ts`. AC-6 and AC-7 are live (`docs/setup.md`).
+- `docs/specs/offline.md`: `test/offline.test.ts`, which builds the site twice and runs the built `sw.js`. AC-6 and AC-7 are live.
 - `docs/specs/look.md`: `test/word-size.test.ts`, `test/look.test.ts`. AC-6 was a live check, with results in the spec. AC-4 and AC-9 are live (`docs/setup.md`).
 
 ## Gotchas
 
 - The first `deviceorientation` event can have null angles. That is not a reading.
 - With rotation lock on the window stays upright, so `style.css` turns `#app` (`data-turn`). Inside it, `vh`, `vw` and `env(safe-area-inset-*)` still mean the phone's edges: use `--page-height` and the edge variables. happy-dom does no layout, so check CSS with Playwright against `vite preview`; `page.clock` plays a 60-second round in an instant.
+- `vite preview` and the published sites run the worker, so an opened page is stored. In Playwright use a fresh context, or `serviceWorkers: "block"`. A change shows on the second page opened. `vite dev` has no worker.
 - Real tilt needs HTTPS and a tap, so check it on phones at the test address.
 - Publishing: a merge to `main` publishes the test site (`chinup-test.samuelbush.me`). Only a human running `publish` on `main` publishes `chinup.samuelbush.me`. Claude no longer uploads by hand. The old page can be served for about 30 seconds after, so compare the live files with that commit's build. A merge changes the test site at once: ask first if someone is testing there.
 - The ready screen scrolls if a long deck name or the iPhone tip makes it too tall. Under 400 px high its settings sit side by side, so a short name fits a 568 x 320 px phone. Check it there before adding a row.

@@ -132,3 +132,4 @@ A spec stays `approved (… pending after merge)` until these are recorded in it
 | look                   | AC-9        | Public site published; iPhone, Android, a texted link; icon opens the decks, a round tilts       | pending                                             |
 | public-site            | AC-6        | The secrets above; `curl -sI https://chinup-test.samuelbush.me` and its script file, after merge | done 2026-12-27                                     |
 | public-site            | AC-7        | A human runs `publish` on `main`; an iPhone and an Android phone                                 | pending                                             |
+| offline                | AC-7        | Slice 2 published at chinup-test.samuelbush.me; two phones in airplane mode, and the iPhone icon | pending                                             |

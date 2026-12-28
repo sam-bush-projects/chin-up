@@ -16,7 +16,7 @@ export function fakeWindow(
   // `fonts` stands for `document.fonts`, which says when a font has loaded.
   const page = Object.assign(new EventTarget(), { hidden: false, fonts: new EventTarget() });
   // Empty, like a phone with no wake lock or storage manager, until a test adds one.
-  const navigator: { wakeLock?: unknown; storage?: unknown } = {};
+  const navigator: { wakeLock?: unknown; storage?: unknown; serviceWorker?: unknown } = {};
   const win = Object.assign(new EventTarget(), {
     DeviceOrientationEvent: requestPermission ? { requestPermission } : {},
     setTimeout: (run: () => void, ms?: number) => setTimeout(run, ms),

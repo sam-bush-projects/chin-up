@@ -5,11 +5,13 @@ import { fakeStorage, fakeWindow } from "./fake-window.js";
 /**
  * Opens the app at an address, "?decks" or a full link. "blocked" is a phone where reading `localStorage` throws.
  * `manager` is the phone's `navigator.storage`, missing when left out.
+ * `serviceWorker` reads `navigator.serviceWorker`, which is missing when left out.
  */
 export function openApp(
   search: string,
   storage: ReturnType<typeof fakeStorage> | "blocked" = fakeStorage(),
   manager?: object,
+  serviceWorker?: () => unknown,
 ) {
   const fake = fakeWindow(undefined, storage === "blocked" ? fakeStorage() : storage);
   const location = Object.assign(new URL(search, "https://chinup.test/"), { reload: vi.fn() });
@@ -20,6 +22,9 @@ export function openApp(
   };
   Object.assign(fake.win, { location, history });
   fake.navigator.storage = manager;
+  if (serviceWorker) {
+    Object.defineProperty(fake.navigator, "serviceWorker", { get: serviceWorker });
+  }
   if (storage === "blocked") {
     Object.defineProperty(fake.win, "localStorage", {
       get: () => {
