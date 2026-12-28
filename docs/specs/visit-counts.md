@@ -56,10 +56,10 @@ After launch, Sam can't tell whether anyone uses Chin Up. Players can't tell wha
 
 ## Slices
 
-| #   | ACs                          | What ships                                                                              | Est. core lines |
-| --- | ---------------------------- | --------------------------------------------------------------------------------------- | --------------- |
-| 1   | AC-1, AC-2, AC-3, AC-4, AC-5 | Walking skeleton: the counter on the public deck list, with the note that describes it. | 200             |
-| 2   | AC-6                         | Docs only: the counter and the note checked on the live public site.                    | 20              |
+| #   | ACs                          | What ships                                                                                                   | Est. core lines |
+| --- | ---------------------------- | ------------------------------------------------------------------------------------------------------------ | --------------- |
+| 1   | AC-1, AC-2, AC-3, AC-4, AC-5 | Walking skeleton: the counter on the public deck list, with the note that describes it.                      | 200             |
+| 2   | AC-6                         | The counter and the note checked on the live public site, with the note completed from what the check finds. | 20              |
 
 The counter and the note ship together, so the site never counts without saying so.
 
@@ -118,3 +118,20 @@ Sam opened the public site on a phone and sent a screenshot of Web Analytics, ta
 - **Note: not passed yet.** Web Analytics also shows the navigation type (12 `navigate`, 1 `reload`) and the part of the page that was tapped (`#words`). The note named neither. It now names both.
 - **Published note:** the site still had the first wording at the time of the check, because the publish ran before PR 84 merged.
 - **Left to do:** Sam publishes the site again, then the note at `/?privacy` is compared with the kinds of data above. The visit does not need checking again.
+
+What Web Analytics holds, from its API on 2026-12-28 and [Cloudflare's list](https://developers.cloudflare.com/web-analytics/data-metrics/dimensions/), and where the note says it:
+
+| Web Analytics                                                 | The note                                                   |
+| ------------------------------------------------------------- | ---------------------------------------------------------- |
+| Visits, page views, their time, host and path (always `/`)    | "Visits to the deck list are counted"                      |
+| Country                                                       | "the country"                                              |
+| Device type                                                   | "the type of device"                                       |
+| Browser, its engine and version; operating system and version | "the browser and system"                                   |
+| Referrer                                                      | "the site you came from"                                   |
+| Navigation type, and whether the page came from a cache       | "how the page was opened" (added now)                      |
+| Page load time, largest paint, response to a tap              | "how fast it loaded and answered your taps"                |
+| The element that was largest or moved                         | "which part of it was largest, moved"                      |
+| The element that was tapped                                   | "or was tapped" (added now)                                |
+| Bot or not, a filter                                          | not named: it is Cloudflare's own guess, to leave bots out |
+
+Memory use is in the note because the counter sends it (AC-5). The API shows no field for it.
