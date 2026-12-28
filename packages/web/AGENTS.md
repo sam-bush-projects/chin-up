@@ -12,7 +12,8 @@ The Chin Up web app: static TypeScript built with Vite. Today: a round played by
 - `src/tilt.ts`: facing angle and correct/pass detector, no DOM.
 - `src/permission.ts`: tilt permission, listener and status text.
 - `src/word-direction.ts`: which way the page turns in an upright window, no DOM.
-- `src/full-screen.ts`: hides the browser's address bar, where allowed. Call it inside a tap, after the tilt permission.
+- `src/full-screen.ts`: hides the browser's address bar, where allowed. Call it inside a tap, after the tilt permission. It does nothing in the Home Screen app, and returns whether the tap is taking the page into full screen: a round then counts down from 6, not 3, to outlast Chrome's notice.
+- `src/home-screen.ts`: was the page opened from its Home Screen icon?
 - `src/iphone-tip.ts`: the ready screen's Home Screen tip, on an iPhone only, with the steps for the browser it is in.
 - `src/page.ts`: the tilt test page. `src/app.ts` picks the page by address (no `?round`, `?tilt`, `?privacy` or `#…` opens the deck list); `src/main.ts` only calls it. `/?round` plays the Animals deck. `/?round&deck=<id>` plays a starter deck or a saved one; an unknown id shows the list.
 - `src/visits.ts`: Cloudflare's visit counter. `src/app.ts` adds it only in a public build, on a page that opens on the deck list. `src/privacy-page.ts`: the note at `/?privacy`; keep it true to what is collected.
@@ -33,7 +34,7 @@ The Chin Up web app: static TypeScript built with Vite. Today: a round played by
 ## Specs and tests
 
 - `docs/specs/tilt-test.md`: `test/tilt.test.ts`, `test/permission.test.ts`, `test/page.test.ts`, `test/word-direction.test.ts`, `test/full-screen.test.ts`.
-- `docs/specs/play-round.md`: `test/round.test.ts`, `test/round-page.test.ts`, `test/round-tilt.test.ts`, `test/settings.test.ts`. AC-10 was live, results in the spec.
+- `docs/specs/play-round.md`: `test/round.test.ts`, `test/round-page.test.ts`, `test/round-tilt.test.ts`, `test/round-notice.test.ts`, `test/settings.test.ts`. AC-10 was live, results in the spec. AC-15 is live (`docs/setup.md`).
 - `docs/specs/my-decks.md`: `test/deck.test.ts`, `test/deck-store.test.ts`, `test/decks-page.test.ts`, `test/starter-decks.test.ts`, with the helper `test/open-app.ts`.
 - `docs/specs/iphone-tip.md`: `test/iphone-tip.test.ts`. AC-4 and AC-6 are live (`docs/setup.md`).
 - `docs/specs/share-deck.md`: `test/deck-link.test.ts`, `test/share-page.test.ts`. AC-5 is live (`docs/setup.md`).

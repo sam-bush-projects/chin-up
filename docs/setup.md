@@ -109,6 +109,7 @@ A spec stays `approved (… pending after merge)` until these are recorded in it
 | tilt-test              | AC-5        | The test address published; an iPhone and an Android phone                                       | done 2026-12-27                                     |
 | tilt-test              | AC-7        | Slice 2 published; the same two phones                                                           | done 2026-12-27                                     |
 | play-round             | AC-10       | Slices 2-4 published at chinup-test.samuelbush.me/?round; iPhone and Android                     | done 2026-12-27                                     |
+| play-round             | AC-15       | Slice 5 published at chinup-test.samuelbush.me; Android, in Chrome and from the icon             | pending                                             |
 | iphone-tip             | AC-4        | Published at chinup-test.samuelbush.me/?round; an iPhone                                         | done 2026-12-27                                     |
 | iphone-tip             | AC-6        | Slice 2 published; the same address in a Messenger chat on an iPhone                             | done 2026-12-27                                     |
 | session-per-slice      | AC-7        | Next spec's 2+ slices, each in a new session, after merge                                        | pending                                             |
