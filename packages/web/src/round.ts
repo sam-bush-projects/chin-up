@@ -28,10 +28,9 @@ export function createRound(
   now: number,
   random: () => number = Math.random,
   passes = Infinity,
-  countdown = COUNTDOWN_MS,
 ) {
   const words = shuffle(deck, random);
-  let start = now + countdown;
+  let start = now + COUNTDOWN_MS;
   let end = start + seconds * 1000;
   const seen: { word: string; mark: Mark }[] = [];
   let index = 0;
@@ -107,9 +106,9 @@ export function createRound(
     },
 
     /** Counts down again, then carries on with the time that was left. */
-    resume(now: number, countdown = COUNTDOWN_MS): void {
+    resume(now: number): void {
       if (over || left === null) return;
-      start = now + countdown;
+      start = now + COUNTDOWN_MS;
       end = start + left;
       left = null;
       given = null;
