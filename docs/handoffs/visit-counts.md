@@ -34,7 +34,7 @@ Reviewed 2026-12-28 by the main session.
 
 ### Slice 2
 
-Docs only: AC-6 results in the spec, `implemented` in the spec, index and `docs/setup.md`, and delete this file.
+AC-6 results in the spec. The check found two kinds of data the note left out, so this slice also changes the note and its AC-1 test. After the next publish: `implemented` in the spec, index and `docs/setup.md`, and delete this file.
 
 ### Answers to the plan's questions
 
@@ -44,16 +44,18 @@ Docs only: AC-6 results in the spec, `implemented` in the spec, index and `docs/
 
 ## Slices
 
-| #   | State       | Branch                         | PR  |
-| --- | ----------- | ------------------------------ | --- |
-| 1   | merged      | `claude/project-thread-ax08o3` | 83  |
-| 2   | not started |                                |     |
+| #   | State     | Branch                         | PR  |
+| --- | --------- | ------------------------------ | --- |
+| 1   | merged    | `claude/project-thread-ax08o3` | 83  |
+| 2   | in review | `claude/project-thread-43jyg2` | 88  |
 
 ## Next session
 
-Start line: `Build slice 2 of docs/specs/visit-counts.md`, in a new session from latest main, once Sam has published the public site with the wider note (the follow-up to PR 83) and tried AC-6.
+Start line: `Finish slice 2 of docs/specs/visit-counts.md`, in a new session from latest main, once Sam has published the public site with the completed note.
 
-Now: branch `claude/project-thread-ax08o3`, nothing uncommitted, last `pnpm check` passed, next action: queue the wider note's PR when its checks are green.
+Then: check that `/?privacy` on the public site matches the spec, record it under AC-6, set `implemented` in the spec and index, mark the `docs/setup.md` row done, and delete this file.
+
+Now: branch `claude/project-thread-43jyg2`, nothing uncommitted, last `pnpm check` passed, next action: queue PR 88 when its checks are green (Sam approved the wording).
 
 Read: the spec and its row in `docs/setup.md`.
 

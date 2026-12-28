@@ -41,7 +41,7 @@ After launch, Sam can't tell whether anyone uses Chin Up. Players can't tell wha
   >
   > **Tilt** is read on your phone during a round. It is never sent anywhere.
   >
-  > **Visits** to the deck list are counted with Cloudflare Web Analytics. It tells us the country, the type of device, the browser and system, the site you came from, how fast the page loaded and answered your taps, which part of it was largest or moved, and how much memory it used. It uses no cookies, and Cloudflare says it doesn't store your IP address with the counts.
+  > **Visits** to the deck list are counted with Cloudflare Web Analytics. It tells us the country, the type of device, the browser and system, the site you came from, how the page was opened (such as a link, a reload, the back button or a saved copy), how fast it loaded and answered your taps, which part of it was largest, moved or was tapped, and how much memory it used. It uses no cookies, and Cloudflare says it doesn't store your IP address with the counts.
   >
   > **Hosting** is by Cloudflare, which handles every request to the site, as any web host does.
 
@@ -56,10 +56,10 @@ After launch, Sam can't tell whether anyone uses Chin Up. Players can't tell wha
 
 ## Slices
 
-| #   | ACs                          | What ships                                                                              | Est. core lines |
-| --- | ---------------------------- | --------------------------------------------------------------------------------------- | --------------- |
-| 1   | AC-1, AC-2, AC-3, AC-4, AC-5 | Walking skeleton: the counter on the public deck list, with the note that describes it. | 200             |
-| 2   | AC-6                         | Docs only: the counter and the note checked on the live public site.                    | 20              |
+| #   | ACs                          | What ships                                                                                                   | Est. core lines |
+| --- | ---------------------------- | ------------------------------------------------------------------------------------------------------------ | --------------- |
+| 1   | AC-1, AC-2, AC-3, AC-4, AC-5 | Walking skeleton: the counter on the public deck list, with the note that describes it.                      | 200             |
+| 2   | AC-6                         | The counter and the note checked on the live public site, with the note completed from what the check finds. | 20              |
 
 The counter and the note ship together, so the site never counts without saying so.
 
@@ -88,6 +88,7 @@ Product-owner decisions, dated.
 - 2026-12-25: anonymous visit counts with Cloudflare Web Analytics are in the first version (game plan).
 - 2026-12-27: spec approved by Sam, with the wording of the privacy note (chose "Approve it") and the default for each open question above.
 - 2026-12-28: Sam had the note's **Visits** part widened ("Yes widen privacy note"), because AC-5 showed that the counter also sends the slowest tap, which part of the page was largest or moved, and memory use.
+- 2026-12-28: AC-6 showed that Web Analytics also lists how the page was opened and which part was tapped, so the **Visits** part names them too. Sam approved the wording ("Yes"), and that it leaves out Cloudflare's own guess at whether a visitor is a bot, which only filters bots out of the numbers.
 
 ## Dependencies
 
@@ -109,6 +110,28 @@ Run by Claude with a throwaway Playwright script (Chromium 159, 390 x 844), twic
 - **Shared deck's page:** nothing was sent from it, or from the list after Save. The two reports that arrived as one opened carry the page id of the counted list being left.
 - **What a report holds:** the address without its query or `#…` part, the site you came from, load times and the slowest tap, which part of the page was largest or moved (`#app>h1`, `#decks>li`, never its text), the browser, memory use, and a random id for that page view.
 
-### AC-6
+### AC-6: visit counted, note incomplete, 2026-12-28
 
-Not run yet.
+Sam opened the public site on a phone and sent a screenshot of Web Analytics, taken at 03:26 UTC (20:26 in Denver on 2026-12-27). Claude read the same numbers, grouped by kind of data, from Cloudflare's API.
+
+- **Visit: passed.** The last 24 hours, for `chinup.samuelbush.me` without bots, show 11 visits and 13 page views. The first came after the publish at 02:52 UTC. 10 of the 13 page views are from phones, and every one has the path `/`.
+- **Note: not passed yet.** Web Analytics also shows the navigation type (12 `navigate`, 1 `reload`) and the part of the page that was tapped (`#words`). The note named neither. It now names both.
+- **Published note:** the site still had the first wording at the time of the check, because the publish ran before PR 84 merged.
+- **Left to do:** Sam publishes the site again, then the note at `/?privacy` is compared with the kinds of data above. The visit does not need checking again.
+
+What Web Analytics holds, from its API on 2026-12-28 and [Cloudflare's list](https://developers.cloudflare.com/web-analytics/data-metrics/dimensions/), and where the note says it:
+
+| Web Analytics                                                 | The note                                                   |
+| ------------------------------------------------------------- | ---------------------------------------------------------- |
+| Visits, page views, their time, host and path (always `/`)    | "Visits to the deck list are counted"                      |
+| Country                                                       | "the country"                                              |
+| Device type                                                   | "the type of device"                                       |
+| Browser, its engine and version; operating system and version | "the browser and system"                                   |
+| Referrer                                                      | "the site you came from"                                   |
+| Navigation type, and whether the page came from a cache       | "how the page was opened" (added now)                      |
+| Page load time, largest paint, response to a tap              | "how fast it loaded and answered your taps"                |
+| The element that was largest or moved                         | "which part of it was largest, moved"                      |
+| The element that was tapped                                   | "or was tapped" (added now)                                |
+| Bot or not, a filter                                          | not named: it is Cloudflare's own guess, to leave bots out |
+
+Memory use is in the note because the counter sends it (AC-5). The API shows no field for it.

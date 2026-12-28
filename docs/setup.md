@@ -136,4 +136,4 @@ A spec stays `approved (… pending after merge)` until these are recorded in it
 | public-site            | AC-6        | The secrets above; `curl -sI https://chinup-test.samuelbush.me` and its script file, after merge | done 2026-12-27                                     |
 | public-site            | AC-7        | A human runs `publish` on `main`; an iPhone and an Android phone                                 | done 2026-12-28                                     |
 | offline                | AC-7        | Slice 2 published at chinup-test.samuelbush.me; two phones in airplane mode, and the iPhone icon | done 2026-12-28                                     |
-| visit-counts           | AC-6        | Slice 1 merged and the public site published; a phone; Web Analytics after 10 minutes            | pending                                             |
+| visit-counts           | AC-6        | The public site published again with the completed privacy note; read `/?privacy`                | visit counted 2026-12-28; note pending              |
