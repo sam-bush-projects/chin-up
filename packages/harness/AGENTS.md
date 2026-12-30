@@ -87,3 +87,5 @@ pnpm test:e2e                                  # slow drills, from the repo root
 - Fixture files in drills must already be Prettier-formatted, or the format step fails before the step under test.
 - The drills' `tmp-x` package has no `node_modules`, so its `vitest.config.ts` loads the guard by relative path (`../test-utils/src/network-guard.ts`).
 - `fetchData()` in `scripts/retro-collect.mjs` has no offline test, because the tests use `--input`. After changing it, run `pnpm retro:collect` for one week where `gh` is signed in. That takes a few minutes, so run it in the background.
+- Worktrees share one git hooks directory. After `pnpm install` in a checkout with a new hook, a commit in an older worktree fails until it merges main.
+- `guardrails.test.ts` pins the names of the `AGENTS.md` Limits rows, so they can't be shortened to save bytes.

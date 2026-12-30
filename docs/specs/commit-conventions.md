@@ -1,5 +1,5 @@
 ---
-status: approved # draft | approved | implemented | superseded
+status: implemented # draft | approved | implemented | superseded
 phase: harness # harness | product
 packages: [root, harness]
 ---
@@ -104,3 +104,7 @@ Product-owner decisions, dated.
 ## Live procedure results
 
 Filled in after merge for any live-procedure criterion: date, command, result, link.
+
+- **AC-7, 2026-12-30: passed**, on [PR 108](https://github.com/sam-bush-projects/chin-up/pull/108), a scratch draft PR. Sam had added `pr-title` to the live `main` ruleset (`pnpm setup:check`: 5 ok, 0 fail). A cloud thread opened, retitled and closed the PR, not a human.
+  - **Bad title:** `Try a bad title` failed the [first `pr-title` run](https://github.com/sam-bush-projects/chin-up/actions/runs/52810493745) with `commit-subject: the format is <type>[(<scope>)][!]: <summary>, with one space after the colon and a summary that is not empty: "Try a bad title"`.
+  - **Good title:** the edit to `chore: try a good title` started a [new run](https://github.com/sam-bush-projects/chin-up/actions/runs/52810558536) on the same commit, with no push. It passed. Then the PR was closed.
