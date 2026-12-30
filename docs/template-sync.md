@@ -52,5 +52,6 @@ Since: 2026-12-25
 | #140        | adapted | #100 | Slice 1 of `retro-collect-week`, with its spec (from #138). Code and tests as in the template; own AC-5 numbers and handoff. |
 | #141        | adapted | #102 | Slice 2 of `retro-collect-week`. Code, fixture and tests as in the template; own setup row and handoff.                      |
 | #145        | adapted | #104 | Docs only: records our own AC-5 of `retro-collect-week` (PR 102), not the template's result.                                 |
-| #146        | adapted |      | Counts `1 round` and reads past double backticks. Code, fixture and tests as in the template; own dated spec note.           |
+| #146        | adapted | #106 | Counts `1 round` and reads past double backticks. Code, fixture and tests as in the template; own dated spec note.           |
 | #147        | adapted | #105 | Final newline rule for `conflict-autofix`, as in the template. The Node 26 command was already right here (#98).             |
+| #149        | adapted |      | `open-pr` and tests as in the template; own dated spec note. Bootstrap prompt left out.                                      |
