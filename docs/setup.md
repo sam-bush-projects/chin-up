@@ -148,3 +148,4 @@ A spec stays `approved (… pending after merge)` until these are recorded in it
 | public-site            | AC-7        | A human runs `publish` on `main`; an iPhone and an Android phone                                 | done 2026-12-28                                     |
 | offline                | AC-7        | Slice 2 published at chinup-test.samuelbush.me; two phones in airplane mode, and the iPhone icon | done 2026-12-28                                     |
 | visit-counts           | AC-6        | The public site published again with the completed privacy note; read `/?privacy`                | done 2026-12-28                                     |
+| retro-collect-week     | AC-5        | `pnpm retro:collect --since 2026-12-21 --until 2026-12-27` after merge, `gh` signed in           | pending                                             |

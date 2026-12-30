@@ -49,4 +49,5 @@ Since: 2026-12-25
 | #134        | skipped |      | Slice of the `harness-eval` pilot (#131), which is not ported.                                                               |
 | #136        | skipped |      | Slice of the `harness-eval` pilot (#131), which is not ported.                                                               |
 | #138        | adapted | #98  | Rules, skills, docs. Left out: prompt, README, retro and log rows, handoff notes, unbuilt `retro-collect-week`.              |
-| #140        | adapted |      | Slice 1 of `retro-collect-week`, with its spec (from #138). Code and tests as in the template; own AC-5 numbers and handoff. |
+| #140        | adapted | #100 | Slice 1 of `retro-collect-week`, with its spec (from #138). Code and tests as in the template; own AC-5 numbers and handoff. |
+| #141        | adapted |      | Slice 2 of `retro-collect-week`. Code, fixture and tests as in the template; own setup row and handoff.                      |
