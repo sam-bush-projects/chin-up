@@ -14,7 +14,7 @@ A free party guessing game for your phone. Hold the phone to your forehead, let 
 1. Run `pnpm install`, then `pnpm check`. It needs Node 26 and pnpm.
 2. Do the human setup in [`docs/setup.md`](docs/setup.md) before the first feature.
 3. Add the project's own sensitive paths to `.github/security-paths.txt`. A change to a listed path needs a security review before the push.
-4. Start your first feature with the `write-spec` skill. If the idea is still rough, run the `grill-me` skill first to agree a brief.
+4. Start your first feature by describing it. A new idea starts with the `grill-me` interview, unless you say skip, and `write-spec` then drafts the spec from the agreed brief.
 
 - Rules for agents: [`AGENTS.md`](AGENTS.md)
 - Specs: [`docs/specs/`](docs/specs/README.md)
