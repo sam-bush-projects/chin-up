@@ -13,13 +13,13 @@
 
 ```sh
 pnpm install  # deps and git hooks; first in a new worktree and after adding a package
-pnpm check  # packages → format → lint → typecheck → test; stops at first failure
+pnpm check  # packages → format → lint → typecheck → test; stops at a failure
 pnpm handoffs  # open handoffs, next actions, cleanup due
 pnpm format  # Prettier fix
 pnpm test:e2e  # e2e tests; also in CI
 grep -rn "AC-3:" packages # a criterion's test
 pnpm template:sync [--open]  # list (or open issues for) unported PRs
-pnpm retro:collect --since YYYY-MM-DD  # retro data for merged PRs (needs gh)
+pnpm retro:collect --since YYYY-MM-DD [--until YYYY-MM-DD]  # retro data (needs gh)
 pnpm setup:check  # GitHub settings vs docs/setup.md; exit 1 on a fail (needs gh)
 pnpm pr:conflicts origin/pr/<n> ...  # scripts/pr-conflicts.mjs: simulate merging with other open PRs; exit 1 on a conflict
 pnpm conflict:autofix --list < prs.json  # scripts/conflict-autofix.mjs, for conflict-autofix.yml
