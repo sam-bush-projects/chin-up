@@ -48,4 +48,5 @@ Since: 2026-12-25
 | #135        | adapted | #62  | Follow-up to #133. Script and test cases as in the template; own handoff note.                                              |
 | #134        | skipped |      | Slice of the `harness-eval` pilot (#131), which is not ported.                                                              |
 | #136        | skipped |      | Slice of the `harness-eval` pilot (#131), which is not ported.                                                              |
-| #138        | adapted |      | Rules, skills, docs. Left out: prompt, README, retro and log rows, handoff notes, unbuilt `retro-collect-week`.             |
+| #138        | adapted | #98  | Rules, skills, docs. Left out: prompt, README, retro and log rows, handoff notes, unbuilt `retro-collect-week`.             |
+| #140        | pending |      | Only the `retro-collect-week` spec (from #138) so far. Slice 1 follows in its own PR.                                       |
