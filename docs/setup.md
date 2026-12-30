@@ -57,9 +57,20 @@ Merge queue notes:
 | GitHub MCP token                                   | `read -rs GITHUB_MCP_PAT && export GITHUB_MCP_PAT` in the shell that starts Claude Code (scopes: GitHub MCP token, below)                                                       | `/mcp` in Claude Code shows `github` connected                                                                                  | not done for this repo                                                                                          |
 | Remove an unexpected `.claude/settings.local.json` | Delete it if you didn't create it: it can auto-approve MCP servers                                                                                                              | `ls .claude/settings.local.json` fails                                                                                          | none on the `claude` VM (2026-12-26); check on each machine                                                     |
 | Remote Control on the `claude` VM                  | Run `claude remote-control` in `~/repositories/chin-up`, not only in its parent folder: Claude Code loads `.claude/settings.json` (sandbox, hooks) from the folder it starts in | A thread's session on the VM starts in `chin-up`, `touch "$HOME/probe"` fails as read-only, and `/hooks` lists the repo's hooks | done 2026-12-26: a write to `$HOME` was refused, and `secrets-guard` denied a command. Run it again if it stops |
-| Node 26                                            | None on the `claude` VM. Cloud threads start on Node 22: put a Node 26 from https://nodejs.org/dist/latest-v26.x/ first on `PATH`                                               | `node -v` prints `v26.`                                                                                                         | done on the `claude` VM (2026-12-26, v26.15.0); needed in each cloud thread                                     |
+| Node 26                                            | None on the `claude` VM. Cloud threads start on Node 22: do the steps under this table                                                                                          | `node -v` prints `v26.`                                                                                                         | done on the `claude` VM (2026-12-26, v26.15.0); needed in each cloud thread                                     |
 | Cloudflare connection for the tilt test page       | Connect Cloudflare in claude.ai's connector settings, with access to `samuelbush.me`                                                                                            | `curl -sI https://chinup-test.samuelbush.me` prints `x-robots-tag: noindex`                                                     | done: the page is published (2026-12-26)                                                                        |
 | `chinup.samuelbush.me` in Web Analytics            | In Cloudflare: Web Analytics, Add a site, manual JS snippet                                                                                                                     | The snippet's token is in `packages/web/src/visits.ts`                                                                          | done 2026-12-27                                                                                                 |
+
+Node 26 in a cloud thread: run this in one shell, from the repo's folder. `~/.local/bin` is ahead of Node 22 on the agent's `PATH`. Without `--no-use` the first line stops, because `.nvmrc` names a version that is not installed yet.
+
+```sh
+. /opt/nvm/nvm.sh --no-use && nvm install 26 &&
+  npm i -g "$(node -p 'require("./package.json").packageManager')" &&
+  mkdir -p ~/.local/bin &&
+  ln -sf "$(dirname "$(nvm which 26)")"/{node,pnpm} ~/.local/bin/
+```
+
+To stop repeating it, put those commands in the cloud environment's setup script, after a `cd` to the repo.
 
 Status line: the project `statusLine` replaces your own. To keep yours, set `statusLine` in `.claude/settings.local.json`; you lose the usage warning unless your script pipes its stdin to `.claude/hooks/run.sh statusline`.
 
