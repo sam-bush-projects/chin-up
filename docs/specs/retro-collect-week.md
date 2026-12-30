@@ -1,5 +1,5 @@
 ---
-status: approved # draft | approved | implemented | superseded
+status: implemented # draft | approved | implemented | superseded
 phase: harness # harness | product
 packages: [root, harness]
 evidence-date: 2026-12-28
@@ -78,4 +78,6 @@ Product-owner decisions, dated.
 
 ## Live procedure results
 
-Filled in after merge for AC-5: date, command, result, link.
+Date, command, result, link.
+
+- AC-5, 2026-12-30: pass. Cloud project thread with `gh` signed in, after [#102](https://github.com/sam-bush-projects/chin-up/pull/102) merged (main at `31fe75d`). `pnpm retro:collect --since 2026-12-21 --until 2026-12-27` printed 61 PRs. #62 shows 2 rounds and #4 shows 3; #63, #65, #73, #75 and #77 show 0. No PR shows `?`. Totals: 96 agent commits, 0 human commits, 556 CI runs, 3 red runs.
