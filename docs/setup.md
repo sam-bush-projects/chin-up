@@ -138,7 +138,7 @@ A spec stays `approved (… pending after merge)` until these are recorded in it
 | review-verdicts        | AC-13       | CI reviewer on; a human labels `ai-review` a PR that breaks a criterion                          | pending                                             |
 | refactor-step          | AC-8        | The next slice built with `/implement-spec`, after slice 1 merges                                | done 2026-12-26                                     |
 | approval-rules         | AC-5        | The next approved spec built in a cloud thread, after merge                                      | pending                                             |
-| commit-conventions     | AC-7        | `pr-title` required (row above); a human opens a draft PR with a bad title                       | pending                                             |
+| commit-conventions     | AC-7        | `pr-title` required (row above); a human opens a draft PR with a bad title                       | done 2026-12-30 (PR 108)                            |
 | retro-collect-accuracy | AC-5        | `pnpm retro:collect --since 2026-12-25` after merge, `gh` signed in                              | done 2026-12-27                                     |
 | usage-handoff          | AC-6        | Trusted local Pro or Max session, after merge; `check` fails at 1: restore                       | pending                                             |
 | share-deck             | AC-5        | Slice 1 published at chinup-test.samuelbush.me/?decks; two phones                                | done 2026-12-27                                     |
