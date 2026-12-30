@@ -56,4 +56,5 @@ Since: 2026-12-25
 | #147        | adapted | #105 | Final newline rule for `conflict-autofix`, as in the template. The Node 26 command was already right here (#98).             |
 | #148        | adapted | #107 | Slice 4 of `cross-pr-conflicts`. Workflow, tests and comment as in the template; own decision note, setup row and handoff.   |
 | #149        | adapted | #110 | `open-pr` and tests as in the template; own dated spec note. Bootstrap prompt left out.                                      |
-| #150        | adapted |      | Follow-up to #146. Code, fixtures and tests as in the template; own ledger row. The spec does not change.                    |
+| #150        | adapted | #111 | Follow-up to #146. Code, fixtures and tests as in the template; own ledger row. The spec does not change.                    |
+| #152        | adapted |      | Slice 2 of `grill-me`. Skills and tests as in the template; own evidence, setup row and handoff. Bootstrap prompt left out.  |
