@@ -71,6 +71,8 @@ const SECRETS = {
   CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}",
   CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}",
 };
+// The exact pnpm version in package.json. Node 25 and later don't ship corepack.
+const INSTALL_PNPM = `npm install -g "$(node -p 'require("./package.json").packageManager')"`;
 const JOBS = [
   {
     id: "test",
@@ -87,8 +89,10 @@ const JOBS = [
 ];
 
 // Stand-ins that print their arguments, and fail when the first one is $FAILING.
-const STUBS = ["corepack", "pnpm"]
+// `node` only reads the pnpm version from package.json, so its stand-in prints a made-up one.
+const STUBS = ["npm", "pnpm"]
   .map((name) => `${name}() { echo "call: ${name} $*"; [ "$1" != "$FAILING" ]; }\n`)
+  .concat("node() { echo pnpm@0.0.0; }\n")
   .join("");
 
 /**
@@ -201,7 +205,7 @@ describe("public-site", () => {
       expect(steps).toEqual([
         { uses: checkout },
         { uses: setupNode, with: { "node-version-file": ".nvmrc" } },
-        { name, run: "corepack enable" },
+        { name, run: INSTALL_PNPM },
         { name, run: "pnpm install --frozen-lockfile" },
         { name, "working-directory": "packages/web", run: buildCommand },
         { name, env: SECRETS, run: name },
@@ -218,7 +222,7 @@ describe("public-site", () => {
     "AC-8: the $id job publishes nothing after a failed build or without either secret",
     ({ id, buildCommand, deployCommand }) => {
       const set = { CLOUDFLARE_API_TOKEN: "fake-token", CLOUDFLARE_ACCOUNT_ID: "fake-account" }; // credential-scan: allow
-      const built = ["corepack enable", "pnpm install --frozen-lockfile", buildCommand];
+      const built = ["npm install -g pnpm@0.0.0", "pnpm install --frozen-lockfile", buildCommand];
 
       // With nothing wrong the deploy runs, so the cases below can tell.
       const good = runJob(id, set);
