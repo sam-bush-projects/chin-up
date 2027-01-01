@@ -59,4 +59,5 @@ Since: 2026-12-25
 | #150        | adapted | #111 | Follow-up to #146. Code, fixtures and tests as in the template; own ledger row. The spec does not change.                    |
 | #152        | adapted | #114 | Slice 2 of `grill-me`. Skills and tests as in the template; own evidence, setup row and handoff. Bootstrap prompt left out.  |
 | #151        | adapted | #115 | Test and comment as in the template; own ledger row. `open-pr` and `implement-spec` do not change.                           |
-| #157        | adapted |      | Same versions and settings. Also `publish.yml` with its test, and `esbuild` and `workerd` in `allowBuilds`; own spec note.   |
+| #157        | adapted | #124 | Same versions and settings. Also `publish.yml` with its test, and `esbuild` and `workerd` in `allowBuilds`; own spec note.   |
+| #160        | adapted |      | Hook, check script, tests and skill as in the template; same wording fix in `packages/web`; own dated spec notes.            |
