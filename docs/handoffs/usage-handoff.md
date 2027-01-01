@@ -28,20 +28,20 @@ Reviewed 2026-12-27 by the main session. The spec came with the template copy, a
 
 ## Slices
 
-| #   | State     | Branch                         | PR  |
-| --- | --------- | ------------------------------ | --- |
-| 1   | merged    | `claude/project-thread-fx6g0b` | #42 |
-| 2   | merged    | `claude/project-thread-jkdyb4` | #43 |
-| 3   | merged    | `claude/project-thread-ealb2m` | #44 |
-| 4   | in review | `claude/project-thread-dcomup` | #49 |
+| #   | State  | Branch                         | PR  |
+| --- | ------ | ------------------------------ | --- |
+| 1   | merged | `claude/project-thread-fx6g0b` | #42 |
+| 2   | merged | `claude/project-thread-jkdyb4` | #43 |
+| 3   | merged | `claude/project-thread-ealb2m` | #44 |
+| 4   | merged | `claude/project-thread-dcomup` | #49 |
 
 States: `not started`, `in progress`, `in review`, `merged`.
 
 ## Next session
 
-Start line: `Record AC-6 of docs/specs/usage-handoff.md`, in a new local session from latest main, after slice 4 merges. No slice is left to build.
+Start line: `Record AC-6 of docs/specs/usage-handoff.md`, in a new session from latest main. No slice is left to build.
 
-Now: branch: `claude/project-thread-dcomup`; nothing uncommitted once the slice 4 PR is open; last `pnpm check` passed; next action: queue the slice 4 PR once every check is green, then a human runs AC-6.
+Now: branch: `claude/project-thread-fx6g0b`; nothing uncommitted; last `pnpm check` passed; next action: Sam's answer on AC-6, asked on 2027-01-01 (spec, Live procedure results). Accepted: record the decision, set the spec to `implemented` and delete this file. Otherwise: run AC-6 again with a slice in progress. Open follow-ups: Claude can ignore the reminder in its reply, and near a limit `stop-check` can block the stop that `usage-watch` asks for.
 
 Read: AC-6 in the spec, and its row in `docs/setup.md`. The PR that records it sets the spec to `implemented` and deletes this file.
 

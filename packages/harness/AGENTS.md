@@ -89,3 +89,5 @@ pnpm test:e2e                                  # slow drills, from the repo root
 - `fetchData()` in `scripts/retro-collect.mjs` has no offline test, because the tests use `--input`. After changing it, run `pnpm retro:collect` for one week where `gh` is signed in. That takes a few minutes, so run it in the background.
 - Worktrees share one git hooks directory. After `pnpm install` in a checkout with a new hook, a commit in an older worktree fails until it merges main.
 - `guardrails.test.ts` pins the names of the `AGENTS.md` Limits rows, so they can't be shortened to save bytes.
+- `run.sh` must know a hook before `.claude/settings.json` registers it: an unknown hook exits 2, which on `UserPromptSubmit` blocks every prompt.
+- Claude Code sets `CLAUDE_PROJECT_DIR` for the status line command, though its docs don't say so (seen live on 2.1.358).

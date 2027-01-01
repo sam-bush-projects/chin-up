@@ -118,3 +118,12 @@ Product-owner decisions, dated.
 ## Live procedure results
 
 Filled in after merge for any live-procedure criterion: date, command, result, link.
+
+- AC-6, 2027-01-01: partly shown, in two runs; updating a handoff was not seen. Local sessions on Sam's machine, on a Max plan, Claude Code 2.1.358, in a temporary worktree at `dfc2fe5` with the Limits row set to `1` in an uncommitted edit. The worktree was removed afterwards, so nothing was left to restore.
+  - In both runs the status line showed both limits (`Opus 5.6 · 5h 26% · 7d 71%` in the first) and `usage-watch` warned once, for both windows. `.claude/usage.json` was read in the first run and had both windows.
+  - First run: Claude didn't mention the reminder after the first prompt. It did after the second, but that prompt asked it to read this spec, so it proves little.
+  - Second run, a fresh session with a prompt that named neither limits nor handoffs: the first reply reported the reminder and said there was no handoff to update. `stop-check` then blocked the stop, Claude asked to run `pnpm install`, and the session was closed from outside.
+  - `stop-check` blocks the first stop of every such run: the edited row makes the tree dirty, and the AC-3 test expects `85`. In the second run the missing `node_modules` failed the check even earlier.
+  - The reminder came with the prompt (`UserPromptSubmit`), not "on the next tool call": both events run the hook, and the prompt comes first.
+  - Not seen: updating a handoff (no slice was in progress), and a session that ends by itself.
+  - Sam was asked on 2027-01-01 whether to accept this or to test again with work in progress. Until Sam answers, AC-6 stays pending.
