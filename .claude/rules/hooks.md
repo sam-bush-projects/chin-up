@@ -38,5 +38,5 @@ Detail behind the Hooks section of `AGENTS.md`. Spec: `docs/specs/hooks.md`. Sev
   - `--git-dir` and `--work-tree` are denied, not resolved;
   - any passing reviewer run counts, whatever spec and base ref it was given;
   - it reads the local `origin/main` ref and never fetches, so a stale ref passes a branch that is behind the real main (`open-pr` fetches just before it merges; GitHub's up-to-date rule is the backstop); a missing `origin/main` denies every push.
-- Known gaps (usage-watch): silent in subagents, on API-key sessions, before the first response, and with a personal status line that does not feed `statusline.mjs`.
+- Known gaps (usage-watch): silent in subagents, on API-key sessions, before the first response, and with a personal status line that does not feed `statusline.mjs`. Claude can ignore the reminder, and `stop-check` can block the stop it asks for (`docs/handoffs/usage-warning.md`).
 - Fixtures: `packages/harness/test/fixtures/hooks/`. Add a case there when a guard gets something wrong.

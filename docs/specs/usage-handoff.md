@@ -1,5 +1,5 @@
 ---
-status: approved # draft | approved | implemented | superseded
+status: implemented # draft | approved | implemented | superseded
 phase: harness # harness | product
 packages: [root, harness]
 ---
@@ -107,6 +107,7 @@ Product-owner decisions, dated.
   2. Local `main` is never listed, and `resume` asks before it removes a worktree: a worktree with no commits yet also counts as merged.
   3. `git branch -d` stays: `resume` never uses `-D`.
 - 2026-12-27: The six handoffs of already implemented specs are deleted before slice 4, in a docs-only PR, as in the template. Inside slice 4 they would put it near the 600-line cap. AC-9 already asked for this. `docs/specs/session-per-slice.md`, which keeps a finished handoff, is updated to match in its own PR.
+- 2027-01-01: Sam accepted AC-6 as partly shown ("Accept it and close the spec"). No run showed Claude updating a handoff or a session ending by itself. The two follow-ups are in `docs/handoffs/usage-warning.md`.
 
 ## Dependencies
 
@@ -126,4 +127,4 @@ Filled in after merge for any live-procedure criterion: date, command, result, l
   - `stop-check` blocks the first stop of every such run: the edited row makes the tree dirty, and the AC-3 test expects `85`. In the second run the missing `node_modules` failed the check even earlier.
   - The reminder came with the prompt (`UserPromptSubmit`), not "on the next tool call": both events run the hook, and the prompt comes first.
   - Not seen: updating a handoff (no slice was in progress), and a session that ends by itself.
-  - Sam was asked on 2027-01-01 whether to accept this or to test again with work in progress. Until Sam answers, AC-6 stays pending.
+  - Sam accepted this result on 2027-01-01 (Decisions).
