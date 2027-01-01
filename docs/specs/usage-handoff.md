@@ -1,5 +1,5 @@
 ---
-status: approved # draft | approved | implemented | superseded
+status: implemented # draft | approved | implemented | superseded
 phase: harness # harness | product
 packages: [root, harness]
 ---
@@ -107,6 +107,7 @@ Product-owner decisions, dated.
   2. Local `main` is never listed, and `resume` asks before it removes a worktree: a worktree with no commits yet also counts as merged.
   3. `git branch -d` stays: `resume` never uses `-D`.
 - 2026-12-27: The six handoffs of already implemented specs are deleted before slice 4, in a docs-only PR, as in the template. Inside slice 4 they would put it near the 600-line cap. AC-9 already asked for this. `docs/specs/session-per-slice.md`, which keeps a finished handoff, is updated to match in its own PR.
+- 2027-01-01: Sam accepted AC-6 as partly shown ("Accept it and close the spec"). No run showed Claude updating a handoff or a session ending by itself. The two follow-ups are in `docs/handoffs/usage-warning.md`.
 
 ## Dependencies
 
@@ -118,3 +119,12 @@ Product-owner decisions, dated.
 ## Live procedure results
 
 Filled in after merge for any live-procedure criterion: date, command, result, link.
+
+- AC-6, 2027-01-01: partly shown, in two runs; updating a handoff was not seen. Local sessions on Sam's machine, on a Max plan, Claude Code 2.1.358, in a temporary worktree at `dfc2fe5` with the Limits row set to `1` in an uncommitted edit. The worktree was removed afterwards, so nothing was left to restore.
+  - In both runs the status line showed both limits (`Opus 5.6 · 5h 26% · 7d 71%` in the first) and `usage-watch` warned once, for both windows. `.claude/usage.json` was read in the first run and had both windows.
+  - First run: Claude didn't mention the reminder after the first prompt. It did after the second, but that prompt asked it to read this spec, so it proves little.
+  - Second run, a fresh session with a prompt that named neither limits nor handoffs: the first reply reported the reminder and said there was no handoff to update. `stop-check` then blocked the stop, Claude asked to run `pnpm install`, and the session was closed from outside.
+  - `stop-check` blocks the first stop of every such run: the edited row makes the tree dirty, and the AC-3 test expects `85`. In the second run the missing `node_modules` failed the check even earlier.
+  - The reminder came with the prompt (`UserPromptSubmit`), not "on the next tool call": both events run the hook, and the prompt comes first.
+  - Not seen: updating a handoff (no slice was in progress), and a session that ends by itself.
+  - Sam accepted this result on 2027-01-01 (Decisions).

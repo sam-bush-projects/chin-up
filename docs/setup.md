@@ -73,7 +73,7 @@ Node 26 in a cloud thread: run this in one shell, from the repo's folder. `~/.lo
 
 To stop repeating it, put those commands in the cloud environment's setup script, after a `cd` to the repo.
 
-Status line: the project `statusLine` replaces your own. To keep yours, set `statusLine` in `.claude/settings.local.json`; you lose the usage warning unless your script pipes its stdin to `.claude/hooks/run.sh statusline`.
+Status line: the project `statusLine` replaces your own, and is blank until you trust the folder. To keep yours, set `statusLine` in `.claude/settings.local.json`; you lose the usage warning unless your script pipes its stdin to `.claude/hooks/run.sh statusline`.
 
 ## GitHub MCP token
 
@@ -142,7 +142,7 @@ A spec stays `approved (… pending after merge)` until these are recorded in it
 | approval-rules         | AC-5        | The next approved spec built in a cloud thread, after merge                                      | pending                                             |
 | commit-conventions     | AC-7        | `pr-title` required (row above); a human opens a draft PR with a bad title                       | done 2026-12-30 (PR 108)                            |
 | retro-collect-accuracy | AC-5        | `pnpm retro:collect --since 2026-12-25` after merge, `gh` signed in                              | done 2026-12-27                                     |
-| usage-handoff          | AC-6        | Trusted local Pro or Max session, after merge; `check` fails at 1: restore                       | pending                                             |
+| usage-handoff          | AC-6        | Trusted local Pro or Max session, after merge; `check` fails at 1: restore                       | done 2027-01-01, partly shown; accepted by Sam      |
 | share-deck             | AC-5        | Slice 1 published at chinup-test.samuelbush.me/?decks; two phones                                | done 2026-12-27                                     |
 | look                   | AC-4        | `Penguin` (/?round) and `Riding a roller coaster` (/?round&deck=act-it-out), 10 feet away        | done 2026-12-28                                     |
 | look                   | AC-9        | Public site published; iPhone, Android, a texted link; icon opens the decks, a round tilts       | done 2026-12-28                                     |

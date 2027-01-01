@@ -101,6 +101,6 @@ Too small:
 | [template-sync](template-sync.md) | harness | root, harness | approved (AC-8 pending after merge) |
 | [test-pyramid](test-pyramid.md) | harness | root, test-utils, harness | implemented |
 | [tilt-test](tilt-test.md) | product | web | implemented |
-| [usage-handoff](usage-handoff.md) | harness | root, harness | approved (AC-6 pending after merge) |
+| [usage-handoff](usage-handoff.md) | harness | root, harness | implemented (AC-6 partly shown, accepted) |
 | [vertical-slices](vertical-slices.md) | harness | root, harness | implemented (AC-12 failed: slice 1 over budget) |
 | [visit-counts](visit-counts.md) | product | web | implemented |
