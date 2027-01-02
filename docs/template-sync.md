@@ -61,4 +61,5 @@ Since: 2026-12-25
 | #151        | adapted | #115 | Test and comment as in the template; own ledger row. `open-pr` and `implement-spec` do not change.                           |
 | #157        | adapted | #124 | Same versions and settings. Also `publish.yml` with its test, and `esbuild` and `workerd` in `allowBuilds`; own spec note.   |
 | #160        | adapted | #125 | Hook, check script, tests and skill as in the template; same wording fix in `packages/web`; own dated spec notes.            |
-| #164        | adapted |      | Docs only: the spec `light-route`. Rules and criteria as in the template; own counts, decisions and dependencies.            |
+| #164        | adapted | #126 | Docs only: the spec `light-route`. Rules and criteria as in the template; own counts, decisions and dependencies.            |
+| #169        | adapted |      | Slice 1 of `light-route`. Code, skills and tests as in the template; own handoff, other `AGENTS.md` lines shortened.         |

@@ -23,7 +23,7 @@ pnpm retro:collect --since YYYY-MM-DD [--until YYYY-MM-DD]  # retro data (needs 
 pnpm setup:check  # GitHub settings vs docs/setup.md; exit 1 on a fail (needs gh)
 pnpm pr:conflicts origin/pr/<n> ...  # scripts/pr-conflicts.mjs: simulate merging with other open PRs; exit 1 on a conflict
 pnpm conflict:autofix --list < prs.json  # scripts/conflict-autofix.mjs, for conflict-autofix.yml
-pnpm slice:size [--base <ref>]  # core lines and specs touched vs origin/main; exit 1 over cap or >1 spec
+pnpm slice:size [--base <ref>] [--light]  # core lines and specs touched vs origin/main; exit 1 over cap or >1 spec; --light: or not light
 pnpm refactor:check --start | <tree> | --undo <tree>  # guard or undo a refactor
 pnpm review:verdicts [--base <ref>|--check]  # security review? PR verdicts? (.github/security-paths.txt)
 pnpm pr:queue <n>  # queue: your own green PR; others when asked
@@ -34,7 +34,7 @@ pnpm pr:queue <n>  # queue: your own green PR; others when asked
 - `AGENTS.md`: project memory, the single source; `CLAUDE.md` only imports it. `docs/specs/` (`README.md`: workflow, index); `docs/handoffs/`, one per spec being built; `docs/briefs/`, from `grill-me`.
 - `docs/setup.md`: human setup ledger, with verify commands and pending live procedures. `docs/harness-plan.md`: layer plan, owner's decisions.
 - `docs/harness-bootstrap-prompt.md`: the template's brief; harness tests read it. `docs/testing.md`: test tiers. `docs/models.md`: agent models. `.claude/rules/`: detail loaded by each rule's `paths:`.
-- `packages/*` join `pnpm check` with no root config change. `web` is the game (`.github/workflows/publish.yml` publishes it); `harness` checks the harness config; `test-utils` is shared.
+- `packages/*` join `pnpm check` with no root config change. `web` is the game (`.github/workflows/publish.yml` publishes it); `harness` checks harness config; `test-utils` is shared.
 - PR conflicts: `scripts/pr-conflicts.mjs`, `scripts/conflict-autofix.mjs`, `.github/workflows/conflict-autofix.yml`. Template sync: `scripts/template-sync.mjs`, `.github/workflows/template-sync.yml` (daily), `docs/template-sync.md` (ledger).
 
 ## Dependency rules
@@ -58,11 +58,10 @@ The reference slice: new features copy its file structure. A project replaces it
 - Short sentences and lists. Concrete rules, not prose. Spec first: only implement specs with `status: approved`.
 - Tests are named after criteria: `describe('<spec-slug>')`, `it('AC-n: …')`. Acceptance criteria are never renumbered.
 - One slice per PR. Every spec has a Slices table (`docs/specs/README.md`, Slice rules). Unrelated fixes get their own PR. Commits, PR titles: `<type>(<scope>): <summary>` (`scripts/commit-subject.mjs`).
-- Options shown to a human carry a basis and a source (`docs/evidence.md`).
+- Options shown to a human carry a basis and a source (`docs/evidence.md`). Text written into a Markdown table cell escapes `\` first, then `|`.
 - Every package under `packages/` has `typecheck` and `test` scripts. `pnpm check` names the `package.json` that lacks one. Toolchain is pinned: Node in `.nvmrc`, pnpm in `packageManager`, dev dependencies exact (`saveExact` in `pnpm-workspace.yaml`). TypeScript stays below 6.1 until typescript-eslint supports newer.
 - Tests: pick the lowest tier that proves the criterion (`docs/testing.md`). Slow tests are `*.e2e.test.ts` and run in `pnpm test:e2e`, not in `pnpm check`.
 - Every package's `vitest.config.ts` loads `@ai-bootstrap/test-utils/network-guard` in `setupFiles`. Unit tests can reach local hosts only. Never work around the guard; a test that needs a real service belongs in the integration tier. Tests that spawn git or repo scripts pass `env: cleanEnv()` from `@ai-bootstrap/test-utils`.
-- Text written into a Markdown table cell escapes `\` first, then `|`.
 - This repo uses **SHA-256 object IDs**. Use `actions/checkout` v7 or later. `gh pr update-branch` may fail.
 
 ## Definition of done
@@ -103,6 +102,7 @@ Every cap on an agent run lives here. Change it here and where it is set, togeth
 | CI job timeout                      | 15 min | `.github/workflows/ci.yml`                                |
 | Core lines per slice                | 400    | `packages/harness/src/specs.ts`, `scripts/slice-size.mjs` |
 | Core lines per slice, hard cap      | 600    | `scripts/slice-size.mjs`                                  |
+| Core lines per slice, light route   | 200    | `packages/harness/src/specs.ts`, `scripts/slice-size.mjs` |
 | Acceptance criteria per slice       | 5      | `packages/harness/src/specs.ts`                           |
 | Conflict autofix `--max-turns`      | 20     | `.github/workflows/conflict-autofix.yml`                  |
 | Conflict autofix job timeout        | 15 min | `.github/workflows/conflict-autofix.yml`                  |
@@ -137,18 +137,18 @@ Spec: `docs/specs/session-per-slice.md`.
 
 ## Skills
 
-Eight skills in `.claude/skills/<name>/SKILL.md`. Spec: `docs/specs/skills.md` (`retro`: `docs/specs/learning-loop.md`; `port-template`: `docs/specs/template-sync.md`; `grill-me`: `docs/specs/grill-me.md`; `resume`: `docs/specs/usage-handoff.md`). Each has the five sections that `skills.test.ts` checks. Follow a skill's Steps in order; don't re-derive them from this file.
+Eight skills in `.claude/skills/<name>/SKILL.md`. Specs in `docs/specs/`: `skills.md`, `learning-loop.md` (`retro`), `template-sync.md` (`port-template`), `usage-handoff.md` (`resume`), `grill-me.md`. Follow a skill's Steps in order; don't re-derive them.
 
-| Skill            | Use when                                                                    |
-| ---------------- | --------------------------------------------------------------------------- |
-| `write-spec`     | A human asks for a feature, fix or harness layer that has no approved spec. |
-| `implement-spec` | A spec is `approved` and the human asks to build it.                        |
-| `add-package`    | A change needs a new workspace package under `packages/`.                   |
-| `open-pr`        | A slice is built, or the human asks to commit, push, open or queue a PR.    |
-| `retro`          | The weekly `Retro:` issue opens, or the human asks for a retro.             |
-| `port-template`  | Porting a `template-sync` issue.                                            |
-| `grill-me`       | A human brings a new idea, or wants to think one through before a spec.     |
-| `resume`         | A session starts from a handoff start line, or with no task named.          |
+| Skill            | Use when                                                                 |
+| ---------------- | ------------------------------------------------------------------------ |
+| `write-spec`     | A human asks for a feature, fix or harness layer with no approved spec.  |
+| `implement-spec` | A spec is `approved` and the human asks to build it.                     |
+| `add-package`    | A change needs a new workspace package under `packages/`.                |
+| `open-pr`        | A slice is built, or the human asks to commit, push, open or queue a PR. |
+| `retro`          | The weekly `Retro:` issue opens, or the human asks for a retro.          |
+| `port-template`  | Porting a `template-sync` issue.                                         |
+| `grill-me`       | A human brings a new idea, or wants to think one through before a spec.  |
+| `resume`         | A session starts from a handoff start line, or with no task named.       |
 
 ## Hooks
 
