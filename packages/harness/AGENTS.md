@@ -77,6 +77,7 @@ pnpm test:e2e                                  # slow drills, from the repo root
 - `docs/specs/usage-handoff.md` → `test/usage-watch.test.ts`, `test/handoffs.test.ts`, `test/handoffs-cli.test.ts`, `test/skills.test.ts` (checker: `src/handoffs.ts`; script: `scripts/handoffs.mjs`; hooks: `usage-watch`, `statusline`; skill: `resume`)
 - `docs/specs/test-pyramid.md` → `test/testing-doc.test.ts`, `test/test-config.test.ts`, `test/ci.test.ts`
 - `docs/specs/evidence-based-recommendations.md` → `test/evidence.test.ts` (checker: `src/specs.ts`; file: `docs/evidence.md`; skills: `write-spec`, `implement-spec`; agents: `planner`, `reviewer`)
+- `docs/specs/light-route.md` → `test/light-route.test.ts` (checker: `src/specs.ts`; scripts: `scripts/slice-size.mjs`, `scripts/security-paths.mjs`; skills: `implement-spec`, `resume`)
 
 ## Gotchas
 

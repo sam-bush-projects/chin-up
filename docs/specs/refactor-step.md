@@ -129,6 +129,7 @@ Product-owner decisions, dated.
 
 - 2026-12-25: Sam approved this spec in the template, with the `refactorer` agent on Sonnet, medium. The other open questions keep their defaults.
 - 2026-12-26: Sam approved this spec for Chin Up, as one PR that ports #93 with its bug fix #100 and touches two spec files.
+- 2027-01-02 (`light-route`): a slice marked `light` has no `refactorer` run. The main session uses `pnpm refactor:check` to show that its tests didn't change while it wrote the code. See `docs/specs/light-route.md`.
 
 ## Dependencies
 
